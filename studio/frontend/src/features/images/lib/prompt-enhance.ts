@@ -13,7 +13,7 @@ export const PROMPT_UPSAMPLER_ROUTES = {
   release: "/api/inference/images/prompt-upsampler/release",
 } as const;
 
-export const ENHANCE_PROMPT_LABEL = "Enhance prompt";
+export const ENHANCE_PROMPT_LABEL_KEY = "images.page.enhancePrompt";
 export const ENHANCE_PROMPT_HINT =
   "Rewrites your prompt into a detailed caption with FLUX.3's prompt upsampler before generating. Fixes most broken poses and hands. Turn off to use your prompt exactly as typed.";
 

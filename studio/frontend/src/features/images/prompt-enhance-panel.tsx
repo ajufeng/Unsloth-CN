@@ -28,7 +28,7 @@ import {
   warmPromptUpsampler,
 } from "./prompt-upsampler-api";
 import {
-  ENHANCE_PROMPT_LABEL,
+  ENHANCE_PROMPT_LABEL_KEY,
   enhancePromptHint,
   type PromptUpsamplerPreviewRequest,
   type PromptUpsamplerStatus,
@@ -292,7 +292,7 @@ export function EnhancePromptControls({
     <div className="flex flex-col gap-1.5" data-testid="enhance-prompt-controls">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
-          {ENHANCE_PROMPT_LABEL}
+          {t(ENHANCE_PROMPT_LABEL_KEY)}
           <InfoHint>{enhancePromptHint(family)}</InfoHint>
         </span>
         <div className="flex items-center gap-1.5">
@@ -308,7 +308,7 @@ export function EnhancePromptControls({
             {previewing ? <Spinner className="size-3.5" /> : <HugeiconsIcon icon={SparklesIcon} className="size-3.5" />}
             {previewing ? "Enhancing..." : "Preview"}
           </Button>
-          <Switch checked={enabled} onCheckedChange={onEnabledChange} aria-label={ENHANCE_PROMPT_LABEL} />
+          <Switch checked={enabled} onCheckedChange={onEnabledChange} aria-label={t(ENHANCE_PROMPT_LABEL_KEY)} />
         </div>
       </div>
       {needsDownload && status ? (

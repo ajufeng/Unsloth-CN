@@ -5,13 +5,20 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loraFuseLabel } from "../src/features/images/lib/lora-fuse.ts";
+import { readText } from "./helpers/kit.ts";
+
+const en = readText("../src/i18n/locales/en.ts");
+const english = (key: string | undefined) =>
+  key
+    ? new RegExp(`^\\s+${key.split(".").pop()}: "((?:[^"\\\\]|\\\\.)*)",$`, "m").exec(en)?.[1]
+    : undefined;
 
 test("loraFuseLabel names each backend fuse status", () => {
-  assert.equal(loraFuseLabel("fused")?.label, "Fused");
-  assert.equal(loraFuseLabel("offload")?.label, "Not fused (offload)");
-  assert.equal(loraFuseLabel("bit_exact")?.label, "Not fused (bit-exact)");
-  assert.equal(loraFuseLabel("quantized")?.label, "Not fused (quantized)");
-  assert.equal(loraFuseLabel("disabled")?.label, "Not fused (fusion off)");
+  assert.equal(english(loraFuseLabel("fused")?.label), "Fused");
+  assert.equal(english(loraFuseLabel("offload")?.label), "Not fused (offload)");
+  assert.equal(english(loraFuseLabel("bit_exact")?.label), "Not fused (bit-exact)");
+  assert.equal(english(loraFuseLabel("quantized")?.label), "Not fused (quantized)");
+  assert.equal(english(loraFuseLabel("disabled")?.label), "Not fused (fusion off)");
 });
 
 test("loraFuseLabel hides the row without LoRAs or for an unknown status", () => {

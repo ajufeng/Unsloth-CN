@@ -5,22 +5,30 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  LORA_FUSE_CONTROL_HINT,
-  LORA_FUSE_CONTROL_LABEL,
+  LORA_FUSE_CONTROL_HINT_KEY,
+  LORA_FUSE_CONTROL_LABEL_KEY,
   LORA_FUSE_OPTIONS,
   loraFuseSelection,
 } from "../src/features/images/lib/lora-fuse.ts";
 import type { ResolvedControl } from "../src/lib/resolved-precision.ts";
+import { readText } from "./helpers/kit.ts";
 
 test("the Merge LoRA control offers Auto, On and Off with an accuracy hint", () => {
-  assert.equal(LORA_FUSE_CONTROL_LABEL, "Merge LoRA for speed");
-  assert.deepEqual(LORA_FUSE_OPTIONS, [
-    ["auto", "Auto"],
-    ["on", "On"],
-    ["off", "Off"],
-  ]);
-  assert.match(LORA_FUSE_CONTROL_HINT, /Faster, but slightly less exact/);
-  assert.ok(!LORA_FUSE_CONTROL_HINT.includes("\u2014"));
+  const en = readText("../src/i18n/locales/en.ts");
+  const english = (key: string) =>
+    new RegExp(`^\\s+${key.split(".").pop()}: "((?:[^"\\\\]|\\\\.)*)",$`, "m").exec(en)?.[1];
+  assert.equal(english(LORA_FUSE_CONTROL_LABEL_KEY), "Merge LoRA for speed");
+  assert.deepEqual(
+    LORA_FUSE_OPTIONS.map(([value, key]) => [value, english(key)]),
+    [
+      ["auto", "Auto"],
+      ["on", "On"],
+      ["off", "Off"],
+    ],
+  );
+  const hint = english(LORA_FUSE_CONTROL_HINT_KEY) ?? "";
+  assert.match(hint, /Faster, but slightly less exact/);
+  assert.ok(!hint.includes("\u2014"));
 });
 
 test("the select reseeds from resolved.lora_fuse", () => {

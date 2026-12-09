@@ -16,7 +16,7 @@ export const MASK_SEGMENT_ROUTES = {
 /** Window event per segmenter status read (detail SegmenterStatus); other panels skip polling. */
 export const SEGMENTER_STATUS_EVENT = "unsloth:segmenter-status";
 
-export const MASK_FROM_TEXT_LABEL = "Mask from text";
+export const MASK_FROM_TEXT_LABEL_KEY = "images.page.maskFromText";
 export const MASK_FROM_TEXT_PLACEHOLDER = "sofa, red lamp, pillow:2";
 export const MASK_FROM_TEXT_HINT =
   "Name what to mask, separated by commas. Each name selects its best match; add :N to select up to N, as in pillow:3. The mask lands in the painter, so you can still brush or erase it.";

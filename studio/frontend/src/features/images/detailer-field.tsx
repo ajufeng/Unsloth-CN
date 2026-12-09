@@ -12,10 +12,10 @@ import { useT } from "@/i18n";
 
 import {
   DETAILER_DEFAULTS,
-  DETAILER_HINT,
-  DETAILER_LABEL,
-  DETAILER_PROMPT_HINT,
-  DETAILER_TARGETS_HINT,
+  DETAILER_HINT_KEY,
+  DETAILER_LABEL_KEY,
+  DETAILER_PROMPT_HINT_KEY,
+  DETAILER_TARGETS_HINT_KEY,
   type DetailerOptions,
 } from "./lib/detailer";
 import { SEGMENTER_STATUS_EVENT, type SegmenterStatus } from "./lib/mask-from-text";
@@ -129,14 +129,14 @@ export function DetailerField({
     <div className="flex flex-col gap-2 pt-2" data-testid="images-detailer">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
-          {DETAILER_LABEL}
-          <InfoHint>{DETAILER_HINT}</InfoHint>
+          {t(DETAILER_LABEL_KEY)}
+          <InfoHint>{t(DETAILER_HINT_KEY)}</InfoHint>
         </span>
-        <Switch checked={enabled} onCheckedChange={onEnabledChange} aria-label={DETAILER_LABEL} />
+        <Switch checked={enabled} onCheckedChange={onEnabledChange} aria-label={t(DETAILER_LABEL_KEY)} />
       </div>
       {enabled && (
         <div className="flex flex-col gap-2 rounded-md border border-border/60 px-2.5 py-2">
-          <Row label={t("images.page.fix")} hint={DETAILER_TARGETS_HINT}>
+          <Row label={t("images.page.fix")} hint={t(DETAILER_TARGETS_HINT_KEY)}>
             <Input
               aria-label={t("images.page.detailerTargets")}
               className="h-8 text-xs"
@@ -145,7 +145,7 @@ export function DetailerField({
               onChange={(e) => set("targets", e.target.value)}
             />
           </Row>
-          <Row label={t("images.page.detailerPrompt")} hint={DETAILER_PROMPT_HINT}>
+          <Row label={t("images.page.detailerPrompt")} hint={t(DETAILER_PROMPT_HINT_KEY)}>
             <Textarea
               aria-label={t("images.page.detailerPrompt")}
               className="min-h-14 text-xs"

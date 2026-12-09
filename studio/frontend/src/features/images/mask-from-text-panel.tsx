@@ -19,7 +19,7 @@ import { useT } from "@/i18n";
 
 import {
   MASK_FROM_TEXT_HINT,
-  MASK_FROM_TEXT_LABEL,
+  MASK_FROM_TEXT_LABEL_KEY,
   MASK_FROM_TEXT_PLACEHOLDER,
   parseMaskPrompt,
   segmenterDownloadFraction,
@@ -264,7 +264,7 @@ export function MaskFromTextPanel({
     <div data-testid="mask-from-text" className="flex flex-col gap-1.5">
       <div className="flex items-center gap-1">
         <label htmlFor="mask-from-text-input" className="text-xs font-medium text-muted-foreground">
-          {MASK_FROM_TEXT_LABEL}
+          {t(MASK_FROM_TEXT_LABEL_KEY)}
         </label>
         <InfoHint>{MASK_FROM_TEXT_HINT}</InfoHint>
       </div>

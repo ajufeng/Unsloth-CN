@@ -509,8 +509,8 @@ import {
 import { EnhancedPromptRecipeRow, EnhancePromptControls } from "./prompt-enhance-panel";
 import { recipeTimeLabel } from "./lib/recipe-time";
 import {
-  LORA_FUSE_CONTROL_HINT,
-  LORA_FUSE_CONTROL_LABEL,
+  LORA_FUSE_CONTROL_HINT_KEY,
+  LORA_FUSE_CONTROL_LABEL_KEY,
   LORA_FUSE_OPTIONS,
   loraFuseLabel,
   loraFuseSelection,
@@ -1680,8 +1680,8 @@ function LoadedBuildSummary({ status }: { status: DiffusionStatus | null }) {
       {loraFuse ? (
         <BuildRow
           label={t("images.page.lora")}
-          value={loraFuse.label}
-          badge={<InfoHint>{loraFuse.detail}</InfoHint>}
+          value={t(loraFuse.label)}
+          badge={<InfoHint>{t(loraFuse.detail)}</InfoHint>}
         />
       ) : null}
       <BuildRow
@@ -7631,12 +7631,12 @@ export function ImagesPage({
                 </div>
                 <div className="mt-2">
                   <AdvancedSelect
-                    label={LORA_FUSE_CONTROL_LABEL}
-                    hint={LORA_FUSE_CONTROL_HINT}
+                    label={t(LORA_FUSE_CONTROL_LABEL_KEY)}
+                    hint={t(LORA_FUSE_CONTROL_HINT_KEY)}
                     badge={<ResolvedBadge status={status} controlKey="lora_fuse" />}
                     value={loraFuse}
                     onValueChange={(v) => setLoraFuse(v as LoraFuseChoice)}
-                    options={LORA_FUSE_OPTIONS}
+                    options={LORA_FUSE_OPTIONS.map(([value, label]) => [value, t(label)] as const)}
                   />
                 </div>
                 <OnDeviceFoldersDialog

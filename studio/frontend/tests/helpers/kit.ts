@@ -10,7 +10,55 @@ import type { ResidentStatusRefreshTargets } from "../../src/features/hub/lib/re
 
 /** A `src` module read as text, path relative to `src`. */
 export function readSrc(relative: string): string {
-  return readFileSync(new URL(`../../src/${relative}`, import.meta.url), "utf8");
+  return withMessageText(
+    readFileSync(new URL(`../../src/${relative}`, import.meta.url), "utf8"),
+  );
+}
+
+/**
+ * i18n'd UI text, as the reader sees it. Components call t("images.page.x") and the English lives in
+ * the locale bundle; source-shape assertions still read the rendered string, so put it back.
+ */
+let englishByKey: Map<string, string> | null = null;
+
+function englishText(): Map<string, string> {
+  if (englishByKey) return englishByKey;
+  const bundle = readFileSync(
+    new URL("../../src/i18n/locales/en.ts", import.meta.url),
+    "utf8",
+  );
+  // Full dotted paths: bare key names repeat across namespaces.
+  const map = new Map<string, string>();
+  const stack: { indent: number; name: string }[] = [];
+  for (const line of bundle.split("\n")) {
+    const entry = /^(\s+)([A-Za-z_$][\w$]*):\s*(.*)$/.exec(line);
+    if (!entry) continue;
+    const indent = entry[1].length;
+    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) stack.pop();
+    stack.push({ indent, name: entry[2] });
+    const literal = /^\s*"((?:[^"\\]|\\.)*)",?$/.exec(entry[3]);
+    if (literal) {
+      const path = stack.map((part) => part.name).join(".");
+      if (!map.has(path)) map.set(path, literal[1].replace(/\\(.)/g, "$1"));
+    }
+  }
+  englishByKey = map;
+  return map;
+}
+
+function withMessageText(source: string): string {
+  const text = englishText();
+  return source.replace(
+    /\{?((?:t|translate)\("(images\.page\.\w+)"\))\}?/g,
+    (call, _inner, key, offset: number, whole: string) => {
+      const value = text.get(key);
+      if (value === undefined) return call;
+      // A JSX text node stands bare; anywhere else the string keeps its quotes.
+      let before = offset - 1;
+      while (before >= 0 && /\s/.test(whole[before])) before -= 1;
+      return whole[before] === ">" ? value : `"${value}"`;
+    },
+  );
 }
 
 const UI_SPACE_SCALE =
@@ -23,7 +71,7 @@ export function atDefaultUiScale(source: string): string {
 
 /** A repo file read as text, relative to `studio/frontend/tests`. */
 export function readText(relative: string): string {
-  return readFileSync(new URL(`../${relative}`, import.meta.url), "utf8");
+  return withMessageText(readFileSync(new URL(`../${relative}`, import.meta.url), "utf8"));
 }
 
 export function readSrcAsync(relative: string): Promise<string> {

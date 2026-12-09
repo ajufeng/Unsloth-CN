@@ -2,6 +2,7 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import { useTimeFormat, withTimeFormat } from "@/lib/time-format";
+import { useT } from "@/i18n";
 import { useAppShellReadySignal } from "@/components/app-readiness";
 import { GuidedTour, useGuidedTourController } from "@/features/tour";
 import { useRequestLogSplit } from "./request-log-split";
@@ -995,6 +996,7 @@ function QuickStart({
 }
 
 export function ApiMonitorPage(): ReactElement {
+  const t = useT();
   const signalReady = useAppShellReadySignal();
   const isMobileShell = useIsMobileShell();
   const { pinned } = useSidebar();
@@ -1740,10 +1742,13 @@ export function ApiMonitorPage(): ReactElement {
 
         {isOwner ? (
           <section
-            aria-label="Cloudflare HTTPS"
+            aria-label={t("settings.remoteLan.remote.titleApi")}
             className={cn("flex flex-col px-5 py-1", SURFACE)}
           >
-            <RemoteAccessSection title="Cloudflare HTTPS" inline={true} />
+            <RemoteAccessSection
+              title={t("settings.remoteLan.remote.titleApi")}
+              inline={true}
+            />
           </section>
         ) : null}
 

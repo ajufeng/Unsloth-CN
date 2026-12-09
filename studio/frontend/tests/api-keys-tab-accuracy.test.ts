@@ -58,5 +58,8 @@ test("keyless suspended by managed accounts reads as off for the examples", () =
     KEYLESS,
     /scope: next\.suspendedByAccounts \? "off" : next\.scope/,
   );
-  assert.match(KEYLESS, /Off while this install has other accounts/);
+  assert.match(
+    KEYLESS,
+    /t\("settings\.remoteLan\.keyless\.suspended"\)/,
+  );
 });

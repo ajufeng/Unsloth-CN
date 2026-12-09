@@ -1,7 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
+import { enMessage } from "../../../i18n/en-message.ts";
+import type { TranslationKey } from "../../../i18n/messages.ts";
+import type { InterpolationValues } from "../../../i18n/types.ts";
 import { isLoopbackHost, normalizeHost } from "../components/agent-command.ts";
+
+/** Pass the locale-aware translator; without one these messages stay English. */
+export type MessageTranslator = (
+  key: TranslationKey,
+  values?: InterpolationValues,
+) => string;
 
 export type RemoteAccessState =
   | "off"
@@ -137,25 +146,26 @@ export function remoteAccessSelfStopPoll(
 
 export function remoteAccessErrorMessage(
   error: string | null | undefined,
+  t: MessageTranslator = enMessage,
 ): string | null {
   switch (error) {
     case null:
     case undefined:
       return null;
     case "cloudflared is unavailable":
-      return "Couldn't download cloudflared. Check your internet connection, or install cloudflared yourself (for example brew install cloudflared) and try again.";
+      return t("settings.remoteLan.remote.error.cloudflaredUnavailable");
     case "cloudflared did not produce a URL":
-      return "Cloudflare didn't issue a URL. Check your connection and try again in a minute.";
+      return t("settings.remoteLan.remote.error.noUrl");
     case "Cloudflare rate limited the request":
-      return "Cloudflare has rate limited requests - please try again later.";
+      return t("settings.remoteLan.remote.error.rateLimited");
     case "cloudflared did not register a connection":
-      return "Cloudflare couldn't connect. A firewall or VPN may be blocking it.";
+      return t("settings.remoteLan.remote.error.noConnection");
     case "Cloudflare URL was not reachable":
-      return "The URL was created but didn't respond. Try again.";
+      return t("settings.remoteLan.remote.error.urlUnreachable");
     case "cloudflared exited":
-      return "The Cloudflare tunnel stopped unexpectedly. Start it again.";
+      return t("settings.remoteLan.remote.error.exited");
     case "cloudflared could not be stopped":
-      return "The previous Cloudflare tunnel could not be stopped. Stop it before starting a new one.";
+      return t("settings.remoteLan.remote.error.couldNotStop");
     default:
       return error;
   }
@@ -164,22 +174,23 @@ export function remoteAccessErrorMessage(
 export function remoteAccessBlockMessage(
   reason: string | null,
   isDesktop: boolean,
+  t: MessageTranslator = enMessage,
 ): string | null {
   switch (reason) {
     case "server_starting":
-      return "Unsloth is still starting.";
+      return t("settings.remoteLan.remote.block.serverStarting");
     case "admin_password_change_required":
       return isDesktop
-        ? "Set a remote password before exposing this server."
-        : "Change the administrator password before exposing this server. In the desktop app, run unsloth studio reset-password.";
+        ? t("settings.remoteLan.remote.block.passwordDesktop")
+        : t("settings.remoteLan.remote.block.passwordWeb");
     case "explicitly_disabled":
-      return "This launch turned the Cloudflare tunnel off (--no-cloudflare, which unsloth start also sets). Relaunch with unsloth studio to use remote access.";
+      return t("settings.remoteLan.remote.block.explicitlyDisabled");
     case "launch_managed":
-      return "This tunnel is managed by the launch command.";
+      return t("settings.remoteLan.remote.block.launchManaged");
     case "colab_managed":
-      return "This tunnel is managed by the Colab runtime.";
+      return t("settings.remoteLan.remote.block.colabManaged");
     case "colab":
-      return "Remote access settings are managed by the Colab runtime.";
+      return t("settings.remoteLan.remote.block.colab");
     default:
       return null;
   }

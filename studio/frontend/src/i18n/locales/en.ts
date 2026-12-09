@@ -3900,6 +3900,231 @@ export const en = {
       title: "Remote & LAN",
       description:
         "Reach this Unsloth from your other devices, over your local network or a temporary public URL.",
+      status: {
+        off: "Off",
+        starting: "Starting",
+        online: "Online",
+        stopping: "Stopping",
+        error: "Error",
+        unavailable: "Unavailable",
+        launchManaged: "Launch managed",
+        settingsManaged: "Settings managed",
+        colabManaged: "Colab managed",
+      },
+      common: {
+        start: "Start",
+        starting: "Starting…",
+        stop: "Stop",
+        stopping: "Stopping…",
+        save: "Save",
+        automatic: "Automatic",
+        custom: "Custom",
+        choose: "Choose",
+        copied: "Copied",
+        copyUrl: "Copy URL",
+        copyUrlAria: "Copy {url}",
+        openOnPhone: "Open on your phone",
+        qrShowAria: "Show QR code for {url}",
+      },
+      remote: {
+        title: "Remote access",
+        titleApi: "Cloudflare HTTPS",
+        cloudflareUrl: "Cloudflare URL",
+        cloudflareUrlDescription:
+          "Use Unsloth and its APIs from other devices over a secure, temporary Cloudflare URL.",
+        allowTools: "Allow tool calls",
+        allowToolsDescription:
+          "Let tool calls run while this URL is on. They can run code on this computer.",
+        allowMcp: "Allow MCP",
+        allowMcpDescription:
+          "Let MCP servers that run local commands work while this URL is on.",
+        password: "Remote password",
+        passwordMulti:
+          "This changes the installation owner's password. Every other account signs in with its own.",
+        passwordSingle:
+          "Remote browsers sign in as unsloth. The Unsloth Desktop App keeps signing in automatically.",
+        autoStart: "Start automatically",
+        autoStartDescription:
+          "Create a new remote URL each time Unsloth starts. Stopping now won’t turn this off.",
+        qrDialogDescription:
+          "Scan to open the remote URL in your phone’s browser.",
+        error: {
+          cloudflaredUnavailable:
+            "Couldn't download cloudflared. Check your internet connection, or install cloudflared yourself (for example brew install cloudflared) and try again.",
+          noUrl:
+            "Cloudflare didn't issue a URL. Check your connection and try again in a minute.",
+          rateLimited:
+            "Cloudflare has rate limited requests - please try again later.",
+          noConnection:
+            "Cloudflare couldn't connect. A firewall or VPN may be blocking it.",
+          urlUnreachable: "The URL was created but didn't respond. Try again.",
+          exited:
+            "The Cloudflare tunnel stopped unexpectedly. Start it again.",
+          couldNotStop:
+            "The previous Cloudflare tunnel could not be stopped. Stop it before starting a new one.",
+        },
+        block: {
+          serverStarting: "Unsloth is still starting.",
+          passwordDesktop:
+            "Set a remote password before exposing this server.",
+          passwordWeb:
+            "Change the administrator password before exposing this server. In the desktop app, run unsloth studio reset-password.",
+          explicitlyDisabled:
+            "This launch turned the Cloudflare tunnel off (--no-cloudflare, which unsloth start also sets). Relaunch with unsloth studio to use remote access.",
+          launchManaged: "This tunnel is managed by the launch command.",
+          colabManaged: "This tunnel is managed by the Colab runtime.",
+          colab: "Remote access settings are managed by the Colab runtime.",
+        },
+      },
+      lan: {
+        title: "LAN access",
+        localNetwork: "Local network",
+        localNetworkDescription:
+          "Use Unsloth and its APIs from devices on your Wi-Fi or wired network.",
+        qrDialogDescription:
+          "Scan from a device on the same network to open this address.",
+        networkAddress: "Network address",
+        networkAddresses: "Network addresses",
+        staleAddress:
+          "This address is no longer on this computer, so nothing reaches it. Stop and start LAN access to use the current one.",
+        keylessNoteScope:
+          "Anyone on this network can use the inference API without a key. ",
+        publicAddressWarning:
+          "{url} is a public internet address, so this reaches beyond your local network. Anyone who has the password or an API key can sign in and run code on this machine.",
+        webUiNote:
+          "Anyone on this network who has the password or an API key can sign in and run code on this machine.",
+        apiOnlyNote:
+          "This launch serves the API only, so devices on the network can call the API but not open the web UI.",
+        firewallHint:
+          "Can't connect from another device? Allow Unsloth through this computer's firewall, and check both devices are on the same network (guest Wi-Fi often keeps devices apart).",
+        port: "Port",
+        portDescription:
+          "Automatic tries 8888, then 8889–8908. Custom uses only that port. Stop LAN access to change it.",
+        portInvalid: "Enter a port from 1 to 65535.",
+        portModeAria: "LAN port mode",
+        customPortAria: "Custom LAN port",
+        portSaveError: "Could not save the LAN port.",
+        addresses: "Addresses",
+        addressesDescription:
+          "Automatic uses every address this machine has, public ones included. Choose limits it to the ones you tick, like a Tailscale address. Stop LAN access to change it; save before starting.",
+        addressModeAria: "LAN address mode",
+        addressesLegend: "LAN addresses to use",
+        noAddress: "No network address found on this machine.",
+        addressesEmpty: "Tick at least one address, or use Automatic.",
+        addressesSaveError: "Could not save the LAN addresses.",
+        publicInternetAddress: "Public internet address",
+        virtualNetwork: "Virtual network on this machine",
+        notOnMachine: "Not on this machine right now",
+        keylessStatus: "Keyless API status",
+        keylessBadgeInference: "Inference",
+        keylessBadgeFull: "Local full",
+        keylessBadgeOff: "Off",
+        keylessRequired: "Authentication is required for LAN API requests.",
+        keylessColab:
+          "Colab never receives keyless access, regardless of the saved scope.",
+        keylessFull:
+          "Full keyless access is localhost-only and is never granted over LAN or public URLs.",
+        keylessToolsOn: " Agent tools are separately enabled.",
+        keylessToolsOff:
+          " Agent tools remain off unless separately granted.",
+        keylessEligiblePublic:
+          "Inference can be keyless on localhost and an active private LAN, but never through the listed public URL.{tools}",
+        keylessEligible:
+          "Inference can be keyless on localhost and this active private LAN.{tools}",
+        keylessLocalhostOnly:
+          "Inference is keyless on localhost; LAN callers require an active private listener.{tools}",
+        autoStart: "Start automatically",
+        autoStartDescription:
+          "Put Unsloth on the network each time it starts. Stopping now won’t turn this off.",
+        block: {
+          serverStarting: "Unsloth is still starting.",
+          passwordDesktop:
+            "Set a remote password before putting this server on the network.",
+          passwordWeb:
+            "Change the administrator password before putting this server on the network. In the desktop app, run unsloth studio reset-password.",
+          launchWildcard:
+            "This launch binds every network interface{option}, so Unsloth is on the network already.",
+          launchBind:
+            "This launch binds {host} (--host {host}), so Unsloth is on the network already.",
+          launchPlain: "This launch already puts Unsloth on the network.",
+          secureLaunch:
+            "This launch used --secure, which serves only through the Cloudflare link and keeps the raw port closed. Relaunch without --secure to use LAN access.",
+          colab:
+            "LAN access is managed by the Colab runtime, which has no local network to join.",
+        },
+        error: {
+          noLanAddress:
+            "No network address found. Connect this machine to Wi-Fi or a wired network, then try again.",
+          bindFailedAuto:
+            "Could not open any automatic LAN port from 8888 to 8908.",
+          bindFailedPort:
+            "Port {port} is unavailable. Stop the app using it or choose another custom port.",
+          selectedAddressUnavailable:
+            "None of the chosen addresses is on this machine right now. Connect that network, or choose another address.",
+          listenerStartFailed:
+            "The network listener did not start. Check the logs for details.",
+          stopTimedOut:
+            "LAN access could not confirm the port closed. Check the logs, then try again.",
+          generic: "LAN access failed to start.",
+        },
+      },
+      keyless: {
+        title: "Keyless API access",
+        description:
+          "Use Unsloth from other apps without creating an API key. Signing in is unchanged; public URLs and Colab always require a key.",
+        suspended:
+          "Off while this install has other accounts: every request needs a key.",
+        loadError: "Couldn't load keyless API access.",
+        saveError: "Couldn't update keyless API access.",
+        chatInference: "Chat and inference",
+        chatInferenceDescription:
+          "Serve the approved OpenAI and Anthropic inference endpoints on localhost and an active private LAN.",
+        everythingElse: "Everything else",
+        everythingElseDescription:
+          "Also serve training, files and settings, but only to local loopback callers.",
+        allowTools: "Allow tools",
+        allowToolsDescription:
+          "Let keyless callers use the built-in Python, terminal and web search tools. Off unless you turn it on.",
+        cancel: "Cancel",
+        exposurePublic:
+          " A public URL or tunnel is active, so keyless access is disabled on localhost until it is stopped.",
+        exposureColab: " This Colab runtime cannot receive keyless access.",
+        confirmInferenceTitle: "Allow chat without a key?",
+        confirmInferenceBody:
+          "Inference will work without a key on localhost and an active private LAN listener. Public URLs and Colab always require authentication; training, files and settings still require it.{warning}",
+        confirmInferenceAction: "Allow chat",
+        confirmFullTitle: "Allow full localhost access without a key?",
+        confirmFullBody:
+          "Localhost callers will be able to chat, start training runs, and read, change and delete files and settings. Full keyless access is never honored over LAN, a public bind or URL, a tunnel, or Colab.{warning}",
+        confirmFullAction: "Allow everything",
+        confirmToolsTitle: "Let keyless callers run tools?",
+        confirmToolsBody:
+          "Eligible keyless callers will also be able to run Python, terminal and web-search tools through the model. This is a separate grant from API access.{warning}",
+        confirmToolsAction: "Allow tools",
+      },
+      cors: {
+        label: "Browser access",
+        title: "Browser access (CORS)",
+        description:
+          "Let a web page on another address, such as one running on localhost, call Unsloth from the browser. Unsloth Desktop itself is always allowed. Command-line tools and servers don't need this.",
+        loadError: "Couldn't load allowed web origins.",
+        saveError: "Couldn't update allowed web origins.",
+        blockedTitle: "Blocked just now",
+        blockedDescription:
+          "These pages tried to reach Unsloth and your browser was refused. Allow only the ones you recognise.",
+        allow: "Allow",
+        allowedTitle: "Allowed addresses",
+        empty: "None yet. If a web app says it can't connect, come back here and its address will be listed above to allow.",
+        setByEnv: "Set by UNSLOTH_CORS_ORIGINS",
+        remove: "Remove {origin}",
+        placeholder: "http://localhost:3000",
+        addressAria: "Web address to allow",
+        add: "Add",
+        anyPage: "Any page on this computer",
+        loopbackOn: "On for this launch (UNSLOTH_CORS_ALLOW_LOOPBACK).",
+        loopbackOff:
+          "Allow every page served from localhost, 127.0.0.1 or [::1], on any port. Handy for dev servers; any program on this computer can serve such a page.",
+      },
     },
     apiKeys: {
       requestUsage: {

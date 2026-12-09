@@ -6,6 +6,7 @@ import test from "node:test";
 
 import { AUDIO_CPP_REPO } from "../src/features/audio/audio-cpp-catalog.ts";
 import {
+  DEFAULT_HF_ENDPOINT,
   getHfEndpoint,
   getHubWebEndpoint,
   resetHfEndpoints,
@@ -78,8 +79,10 @@ test("Separate's Search Hub opens the audio.cpp repo page", () => {
 
 test("Separate's repo link opens a page this browser can load, never the relay", () => {
   const link = () => `${getHubWebEndpoint()}/${AUDIO_CPP_REPO}`;
+  // The fallback page is this fork's default Hub origin, not huggingface.co.
+  const fallback = () => `${DEFAULT_HF_ENDPOINT}/audio-cpp/audio.cpp-gguf`;
   try {
-    assert.equal(link(), "https://huggingface.co/audio-cpp/audio.cpp-gguf");
+    assert.equal(link(), fallback());
     // A reachable mirror: /api/health names it and the relay carries the API calls.
     setHfEndpoints("http://studio.local/api/hub/proxy/abc123", null, "huggingface", { endpoint: true });
     setHubPageLinks("https://hf-mirror.example/");
@@ -87,9 +90,9 @@ test("Separate's repo link opens a page this browser can load, never the relay",
     assert.equal(link(), "https://hf-mirror.example/audio-cpp/audio.cpp-gguf");
     // A different relay has no known browser origin yet.
     setHfEndpoints("http://studio.local/api/hub/proxy/def456", null, "huggingface", { endpoint: true });
-    assert.equal(link(), "https://huggingface.co/audio-cpp/audio.cpp-gguf");
+    assert.equal(link(), fallback());
     setHfEndpoints("http://studio.local/api/hub/modelscope", null, "modelscope");
-    assert.equal(link(), "https://huggingface.co/audio-cpp/audio.cpp-gguf");
+    assert.equal(link(), fallback());
     setHfEndpoints("https://direct-mirror.example", null, "huggingface");
     assert.equal(link(), "https://direct-mirror.example/audio-cpp/audio.cpp-gguf");
   } finally {

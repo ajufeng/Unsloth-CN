@@ -29,6 +29,8 @@ import {
   remoteAccessSelfStopPoll,
   remoteAccessStopDisconnectsOrigin,
 } from "@/features/settings/api/remote-access-state";
+import { useT } from "@/i18n";
+import type { TranslationKey } from "@/i18n";
 import { isTauri } from "@/lib/api-base";
 import { cn } from "@/lib/utils";
 import { ChevronRightStandardIcon } from "@/lib/chevron-icons";
@@ -43,21 +45,21 @@ import { UrlPill } from "./url-pill";
 
 type RemoteAccessOperation = "start" | "stop" | "auto" | "allow";
 
-const STATE_LABEL: Record<RemoteAccessStatus["state"], string> = {
-  off: "Off",
-  starting: "Starting",
-  online: "Online",
-  stopping: "Stopping",
-  error: "Error",
+const STATE_LABEL_KEY: Record<RemoteAccessStatus["state"], TranslationKey> = {
+  off: "settings.remoteLan.status.off",
+  starting: "settings.remoteLan.status.starting",
+  online: "settings.remoteLan.status.online",
+  stopping: "settings.remoteLan.status.stopping",
+  error: "settings.remoteLan.status.error",
 };
 
-const OWNER_LABEL: Record<
+const OWNER_LABEL_KEY: Record<
   Exclude<RemoteAccessStatus["managedBy"], null>,
-  string
+  TranslationKey
 > = {
-  launch: "Launch managed",
-  settings: "Settings managed",
-  colab: "Colab managed",
+  launch: "settings.remoteLan.status.launchManaged",
+  settings: "settings.remoteLan.status.settingsManaged",
+  colab: "settings.remoteLan.status.colabManaged",
 };
 
 function stateDotClass(state?: RemoteAccessStatus["state"]): string {
@@ -71,7 +73,8 @@ function stateDotClass(state?: RemoteAccessStatus["state"]): string {
 }
 
 function AccessStatus({ status }: { status: RemoteAccessStatus | null }) {
-  const owner = status?.managedBy ? OWNER_LABEL[status.managedBy] : null;
+  const t = useT();
+  const owner = status?.managedBy ? t(OWNER_LABEL_KEY[status.managedBy]) : null;
   return (
     <output
       className="flex items-center gap-1.5 text-xs font-normal text-muted-foreground"
@@ -80,26 +83,35 @@ function AccessStatus({ status }: { status: RemoteAccessStatus | null }) {
       <span
         className={cn("size-2 rounded-full", stateDotClass(status?.state))}
       />
-      {status ? STATE_LABEL[status.state] : "Unavailable"}
+      {status
+        ? t(STATE_LABEL_KEY[status.state])
+        : t("settings.remoteLan.status.unavailable")}
       {owner ? ` · ${owner}` : ""}
     </output>
   );
 }
 
 function RemoteUrlQrButton({ url }: { url: string }) {
+  const t = useT();
   return (
     <Dialog>
       <DialogTrigger asChild={true}>
-        <Button type="button" size="sm" variant="outline" className="gap-1.5">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="gap-1.5"
+          aria-label={t("settings.remoteLan.common.qrShowAria", { url })}
+        >
           <HugeiconsIcon icon={QrCode01Icon} className="size-3.5" />
           QR
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-xs">
         <DialogHeader>
-          <DialogTitle>Open on your phone</DialogTitle>
+          <DialogTitle>{t("settings.remoteLan.common.openOnPhone")}</DialogTitle>
           <DialogDescription>
-            Scan to open the remote URL in your phone’s browser.
+            {t("settings.remoteLan.remote.qrDialogDescription")}
           </DialogDescription>
         </DialogHeader>
         <div className="mx-auto mt-2 rounded-lg bg-white p-3">
@@ -146,6 +158,7 @@ function RemoteUrlPanel({
   onAllow: (allow: { tools?: boolean; mcp?: boolean }) => void;
   compact: boolean;
 }) {
+  const t = useT();
   if (!status?.url) {
     return null;
   }
@@ -154,25 +167,25 @@ function RemoteUrlPanel({
       <div className="flex flex-col pb-1">
         <UrlPill url={status.url} />
         <SettingsRow
-          label="Allow tool calls"
-          description="Let tool calls run while this URL is on. They can run code on this computer."
+          label={t("settings.remoteLan.remote.allowTools")}
+          description={t("settings.remoteLan.remote.allowToolsDescription")}
         >
           <Switch
             checked={status.allowTools}
             disabled={busy}
             onCheckedChange={(tools) => onAllow({ tools })}
-            aria-label="Allow tool calls"
+            aria-label={t("settings.remoteLan.remote.allowTools")}
           />
         </SettingsRow>
         <SettingsRow
-          label="Allow MCP"
-          description="Let MCP servers that run local commands work while this URL is on."
+          label={t("settings.remoteLan.remote.allowMcp")}
+          description={t("settings.remoteLan.remote.allowMcpDescription")}
         >
           <Switch
             checked={status.allowMcp}
             disabled={busy}
             onCheckedChange={(mcp) => onAllow({ mcp })}
-            aria-label="Allow MCP"
+            aria-label={t("settings.remoteLan.remote.allowMcp")}
           />
         </SettingsRow>
       </div>
@@ -188,17 +201,18 @@ function RemotePasswordRow({
   status: RemoteAccessStatus | null;
   onDone: () => void;
 }) {
+  const t = useT();
   const multi = useLoginMode() === "multi";
   if (!(isTauri && status)) {
     return null;
   }
   return (
     <SettingsRow
-      label="Remote password"
+      label={t("settings.remoteLan.remote.password")}
       description={
         multi
-          ? "This changes the installation owner's password. Every other account signs in with its own."
-          : "Remote browsers sign in as unsloth. The Unsloth Desktop App keeps signing in automatically."
+          ? t("settings.remoteLan.remote.passwordMulti")
+          : t("settings.remoteLan.remote.passwordSingle")
       }
     >
       <ChangePasswordDialog initial={status.passwordPending} onDone={onDone} />
@@ -208,9 +222,11 @@ function RemotePasswordRow({
 
 // `title`: the API screens show this same control as "Cloudflare HTTPS".
 export function RemoteAccessSection({
-  title = "Remote access",
+  title,
   inline = false,
 }: { title?: string; inline?: boolean } = {}) {
+  const t = useT();
+  const resolvedTitle = title ?? t("settings.remoteLan.remote.title");
   const [status, setStatus] = useState<RemoteAccessStatus | null>(null);
   const [busy, setBusy] = useState<RemoteAccessOperation | null>(null);
   const [pollRevision, setPollRevision] = useState(0);
@@ -332,6 +348,7 @@ export function RemoteAccessSection({
   const blockMessage = remoteAccessBlockMessage(
     status?.blockReason ?? null,
     isTauri,
+    t,
   );
   const stopAction =
     status?.canStop === true ||
@@ -342,12 +359,12 @@ export function RemoteAccessSection({
     busy !== null || (stopAction ? !status?.canStop : !status?.canStart);
   const actionLabel =
     busy === "start"
-      ? "Starting…"
+      ? t("settings.remoteLan.common.starting")
       : busy === "stop"
-        ? "Stopping…"
+        ? t("settings.remoteLan.common.stopping")
         : stopAction
-          ? "Stop"
-          : "Start";
+          ? t("settings.remoteLan.common.stop")
+          : t("settings.remoteLan.common.start");
 
   const action = (
     <Button
@@ -382,7 +399,7 @@ export function RemoteAccessSection({
   const messages = (
     <>
       <StatusMessage
-        message={remoteAccessErrorMessage(status?.error)}
+        message={remoteAccessErrorMessage(status?.error, t)}
         destructive={true}
       />
       <StatusMessage message={blockMessage} />
@@ -399,10 +416,10 @@ export function RemoteAccessSection({
   // Start automatically stay on Remote & LAN.
   if (inline) {
     return (
-      <section data-settings-label={title} className="flex flex-col">
+      <section data-settings-label={resolvedTitle} className="flex flex-col">
         <div className="flex items-center justify-between gap-x-4 gap-y-2 py-2.5">
           <h2 className="settings-heading flex min-w-0 items-center gap-2 text-base font-semibold font-heading">
-            {title}
+            {resolvedTitle}
             <AccessStatus status={status} />
           </h2>
           {actions}
@@ -413,10 +430,13 @@ export function RemoteAccessSection({
   }
 
   return (
-    <SettingsSection title={title} badge={<AccessStatus status={status} />}>
+    <SettingsSection
+      title={resolvedTitle}
+      badge={<AccessStatus status={status} />}
+    >
       <SettingsRow
-        label="Cloudflare URL"
-        description="Use Unsloth and its APIs from other devices over a secure, temporary Cloudflare URL."
+        label={t("settings.remoteLan.remote.cloudflareUrl")}
+        description={t("settings.remoteLan.remote.cloudflareUrlDescription")}
       >
         {actions}
       </SettingsRow>
@@ -426,14 +446,14 @@ export function RemoteAccessSection({
       <RemotePasswordRow status={status} onDone={refreshStatus} />
 
       <SettingsRow
-        label="Start automatically"
-        description="Create a new remote URL each time Unsloth starts. Stopping now won’t turn this off."
+        label={t("settings.remoteLan.remote.autoStart")}
+        description={t("settings.remoteLan.remote.autoStartDescription")}
       >
         <Switch
           checked={status?.autoStart ?? false}
           disabled={busy !== null || remoteAccessAutoStartReadOnly(status)}
           onCheckedChange={setAutoStart}
-          aria-label="Start automatically"
+          aria-label={t("settings.remoteLan.remote.autoStart")}
         />
       </SettingsRow>
     </SettingsSection>

@@ -3813,6 +3813,215 @@ export const zhCN = {
       title: "远程与局域网",
       description:
         "通过局域网或临时公开 URL，从其他设备访问此 Unsloth。",
+      status: {
+        off: "已关闭",
+        starting: "正在启动",
+        online: "已在线",
+        stopping: "正在停止",
+        error: "出错",
+        unavailable: "不可用",
+        launchManaged: "由启动命令管理",
+        settingsManaged: "由设置管理",
+        colabManaged: "由 Colab 运行时管理",
+      },
+      common: {
+        start: "启动",
+        starting: "正在启动…",
+        stop: "停止",
+        stopping: "正在停止…",
+        save: "保存",
+        automatic: "自动",
+        custom: "自定义",
+        choose: "选择",
+        copied: "已复制",
+        copyUrl: "复制 URL",
+        copyUrlAria: "复制 {url}",
+        openOnPhone: "在手机上打开",
+        qrShowAria: "显示 {url} 的二维码",
+      },
+      remote: {
+        title: "远程访问",
+        titleApi: "Cloudflare HTTPS",
+        cloudflareUrl: "Cloudflare URL",
+        cloudflareUrlDescription:
+          "通过一个安全、临时的 Cloudflare URL，在其他设备上使用 Unsloth 及其 API。",
+        allowTools: "允许调用工具",
+        allowToolsDescription:
+          "此 URL 开启期间允许执行工具调用。工具调用可以在这台电脑上运行代码。",
+        allowMcp: "允许 MCP",
+        allowMcpDescription:
+          "此 URL 开启期间，允许运行本地命令的 MCP 服务器工作。",
+        password: "远程密码",
+        passwordMulti:
+          "此处修改的是安装实例所有者的密码，其他账户使用各自的密码登录。",
+        passwordSingle:
+          "远程浏览器以 unsloth 身份登录，Unsloth 桌面应用则保持自动登录。",
+        autoStart: "自动启动",
+        autoStartDescription:
+          "每次启动 Unsloth 时都新建一个远程 URL。现在停止并不会关闭此项。",
+        qrDialogDescription: "扫描后可在手机浏览器中打开此远程 URL。",
+        error: {
+          cloudflaredUnavailable:
+            "无法下载 cloudflared。请检查网络连接，或自行安装 cloudflared（例如 brew install cloudflared）后重试。",
+          noUrl: "Cloudflare 没有分配 URL。请检查连接，稍等一会儿再试。",
+          rateLimited: "Cloudflare 已对请求限流，请稍后再试。",
+          noConnection: "Cloudflare 无法建立连接，可能是防火墙或 VPN 拦截。",
+          urlUnreachable: "URL 已生成但没有响应，请重试。",
+          exited: "Cloudflare 隧道意外停止，请重新启动。",
+          couldNotStop:
+            "无法停止上一个 Cloudflare 隧道。请先将其停止，再启动新的隧道。",
+        },
+        block: {
+          serverStarting: "Unsloth 仍在启动中。",
+          passwordDesktop: "对外暴露此服务前，请先设置远程密码。",
+          passwordWeb:
+            "对外暴露此服务前，请先修改管理员密码。在桌面应用中可运行 unsloth studio reset-password。",
+          explicitlyDisabled:
+            "本次启动关闭了 Cloudflare 隧道（--no-cloudflare，unsloth start 也会设置该参数）。请改用 unsloth studio 重新启动以使用远程访问。",
+          launchManaged: "此隧道由启动命令管理。",
+          colabManaged: "此隧道由 Colab 运行时管理。",
+          colab: "远程访问设置由 Colab 运行时管理。",
+        },
+      },
+      lan: {
+        title: "局域网访问",
+        localNetwork: "本地网络",
+        localNetworkDescription:
+          "在 Wi-Fi 或有线网络中的其他设备上使用 Unsloth 及其 API。",
+        qrDialogDescription: "在同一网络中的设备上扫描，即可打开此地址。",
+        networkAddress: "网络地址",
+        networkAddresses: "网络地址",
+        staleAddress:
+          "此地址已不在本机上，访问不到任何内容。请停止并重新启动局域网访问，以使用当前地址。",
+        keylessNoteScope: "此网络中的任何人都可以免密钥使用推理 API。",
+        publicAddressWarning:
+          "{url} 是公网地址，访问范围会超出本地网络。任何拿到密码或 API 密钥的人都能登录并在这台电脑上运行代码。",
+        webUiNote:
+          "此网络中任何持有密码或 API 密钥的人都能登录并在这台电脑上运行代码。",
+        apiOnlyNote:
+          "本次启动只提供 API，网络中的设备可以调用 API，但无法打开网页界面。",
+        firewallHint:
+          "其他设备连不上？请在本机防火墙中放行 Unsloth，并确认两台设备处于同一网络（访客 Wi-Fi 常常会把设备隔离）。",
+        port: "端口",
+        portDescription:
+          "自动模式会依次尝试 8888，然后是 8889–8908；自定义模式只使用指定端口。修改前需先停止局域网访问。",
+        portInvalid: "请输入 1 到 65535 之间的端口。",
+        portModeAria: "局域网端口模式",
+        customPortAria: "自定义局域网端口",
+        portSaveError: "无法保存局域网端口。",
+        addresses: "地址",
+        addressesDescription:
+          "自动模式使用本机的全部地址（含公网地址）；选择模式只使用你勾选的地址，例如 Tailscale 地址。修改前需先停止局域网访问，并在启动前保存。",
+        addressModeAria: "局域网地址模式",
+        addressesLegend: "要使用的局域网地址",
+        noAddress: "本机未检测到网络地址。",
+        addressesEmpty: "请至少勾选一个地址，或改用自动模式。",
+        addressesSaveError: "无法保存局域网地址。",
+        publicInternetAddress: "公网地址",
+        virtualNetwork: "本机虚拟网络",
+        notOnMachine: "当前不在本机上",
+        keylessStatus: "免密钥 API 状态",
+        keylessBadgeInference: "推理",
+        keylessBadgeFull: "本地完全访问",
+        keylessBadgeOff: "已关闭",
+        keylessRequired: "局域网 API 请求需要身份验证。",
+        keylessColab: "无论保存的范围如何，Colab 都不会获得免密钥访问。",
+        keylessFull:
+          "完全免密钥访问仅限本机，绝不会在局域网或公网 URL 上开放。",
+        keylessToolsOn: "Agent 工具已单独开启。",
+        keylessToolsOff: "除非单独授权，Agent 工具保持关闭。",
+        keylessEligiblePublic:
+          "在本机和当前私有局域网内，推理可以免密钥使用，但列出的公网 URL 始终需要密钥。{tools}",
+        keylessEligible: "在本机和当前私有局域网内，推理可以免密钥使用。{tools}",
+        keylessLocalhostOnly:
+          "推理仅在本机免密钥；局域网调用方需要一个处于活动状态的私有监听。{tools}",
+        autoStart: "自动启动",
+        autoStartDescription:
+          "每次启动时都把 Unsloth 接入网络。现在停止并不会关闭此项。",
+        block: {
+          serverStarting: "Unsloth 仍在启动中。",
+          passwordDesktop: "将此服务接入网络前，请先设置远程密码。",
+          passwordWeb:
+            "将此服务接入网络前，请先修改管理员密码。在桌面应用中可运行 unsloth studio reset-password。",
+          launchWildcard:
+            "本次启动绑定了所有网络接口{option}，因此 Unsloth 已经在网络上了。",
+          launchBind:
+            "本次启动绑定了 {host}（--host {host}），因此 Unsloth 已经在网络上了。",
+          launchPlain: "本次启动已经把 Unsloth 接入网络。",
+          secureLaunch:
+            "本次启动使用了 --secure，只通过 Cloudflare 链接提供服务并关闭裸端口。请去掉 --secure 重新启动以使用局域网访问。",
+          colab: "局域网访问由 Colab 运行时管理，而 Colab 没有可加入的本地网络。",
+        },
+        error: {
+          noLanAddress:
+            "未检测到网络地址。请将本机连接到 Wi-Fi 或有线网络后重试。",
+          bindFailedAuto: "无法打开 8888 到 8908 之间的任何自动局域网端口。",
+          bindFailedPort:
+            "端口 {port} 不可用。请停止占用它的应用，或改用其他自定义端口。",
+          selectedAddressUnavailable:
+            "所选地址当前都不在本机上。请连接对应网络，或改用其他地址。",
+          listenerStartFailed: "网络监听未能启动，请查看日志了解详情。",
+          stopTimedOut: "局域网访问无法确认端口已关闭，请查看日志后重试。",
+          generic: "局域网访问启动失败。",
+        },
+      },
+      keyless: {
+        title: "免密钥 API 访问",
+        description:
+          "无需创建 API 密钥，即可在其他应用中使用 Unsloth。登录方式不变；公开 URL 和 Colab 始终需要密钥。",
+        suspended:
+          "此安装实例存在其他账户时该项关闭：每个请求都需要密钥。",
+        loadError: "无法加载免密钥 API 访问设置。",
+        saveError: "无法更新免密钥 API 访问设置。",
+        chatInference: "对话与推理",
+        chatInferenceDescription:
+          "在本机和处于活动状态的私有局域网上，提供已获批准的 OpenAI 与 Anthropic 推理端点。",
+        everythingElse: "其他全部功能",
+        everythingElseDescription:
+          "同时开放训练、文件和设置，但仅限本机回环调用方。",
+        allowTools: "允许使用工具",
+        allowToolsDescription:
+          "允许免密钥调用方使用内置的 Python、终端和网页搜索工具。默认关闭，需手动开启。",
+        cancel: "取消",
+        exposurePublic:
+          "当前存在活动的公开 URL 或隧道，因此在停止之前，本机的免密钥访问处于关闭状态。",
+        exposureColab: "此 Colab 运行时无法获得免密钥访问。",
+        confirmInferenceTitle: "允许免密钥对话吗？",
+        confirmInferenceBody:
+          "在本机和处于活动状态的私有局域网监听上，推理将无需密钥即可使用。公开 URL 和 Colab 始终需要身份验证；训练、文件和设置仍然需要。{warning}",
+        confirmInferenceAction: "允许对话",
+        confirmFullTitle: "允许本机完全免密钥访问吗？",
+        confirmFullBody:
+          "本机调用方将可以对话、发起训练，并读取、修改和删除文件与设置。完全免密钥访问绝不会在局域网、公开绑定或 URL、隧道或 Colab 上生效。{warning}",
+        confirmFullAction: "全部允许",
+        confirmToolsTitle: "允许免密钥调用方运行工具吗？",
+        confirmToolsBody:
+          "符合条件且免密钥的调用方还能通过模型运行 Python、终端和网页搜索工具。这是与 API 访问相互独立的一项授权。{warning}",
+        confirmToolsAction: "允许使用工具",
+      },
+      cors: {
+        label: "浏览器访问",
+        title: "浏览器访问（CORS）",
+        description:
+          "允许其他地址上的网页（例如运行在 localhost 上的网页）在浏览器中调用 Unsloth。Unsloth Desktop 本身始终被允许。命令行工具和服务器不需要此项。",
+        loadError: "无法加载允许的网页来源。",
+        saveError: "无法更新允许的网页来源。",
+        blockedTitle: "刚刚被拦截",
+        blockedDescription:
+          "这些页面尝试访问 Unsloth，但被浏览器拒绝。请只允许你认识的来源。",
+        allow: "允许",
+        allowedTitle: "已允许的地址",
+        empty: "暂无。如果某个网页提示无法连接，请回到这里，它的地址会列在上方供你允许。",
+        setByEnv: "由 UNSLOTH_CORS_ORIGINS 设置",
+        remove: "移除 {origin}",
+        placeholder: "http://localhost:3000",
+        addressAria: "要允许的网页地址",
+        add: "添加",
+        anyPage: "本机的任意网页",
+        loopbackOn: "本次启动已开启（UNSLOTH_CORS_ALLOW_LOOPBACK）。",
+        loopbackOff:
+          "允许来自 localhost、127.0.0.1 或 [::1] 任意端口的网页访问。适合开发服务器；本机上任何程序都能提供这样的网页。",
+      },
     },
     mcp: {
       title: "Unsloth MCP",

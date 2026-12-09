@@ -72,3 +72,13 @@ export UNSLOTH_MODEL_SOURCE=modelscope   # 需要 pip install modelscope
 - 文档正文里的 `huggingface.co` 链接没有改，它们只是文字说明，不参与下载。
 - 模型上传（`push_to_hub`）仍然走官方；镜像站不提供写入。
 - 第三方代理（gh-proxy）可用性不由本项目保证，失效时换一个前缀即可：`UNSLOTH_GH_PROXY=https://ghfast.top/`。
+## 界面中文化
+
+上游 `zh-CN` 语言包只覆盖了早期页面，「远程与局域网」整页的文案是直接写在组件里的，切中文后仍是英文。本分支把这一页接进了 i18n，并补齐简繁中文：
+
+- 组件：`studio/frontend/src/features/settings/components/` 下的 `remote-access-section.tsx`、`lan-access-section.tsx`、`keyless-api-access-section.tsx`、`cors-origins-section.tsx`、`url-pill.tsx`
+- 状态文案：`api/remote-access-state.ts`、`api/lan-access-state.ts` 的提示函数改为可注入翻译器，多带一个可选的 `t` 参数，不传时回退到英文（老调用点与测试不受影响）
+- 语言包：`src/i18n/locales/en.ts` 新增 `settings.remoteLan.*` 子树，`zh-CN.ts`、`zh-TW.ts` 同步补齐，占位符与英文一一对应
+- 新增 `src/i18n/en-message.ts`：纯英文查表 + 插值，给不能依赖 React 的逻辑模块做默认翻译器
+
+其余页面（图片、视频、模型选择、聊天等约 2800 条文案）仍是上游原样，尚未接入 i18n。

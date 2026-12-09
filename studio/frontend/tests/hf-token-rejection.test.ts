@@ -86,6 +86,13 @@ function withToken(token: string): RequestInit {
 
 test.beforeEach(() => {
   resetHfEndpoints();
+  // These cases pin the official Hub host: the URL literals below have to be the endpoint the
+  // rejection scope keys on. (The fork's hf-mirror default is covered by hf-endpoint.test.ts.)
+  setHfEndpoints(
+    "https://huggingface.co",
+    "https://datasets-server.huggingface.co",
+    "huggingface",
+  );
   clearHfTokenRejected();
 });
 

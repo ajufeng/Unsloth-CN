@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
+import { enMessage } from "../../../i18n/en-message.ts";
+import type { MessageTranslator } from "./remote-access-state.ts";
+
 export type LanAccessState = "off" | "online" | "error";
 export type LanAccessOwner = "launch" | "settings" | null;
 export type LanKeylessScope = "off" | "inference" | "full";
@@ -180,26 +183,27 @@ export function staleLanUrls(status: LanAccessStatus): string[] {
 
 export function keylessLanAccessDescription(
   status: LanAccessStatus | null,
+  t: MessageTranslator = enMessage,
 ): string {
   if (!status || status.keylessScope === "off") {
-    return "Authentication is required for LAN API requests.";
+    return t("settings.remoteLan.lan.keylessRequired");
   }
   if (status.blockReason === "colab") {
-    return "Colab never receives keyless access, regardless of the saved scope.";
+    return t("settings.remoteLan.lan.keylessColab");
   }
   if (status.keylessScope === "full") {
-    return "Full keyless access is localhost-only and is never granted over LAN or public URLs.";
+    return t("settings.remoteLan.lan.keylessFull");
   }
   const tools = status.keylessTools
-    ? " Agent tools are separately enabled."
-    : " Agent tools remain off unless separately granted.";
+    ? t("settings.remoteLan.lan.keylessToolsOn")
+    : t("settings.remoteLan.lan.keylessToolsOff");
   if (status.keylessLanEligible && status.publicUrls.length > 0) {
-    return `Inference can be keyless on localhost and an active private LAN, but never through the listed public URL.${tools}`;
+    return t("settings.remoteLan.lan.keylessEligiblePublic", { tools });
   }
   if (status.keylessLanEligible) {
-    return `Inference can be keyless on localhost and this active private LAN.${tools}`;
+    return t("settings.remoteLan.lan.keylessEligible", { tools });
   }
-  return `Inference is keyless on localhost; LAN callers require an active private listener.${tools}`;
+  return t("settings.remoteLan.lan.keylessLocalhostOnly", { tools });
 }
 
 export const LAN_ACCESS_POLL_MS = 5000;
@@ -297,34 +301,40 @@ export function lanAccessStopDisconnectsOrigin(
   });
 }
 
-function launchManagedMessage(status: LanAccessStatus): string {
+function launchManagedMessage(
+  status: LanAccessStatus,
+  t: MessageTranslator,
+): string {
   if (status.wildcardBind) {
     const option = status.bindHost ? ` (--host ${status.bindHost})` : "";
-    return `This launch binds every network interface${option}, so Unsloth is on the network already.`;
+    return t("settings.remoteLan.lan.block.launchWildcard", { option });
   }
   if (!status.bindHost) {
-    return "This launch already puts Unsloth on the network.";
+    return t("settings.remoteLan.lan.block.launchPlain");
   }
-  return `This launch binds ${status.bindHost} (--host ${status.bindHost}), so Unsloth is on the network already.`;
+  return t("settings.remoteLan.lan.block.launchBind", {
+    host: status.bindHost,
+  });
 }
 
 export function lanAccessBlockMessage(
   status: LanAccessStatus | null,
   isDesktop: boolean,
+  t: MessageTranslator = enMessage,
 ): string | null {
   switch (status?.blockReason) {
     case "server_starting":
-      return "Unsloth is still starting.";
+      return t("settings.remoteLan.lan.block.serverStarting");
     case "admin_password_change_required":
       return isDesktop
-        ? "Set a remote password before putting this server on the network."
-        : "Change the administrator password before putting this server on the network. In the desktop app, run unsloth studio reset-password.";
+        ? t("settings.remoteLan.lan.block.passwordDesktop")
+        : t("settings.remoteLan.lan.block.passwordWeb");
     case "launch_managed":
-      return launchManagedMessage(status);
+      return launchManagedMessage(status, t);
     case "secure_launch":
-      return "This launch used --secure, which serves only through the Cloudflare link and keeps the raw port closed. Relaunch without --secure to use LAN access.";
+      return t("settings.remoteLan.lan.block.secureLaunch");
     case "colab":
-      return "LAN access is managed by the Colab runtime, which has no local network to join.";
+      return t("settings.remoteLan.lan.block.colab");
     default:
       return null;
   }
@@ -333,24 +343,27 @@ export function lanAccessBlockMessage(
 export function lanAccessErrorMessage(
   error: string | null,
   configuredPort: number | null = null,
+  t: MessageTranslator = enMessage,
 ): string | null {
   switch (error) {
     case "no_lan_address":
-      return "No network address found. Connect this machine to Wi-Fi or a wired network, then try again.";
+      return t("settings.remoteLan.lan.error.noLanAddress");
     case "bind_failed":
       return configuredPort === null
-        ? "Could not open any automatic LAN port from 8888 to 8908."
-        : `Port ${configuredPort} is unavailable. Stop the app using it or choose another custom port.`;
+        ? t("settings.remoteLan.lan.error.bindFailedAuto")
+        : t("settings.remoteLan.lan.error.bindFailedPort", {
+            port: configuredPort,
+          });
     case "selected_address_unavailable":
-      return "None of the chosen addresses is on this machine right now. Connect that network, or choose another address.";
+      return t("settings.remoteLan.lan.error.selectedAddressUnavailable");
     case "listener_start_failed":
-      return "The network listener did not start. Check the logs for details.";
+      return t("settings.remoteLan.lan.error.listenerStartFailed");
     case "stop_timed_out":
-      return "LAN access could not confirm the port closed. Check the logs, then try again.";
+      return t("settings.remoteLan.lan.error.stopTimedOut");
     case null:
     case undefined:
       return null;
     default:
-      return "LAN access failed to start.";
+      return t("settings.remoteLan.lan.error.generic");
   }
 }

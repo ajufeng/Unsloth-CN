@@ -328,7 +328,10 @@ export function ApiKeysTab() {
 
       {isOwner ? (
         <>
-          <RemoteAccessSection title="Cloudflare HTTPS" inline={true} />
+          <RemoteAccessSection
+            title={t("settings.remoteLan.remote.titleApi")}
+            inline={true}
+          />
 
           <ModelMemorySection variant="api" />
 

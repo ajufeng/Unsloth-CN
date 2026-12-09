@@ -31,14 +31,15 @@ const {
   fetchWithTimeout,
 } = await import("../src/features/hub/lib/network.ts");
 
-test("before /api/health answers, both endpoints are the official ones", () => {
+test("before /api/health answers, both endpoints are the Chinese-mirror defaults", () => {
   resetHfEndpoints();
-  assert.equal(getHfEndpoint(), "https://huggingface.co");
+  // This fork defaults the Hub to hf-mirror so a fresh install reaches it from mainland China.
+  assert.equal(getHfEndpoint(), "https://hf-mirror.com");
   assert.equal(
     getHfDatasetsServerBase(),
     "https://datasets-server.huggingface.co",
   );
-  assert.equal(DEFAULT_HF_ENDPOINT, "https://huggingface.co");
+  assert.equal(DEFAULT_HF_ENDPOINT, "https://hf-mirror.com");
   assert.equal(
     DEFAULT_DATASETS_SERVER,
     "https://datasets-server.huggingface.co",
@@ -115,7 +116,7 @@ test("a non-string value cannot crash the getter", () => {
   for (const junk of [42, {}, [], true, () => undefined]) {
     setHfEndpoints(junk as unknown as string, junk as unknown as string);
   }
-  assert.equal(getHfEndpoint(), "https://huggingface.co");
+  assert.equal(getHfEndpoint(), DEFAULT_HF_ENDPOINT);
 });
 
 test("the datasets server stays independent of the hub mirror", () => {

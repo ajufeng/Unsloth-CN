@@ -3959,6 +3959,214 @@ export const zhTW = {
     remoteLan: {
       title: "遠端與區域網路",
       description: "透過區域網路或臨時公開 URL，從您的其他裝置存取此 Unsloth。",
+      status: {
+        off: "已關閉",
+        starting: "正在啟動",
+        online: "已上線",
+        stopping: "正在停止",
+        error: "發生錯誤",
+        unavailable: "無法使用",
+        launchManaged: "由啟動指令管理",
+        settingsManaged: "由設定管理",
+        colabManaged: "由 Colab 執行環境管理",
+      },
+      common: {
+        start: "啟動",
+        starting: "正在啟動…",
+        stop: "停止",
+        stopping: "正在停止…",
+        save: "儲存",
+        automatic: "自動",
+        custom: "自訂",
+        choose: "選擇",
+        copied: "已複製",
+        copyUrl: "複製 URL",
+        copyUrlAria: "複製 {url}",
+        openOnPhone: "在手機上開啟",
+        qrShowAria: "顯示 {url} 的 QR 碼",
+      },
+      remote: {
+        title: "遠端存取",
+        titleApi: "Cloudflare HTTPS",
+        cloudflareUrl: "Cloudflare URL",
+        cloudflareUrlDescription:
+          "透過安全、臨時的 Cloudflare URL，在其他裝置上使用 Unsloth 及其 API。",
+        allowTools: "允許呼叫工具",
+        allowToolsDescription:
+          "此 URL 開啟期間允許執行工具呼叫。工具呼叫可以在這台電腦上執行程式碼。",
+        allowMcp: "允許 MCP",
+        allowMcpDescription:
+          "此 URL 開啟期間，允許執行本機指令的 MCP 伺服器運作。",
+        password: "遠端密碼",
+        passwordMulti:
+          "此處變更的是安裝執行個體擁有者的密碼，其他帳戶使用各自的密碼登入。",
+        passwordSingle:
+          "遠端瀏覽器以 unsloth 身分登入，Unsloth 桌面應用程式則維持自動登入。",
+        autoStart: "自動啟動",
+        autoStartDescription:
+          "每次啟動 Unsloth 時都建立新的遠端 URL。現在停止並不會關閉此項。",
+        qrDialogDescription: "掃描後可在手機瀏覽器中開啟此遠端 URL。",
+        error: {
+          cloudflaredUnavailable:
+            "無法下載 cloudflared。請檢查網路連線，或自行安裝 cloudflared（例如 brew install cloudflared）後重試。",
+          noUrl: "Cloudflare 沒有配發 URL。請檢查連線，稍後再試。",
+          rateLimited: "Cloudflare 已對請求限流，請稍後再試。",
+          noConnection: "Cloudflare 無法建立連線，可能是防火牆或 VPN 阻擋。",
+          urlUnreachable: "URL 已產生但沒有回應，請重試。",
+          exited: "Cloudflare 通道意外停止，請重新啟動。",
+          couldNotStop:
+            "無法停止上一個 Cloudflare 通道。請先停止它，再啟動新的通道。",
+        },
+        block: {
+          serverStarting: "Unsloth 仍在啟動中。",
+          passwordDesktop: "對外開放此服務前，請先設定遠端密碼。",
+          passwordWeb:
+            "對外開放此服務前，請先變更管理員密碼。在桌面應用程式中可執行 unsloth studio reset-password。",
+          explicitlyDisabled:
+            "本次啟動關閉了 Cloudflare 通道（--no-cloudflare，unsloth start 也會設定此參數）。請改用 unsloth studio 重新啟動以使用遠端存取。",
+          launchManaged: "此通道由啟動指令管理。",
+          colabManaged: "此通道由 Colab 執行環境管理。",
+          colab: "遠端存取設定由 Colab 執行環境管理。",
+        },
+      },
+      lan: {
+        title: "區域網路存取",
+        localNetwork: "本機網路",
+        localNetworkDescription:
+          "在 Wi-Fi 或有線網路中的其他裝置上使用 Unsloth 及其 API。",
+        qrDialogDescription: "在同一網路中的裝置上掃描，即可開啟此位址。",
+        networkAddress: "網路位址",
+        networkAddresses: "網路位址",
+        staleAddress:
+          "此位址已不在本機上，無法連到任何內容。請停止並重新啟動區域網路存取，以使用目前位址。",
+        keylessNoteScope: "此網路中的任何人都可以免金鑰使用推論 API。",
+        publicAddressWarning:
+          "{url} 是公開網際網路位址，存取範圍會超出本機網路。任何取得密碼或 API 金鑰的人都能登入並在這台電腦上執行程式碼。",
+        webUiNote:
+          "此網路中任何持有密碼或 API 金鑰的人都能登入並在這台電腦上執行程式碼。",
+        apiOnlyNote:
+          "本次啟動只提供 API，網路中的裝置可以呼叫 API，但無法開啟網頁介面。",
+        firewallHint:
+          "其他裝置連不上？請在本機防火牆中允許 Unsloth，並確認兩台裝置位於同一網路（訪客 Wi-Fi 常會隔離裝置）。",
+        port: "連接埠",
+        portDescription:
+          "自動模式會依序嘗試 8888，然後是 8889–8908；自訂模式只使用指定連接埠。變更前需先停止區域網路存取。",
+        portInvalid: "請輸入 1 到 65535 之間的連接埠。",
+        portModeAria: "區域網路連接埠模式",
+        customPortAria: "自訂區域網路連接埠",
+        portSaveError: "無法儲存區域網路連接埠。",
+        addresses: "位址",
+        addressesDescription:
+          "自動模式使用本機的全部位址（含公開位址）；選擇模式只使用您勾選的位址，例如 Tailscale 位址。變更前需先停止區域網路存取，並在啟動前儲存。",
+        addressModeAria: "區域網路位址模式",
+        addressesLegend: "要使用的區域網路位址",
+        noAddress: "本機未偵測到網路位址。",
+        addressesEmpty: "請至少勾選一個位址，或改用自動模式。",
+        addressesSaveError: "無法儲存區域網路位址。",
+        publicInternetAddress: "公開網際網路位址",
+        virtualNetwork: "本機虛擬網路",
+        notOnMachine: "目前不在本機上",
+        keylessStatus: "免金鑰 API 狀態",
+        keylessBadgeInference: "推論",
+        keylessBadgeFull: "本機完整存取",
+        keylessBadgeOff: "已關閉",
+        keylessRequired: "區域網路 API 請求需要身分驗證。",
+        keylessColab: "無論儲存的範圍為何，Colab 都不會取得免金鑰存取。",
+        keylessFull: "完整免金鑰存取僅限本機，絕不會在區域網路或公開 URL 上開放。",
+        keylessToolsOn: "Agent 工具已另行開啟。",
+        keylessToolsOff: "除非另行授權，Agent 工具維持關閉。",
+        keylessEligiblePublic:
+          "在本機與目前私有區域網路內，推論可以免金鑰使用，但列出的公開 URL 一律需要金鑰。{tools}",
+        keylessEligible: "在本機與目前私有區域網路內，推論可以免金鑰使用。{tools}",
+        keylessLocalhostOnly:
+          "推論僅在本機免金鑰；區域網路呼叫端需要一個作用中的私有監聽。{tools}",
+        autoStart: "自動啟動",
+        autoStartDescription:
+          "每次啟動時都將 Unsloth 接入網路。現在停止並不會關閉此項。",
+        block: {
+          serverStarting: "Unsloth 仍在啟動中。",
+          passwordDesktop: "將此服務接入網路前，請先設定遠端密碼。",
+          passwordWeb:
+            "將此服務接入網路前，請先變更管理員密碼。在桌面應用程式中可執行 unsloth studio reset-password。",
+          launchWildcard:
+            "本次啟動綁定了所有網路介面{option}，因此 Unsloth 已經在網路上了。",
+          launchBind:
+            "本次啟動綁定了 {host}（--host {host}），因此 Unsloth 已經在網路上了。",
+          launchPlain: "本次啟動已將 Unsloth 接入網路。",
+          secureLaunch:
+            "本次啟動使用了 --secure，只透過 Cloudflare 連結提供服務並關閉原始連接埠。請去掉 --secure 重新啟動以使用區域網路存取。",
+          colab: "區域網路存取由 Colab 執行環境管理，而 Colab 沒有可加入的本機網路。",
+        },
+        error: {
+          noLanAddress:
+            "未偵測到網路位址。請將本機連線到 Wi-Fi 或有線網路後重試。",
+          bindFailedAuto:
+            "無法開啟 8888 到 8908 之間的任何自動區域網路連接埠。",
+          bindFailedPort:
+            "連接埠 {port} 無法使用。請停止佔用它的應用程式，或改用其他自訂連接埠。",
+          selectedAddressUnavailable:
+            "所選位址目前都不在本機上。請連線對應網路，或改用其他位址。",
+          listenerStartFailed: "網路監聽未能啟動，請查看記錄了解詳情。",
+          stopTimedOut: "區域網路存取無法確認連接埠已關閉，請查看記錄後重試。",
+          generic: "區域網路存取啟動失敗。",
+        },
+      },
+      keyless: {
+        title: "免金鑰 API 存取",
+        description:
+          "不必建立 API 金鑰，就能在其他應用程式中使用 Unsloth。登入方式不變；公開 URL 與 Colab 一律需要金鑰。",
+        suspended: "此安裝執行個體還有其他帳戶時本項關閉：每個請求都需要金鑰。",
+        loadError: "無法載入免金鑰 API 存取設定。",
+        saveError: "無法更新免金鑰 API 存取設定。",
+        chatInference: "對話與推論",
+        chatInferenceDescription:
+          "在本機與作用中的私有區域網路上，提供已核准的 OpenAI 與 Anthropic 推論端點。",
+        everythingElse: "其他全部功能",
+        everythingElseDescription:
+          "同時開放訓練、檔案與設定，但僅限本機回送呼叫端。",
+        allowTools: "允許使用工具",
+        allowToolsDescription:
+          "允許免金鑰呼叫端使用內建的 Python、終端機與網頁搜尋工具。預設關閉，需手動開啟。",
+        cancel: "取消",
+        exposurePublic:
+          "目前有作用中的公開 URL 或通道，因此在停止之前，本機的免金鑰存取處於關閉狀態。",
+        exposureColab: "此 Colab 執行環境無法取得免金鑰存取。",
+        confirmInferenceTitle: "允許免金鑰對話嗎？",
+        confirmInferenceBody:
+          "在本機與作用中的私有區域網路監聽上，推論將不需金鑰即可使用。公開 URL 與 Colab 一律需要身分驗證；訓練、檔案與設定仍然需要。{warning}",
+        confirmInferenceAction: "允許對話",
+        confirmFullTitle: "允許本機完整免金鑰存取嗎？",
+        confirmFullBody:
+          "本機呼叫端將可以對話、啟動訓練，並讀取、修改與刪除檔案與設定。完整免金鑰存取絕不會在區域網路、公開繫結或 URL、通道或 Colab 上生效。{warning}",
+        confirmFullAction: "全部允許",
+        confirmToolsTitle: "允許免金鑰呼叫端執行工具嗎？",
+        confirmToolsBody:
+          "符合資格且免金鑰的呼叫端還能透過模型執行 Python、終端機與網頁搜尋工具。這是與 API 存取相互獨立的一項授權。{warning}",
+        confirmToolsAction: "允許使用工具",
+      },
+      cors: {
+        label: "瀏覽器存取",
+        title: "瀏覽器存取（CORS）",
+        description:
+          "允許其他位址上的網頁（例如執行在 localhost 上的網頁）在瀏覽器中呼叫 Unsloth。Unsloth Desktop 本身一律允許。命令列工具與伺服器不需要此項。",
+        loadError: "無法載入允許的網頁來源。",
+        saveError: "無法更新允許的網頁來源。",
+        blockedTitle: "剛剛被封鎖",
+        blockedDescription:
+          "這些頁面嘗試存取 Unsloth，但被瀏覽器拒絕。請只允許您認識的來源。",
+        allow: "允許",
+        allowedTitle: "已允許的位址",
+        empty: "尚無。如果某個網頁表示無法連線，請回到這裡，它的位址會列在上方供您允許。",
+        setByEnv: "由 UNSLOTH_CORS_ORIGINS 設定",
+        remove: "移除 {origin}",
+        placeholder: "http://localhost:3000",
+        addressAria: "要允許的網頁位址",
+        add: "新增",
+        anyPage: "本機的任意網頁",
+        loopbackOn: "本次啟動已開啟（UNSLOTH_CORS_ALLOW_LOOPBACK）。",
+        loopbackOff:
+          "允許來自 localhost、127.0.0.1 或 [::1] 任意連接埠的網頁存取。適合開發伺服器；本機上任何程式都能提供這樣的網頁。",
+      },
     },
     apiKeys: {
       requestUsage: {

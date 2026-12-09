@@ -40,10 +40,10 @@ CLEAN = "clean"
 REVIEW = "review"
 FLAGGED = "flagged"
 
-_PYPI_RELEASE_URL = "https://pypi.org/pypi/{name}/{version}/json"
+_PYPI_RELEASE_URL = "https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/{version}/json"
 _OSV_BATCH_URL = "https://api.osv.dev/v1/querybatch"
 # Wheels come only from PyPI's file host, never a URL a JSON body could redirect us to.
-_TRUSTED_FILE_HOST = "https://files.pythonhosted.org/"
+_TRUSTED_FILE_HOST = "https://pypi.tuna.tsinghua.edu.cn/"
 
 _JSON_TIMEOUT_SECONDS = 10.0
 _JSON_MAX_BYTES = 8 << 20

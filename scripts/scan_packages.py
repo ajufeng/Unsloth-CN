@@ -1708,7 +1708,7 @@ def _pip_download_env() -> dict[str, str]:
     env = {**os.environ}
     for key in [k for k in env if k.startswith("PIP_")]:
         env.pop(key, None)
-    env["PIP_INDEX_URL"] = "https://pypi.org/simple"
+    env["PIP_INDEX_URL"] = "https://pypi.tuna.tsinghua.edu.cn/simple"
     env["PIP_EXTRA_INDEX_URL"] = ""
     env["PIP_CONFIG_FILE"] = "/dev/null"
     env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
@@ -1718,7 +1718,7 @@ def _pip_download_env() -> dict[str, str]:
 # The index-URL pin backs up the env scrub; `--only-binary :all:` avoids running setup.py.
 _PIP_DOWNLOAD_PIN_FLAGS = [
     "--index-url",
-    "https://pypi.org/simple",
+    "https://pypi.tuna.tsinghua.edu.cn/simple",
     "--only-binary",
     ":all:",
 ]
@@ -1783,7 +1783,7 @@ def _spec_pin_version(spec: str) -> str | None:
 
 def _pypi_json(name: str, version: str | None = None) -> dict | None:
     """Fetch PyPI metadata JSON (read-only HTTPS GET, no exec); None on error. With ``version`` it fetches that release's document, whose ``requires_dist`` is accurate for the pin (the project-level doc describes only the latest)."""
-    url = "https://pypi.org/pypi/" + urllib.parse.quote(name, safe = "")
+    url = "https://pypi.tuna.tsinghua.edu.cn/pypi/" + urllib.parse.quote(name, safe = "")
     if version:
         url += "/" + urllib.parse.quote(version, safe = "")
     url += "/json"
@@ -2371,7 +2371,7 @@ def fetch_pypi_versions(name: str) -> list[str]:
 
     Returns versions sorted ascending by version_sort_key.
     """
-    url = f"https://pypi.org/pypi/{name}/json"
+    url = f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/json"
     try:
         req = urllib.request.Request(url, headers = {"Accept": "application/json"})
         with urllib.request.urlopen(req, timeout = 30) as resp:

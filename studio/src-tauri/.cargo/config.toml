@@ -1,0 +1,12 @@
+# CN fork: crates.io is reachable from mainland China but slow and frequently rate-limited.
+# Aliasing the sparse index to rsproxy keeps Cargo.lock byte-identical (the replacement is
+# applied at resolve time, checksums still come from the lock) while every crate and the
+# index itself come from a domestic host.
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+git-fetch-with-cli = true

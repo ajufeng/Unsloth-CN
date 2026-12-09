@@ -39,6 +39,7 @@ if _STUDIO_DIR not in sys.path:
     sys.path.insert(0, _STUDIO_DIR)
 
 from prebuilt_core import DownloadProgress, copy_response_body, make_staging_dir  # noqa: E402
+from cn_mirror import proxied as cn_proxied  # noqa: E402  (CN fork: GitHub proxy)
 
 try:
     from filelock import FileLock, Timeout as FileLockTimeout
@@ -63,7 +64,7 @@ DENIED_SCOPE_PARENT = "parent"
 NODE_MIN_LTS_MAJOR = 24
 NPM_MIN_MAJOR = 11
 
-NODE_DIST_BASE = "https://nodejs.org/dist"
+NODE_DIST_BASE = "https://npmmirror.com/mirrors/node"
 NODE_MIRROR_ENV = "UNSLOTH_NODE_MIRROR"
 
 RETRYABLE_HTTP_STATUS = {408, 429, 500, 502, 503, 504}
@@ -261,6 +262,8 @@ def sleep_backoff(attempt: int) -> None:
 
 
 def download_bytes(url: str, *, timeout: int = 60) -> bytes:
+    # CN fork: GitHub URLs go through the domestic proxy; anything else passes through.
+    url = cn_proxied(url)
     last_exc: Exception | None = None
     for attempt in range(1, HTTP_FETCH_ATTEMPTS + 1):
         try:
@@ -289,6 +292,8 @@ def atomic_replace_from_tempfile(tmp_path: Path, destination: Path) -> None:
 
 def download_file(url: str, destination: Path) -> None:
     destination.parent.mkdir(parents = True, exist_ok = True)
+    # CN fork: GitHub URLs go through the domestic proxy; anything else passes through.
+    url = cn_proxied(url)
     last_exc: Exception | None = None
     for attempt in range(1, HTTP_FETCH_ATTEMPTS + 1):
         tmp_path: Path | None = None

@@ -24,7 +24,7 @@ HEADER = """\
 
 
 def _hashes(name: str, version: str) -> list[str]:
-    url = f"https://pypi.org/pypi/{name}/{version}/json"
+    url = f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/{version}/json"
     with urllib.request.urlopen(url, timeout = 30) as resp:
         files = json.load(resp)["urls"]
     out = []

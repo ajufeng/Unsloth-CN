@@ -20,7 +20,7 @@ import threading
 MXC_SCHEMA_VERSION = "1.0.0"
 PROFILE_ID = "unsloth-mxc-windows-processcontainer-v3"
 RELEASE_REPOSITORY = "microsoft/mxc"
-_DEFAULT_NPM_REGISTRY = "https://registry.npmjs.org/"
+_DEFAULT_NPM_REGISTRY = "https://registry.npmmirror.com/"
 _NPM_TARBALL_PATH = "@microsoft/mxc-sdk/-/mxc-sdk-{version}.tgz"
 # Unlike the frontend build, npm's own variable counts: the archive is pinned by size and sha256.
 _NPM_REGISTRY_ENVS = ("UNSLOTH_NPM_REGISTRY", "NPM_CONFIG_REGISTRY", "npm_config_registry")

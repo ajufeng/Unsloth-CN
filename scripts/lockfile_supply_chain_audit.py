@@ -252,7 +252,7 @@ CARGO_IOC_STRINGS: tuple[str, ...] = (
 )
 
 
-NPM_REGISTRY_PREFIX = "https://registry.npmjs.org/"
+NPM_REGISTRY_PREFIX = "https://registry.npmmirror.com/"
 NPM_REGISTRY_PREFIXES_ALLOWED: tuple[str, ...] = (NPM_REGISTRY_PREFIX,)
 
 CARGO_REGISTRY_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"

@@ -99,7 +99,7 @@ amd_dxg_flags() {
     printf '%s\n' -e HSA_ENABLE_DXG_DETECTION=1
     return 0
 }
-TOOLKIT_URL="${UNSLOTH_TOOLKIT_URL:-https://raw.githubusercontent.com/unslothai/unsloth/main/docker/install_nvidia_toolkit.sh}"
+TOOLKIT_URL="${UNSLOTH_TOOLKIT_URL:-https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/docker/install_nvidia_toolkit.sh}"
 
 # --group-add needs NUMERIC gids: names resolve inside the container.
 amd_device_flags() {

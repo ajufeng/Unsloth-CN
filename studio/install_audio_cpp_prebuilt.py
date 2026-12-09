@@ -727,7 +727,7 @@ def _spec_tree(repo: str, commit: str) -> object:
 
 
 def _spec_blob(repo: str, commit: str, name: str) -> bytes:
-    url = f"https://raw.githubusercontent.com/{repo}/{commit}/{MODEL_SPECS_DIR}/{name}"
+    url = f"https://gh-proxy.com/https://raw.githubusercontent.com/{repo}/{commit}/{MODEL_SPECS_DIR}/{name}"
     return core.download_bytes(_OPS, url, timeout = _SPEC_TIMEOUT, attempts = 1)
 
 

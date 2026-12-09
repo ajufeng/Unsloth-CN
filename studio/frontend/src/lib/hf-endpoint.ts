@@ -7,7 +7,9 @@
 import { useStore } from "zustand";
 import { createStore } from "zustand/vanilla";
 
-export const DEFAULT_HF_ENDPOINT = "https://huggingface.co";
+// CN fork: the backend reports hf-mirror.com as its default too (utils/hf_endpoint.py);
+// this is only the pre-health-check placeholder, so the two must agree.
+export const DEFAULT_HF_ENDPOINT = "https://hf-mirror.com";
 export const DEFAULT_DATASETS_SERVER = "https://datasets-server.huggingface.co";
 
 export type HubSource = "huggingface" | "modelscope";

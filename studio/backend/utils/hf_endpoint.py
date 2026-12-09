@@ -15,7 +15,9 @@ from utils.utils import hf_endpoint_url
 
 logger = logging.getLogger(__name__)
 
-_DEFAULT_HF_ENDPOINT = "https://huggingface.co"
+# CN fork: the mainland mirror is the default hub. HF_ENDPOINT still wins when set, and
+# setting it back to https://huggingface.co restores the upstream behaviour.
+_DEFAULT_HF_ENDPOINT = "https://hf-mirror.com"
 _DEFAULT_DATASETS_SERVER = "https://datasets-server.huggingface.co"
 
 # Reported when the configured value is not reachable by this client.

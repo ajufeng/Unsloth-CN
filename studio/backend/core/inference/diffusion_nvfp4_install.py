@@ -75,7 +75,7 @@ FLASHINFER_JIT_CACHE_CUDA = FLASHINFER_RELEASES[0].jit_cache_cuda
 FLASHINFER_JIT_CACHE_ARCH = {(10, 0): "sm100a", (10, 3): "sm103a", (12, 0): "sm120f"}
 
 # Short-timeout HEAD: a host with no route refuses in seconds, not minutes of pip retries.
-_PYPI_PROBE_URL = "https://pypi.org/simple/flashinfer-python/"
+_PYPI_PROBE_URL = "https://pypi.tuna.tsinghua.edu.cn/simple/flashinfer-python/"
 _CUSTOM_INDEX_ENVS = ("UV_INDEX_URL", "UV_DEFAULT_INDEX", "PIP_INDEX_URL")
 # uv ranks these above its default index and stops at the first that has a package; pip never reads them.
 _UV_INDEX_ENVS = ("UV_INDEX", "UV_EXTRA_INDEX_URL", "UV_FIND_LINKS")

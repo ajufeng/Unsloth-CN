@@ -113,7 +113,7 @@ RUN set -eux \
  && ${VENV}/bin/uv pip install \
         --python ${VENV}/bin/python \
         --index-strategy unsafe-best-match \
-        --extra-index-url https://download.pytorch.org/whl/cu128 \
+        --extra-index-url https://mirrors.nju.edu.cn/pytorch/whl/cu128 \
         "torch==2.11.0" "torchvision==0.26.0" "torchaudio==2.11.0" \
         ${XFORMERS_PIN} \
         "triton>=3.6.0" \
@@ -154,7 +154,7 @@ RUN set -eux \
             --pre \
             --index-strategy unsafe-best-match \
             --extra-index-url https://wheels.vllm.ai/nightly \
-            --extra-index-url https://download.pytorch.org/whl/cu128 \
+            --extra-index-url https://mirrors.nju.edu.cn/pytorch/whl/cu128 \
             "torch==2.11.0" \
             vllm \
        && ${VENV}/bin/uv pip install \
@@ -244,7 +244,7 @@ RUN if [ "${TARGETARCH:-amd64}" = "amd64" ]; then \
 RUN set -eux \
  && { ${VENV}/bin/uv pip install \
         --python ${VENV}/bin/python \
-        --index-url https://download.pytorch.org/whl/cu128 \
+        --index-url https://mirrors.nju.edu.cn/pytorch/whl/cu128 \
         "torchcodec==0.11.0" \
    && ${VENV}/bin/uv pip install --python ${VENV}/bin/python nvidia-npp-cu12; } \
  || echo ">> torchcodec bake skipped (no matching wheel for ${TARGETARCH:-amd64})"

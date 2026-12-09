@@ -51,7 +51,7 @@ DATA_DIR = HERE / "data"
 PYPI_CACHE_DIR = DATA_DIR / "pypi_cache"
 
 COLAB_PIP_FREEZE_URL = (
-    "https://raw.githubusercontent.com/googlecolab/backend-info/main/pip-freeze.gpu.txt"
+    "https://gh-proxy.com/https://raw.githubusercontent.com/googlecolab/backend-info/main/pip-freeze.gpu.txt"
 )
 COLAB_FALLBACK_FILE = DATA_DIR / "colab_pip_freeze.gpu.txt"
 
@@ -228,7 +228,7 @@ COLAB_STRICT_ORACLE = "pip-freeze.gpu.txt"
 COLAB_STRICT_ORACLE_KEYS: dict[str, frozenset[str]] = {
     "os-info-gpu.txt": frozenset({"python"}),
 }
-COLAB_ORACLE_BASE_URL = "https://raw.githubusercontent.com/googlecolab/backend-info/main/"
+COLAB_ORACLE_BASE_URL = "https://gh-proxy.com/https://raw.githubusercontent.com/googlecolab/backend-info/main/"
 # ----- Compat tables. PRs add rows as new releases land. ----- #
 
 # Lockstep only; torchcodec 0.12+ ABI-stable on torch>=2.11, see rule_inst_004_torchcodec_torch
@@ -2050,7 +2050,7 @@ def pypi_metadata(name: str, version: str) -> dict[str, Any] | None:
             return json.loads(path.read_text())
         except json.JSONDecodeError:
             pass
-    url = f"https://pypi.org/pypi/{name}/{version}/json"
+    url = f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/{version}/json"
     try:
         with urllib.request.urlopen(url, timeout = 10) as r:
             data = json.loads(r.read())

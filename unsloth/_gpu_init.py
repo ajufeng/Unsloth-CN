@@ -282,7 +282,7 @@ def _cuda_torch_install_hint(torch_build):
             f"driver{driver_note}: update the NVIDIA driver, then reinstall torch from a CUDA index."
         )
     tag = "cu{}{}".format(*usable[0])
-    index = f"https://download.pytorch.org/whl/{tag}"
+    index = f"https://mirrors.nju.edu.cn/pytorch/whl/{tag}"
     # Companions unpinned: a leftover version may not exist on this index; torch's pin picks theirs.
     packages = [f"torch=={release}+{tag}"]
     try:

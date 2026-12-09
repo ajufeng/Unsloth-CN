@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REGISTRY_BASE = "https://registry.npmjs.org/"
+REGISTRY_BASE = "https://registry.npmmirror.com/"
 REGISTRY_TIMEOUT_SECS = 5
 
 CRITICAL = "CRITICAL"

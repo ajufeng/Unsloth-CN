@@ -384,7 +384,7 @@ if not torch.cuda.is_available():
     print("  rocm-smi --version   or   cat /opt/rocm/.info/version   or   dkms status")
     print()
     print("If the host is older, upgrade its driver, or rebuild with the matching base:")
-    print("  ROCM_VERSION=<host version> TORCH_INDEX_URL=https://download.pytorch.org/whl/rocm<X.Y> \\")
+    print("  ROCM_VERSION=<host version> TORCH_INDEX_URL=https://mirrors.nju.edu.cn/pytorch/whl/rocm<X.Y> \\")
     print("    bash docker/build.sh --rocm")
     print("If HSA_OVERRIDE_GFX_VERSION is set, a wrong value also produces this.")
     sys.exit(1)
@@ -505,7 +505,7 @@ for i in range(torch.cuda.device_count()):
             print(f"  NOTE: {arch} ({fam}) has no kernels in ROCm {image_rocm}: AMD dropped it after 6.3,")
             print("        so rocBLAS will fail on the first matmul. Rebuild on the last ROCm that carries it")
             print("        (ROCM_GFX=gfx906 leaves out bitsandbytes, which has no gfx906 kernels):")
-            print("          ROCM_GFX=gfx906 ROCM_VERSION=6.3.4 TORCH_INDEX_URL=https://download.pytorch.org/whl/rocm6.3 \\")
+            print("          ROCM_GFX=gfx906 ROCM_VERSION=6.3.4 TORCH_INDEX_URL=https://mirrors.nju.edu.cn/pytorch/whl/rocm6.3 \\")
             print("            bash docker/build.sh --rocm")
         else:
             print(f"  -> {fam} (no prebuilt bitsandbytes kernels for gfx906: 4-bit needs a source build)")

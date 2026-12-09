@@ -1438,7 +1438,7 @@ def _index_arguments(engine: str) -> list[str]:
     extra = profile(engine).get("index")
     return [
         "--index-url",
-        "https://pypi.org/simple",
+        "https://pypi.tuna.tsinghua.edu.cn/simple",
         *(["--extra-index-url", extra] if extra else []),
     ]
 

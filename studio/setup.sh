@@ -400,17 +400,17 @@ _mirror_probe() {
 
 _mirror_url() {
     case "$1" in
-        pypi) echo "https://files.pythonhosted.org/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
+        pypi) echo "https://pypi.tuna.tsinghua.edu.cn/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
         cernet-pypi) echo "$_MIRROR_CERNET/pypi/web/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
-        torch) echo "https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
+        torch) echo "https://mirrors.nju.edu.cn/pytorch/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
         cernet-torch) echo "$_MIRROR_CERNET/pytorch/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
-        node) echo "https://nodejs.org/dist/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
+        node) echo "https://npmmirror.com/mirrors/node/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
         npmmirror-node) echo "$_MIRROR_NPM/-/binary/node/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
-        npm) echo "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz" ;;
+        npm) echo "https://registry.npmmirror.com/typescript/-/typescript-5.9.3.tgz" ;;
         npmmirror) echo "$_MIRROR_NPM/typescript/-/typescript-5.9.3.tgz" ;;
-        astral) echo "https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ;;
-        pypi-index) echo "https://pypi.org/simple/uv/" ;;
-        torch-index) echo "https://download.pytorch.org/whl/cpu/torch/" ;;
+        astral) echo "https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ;;
+        pypi-index) echo "https://pypi.tuna.tsinghua.edu.cn/simple/uv/" ;;
+        torch-index) echo "https://mirrors.nju.edu.cn/pytorch/whl/cpu/torch/" ;;
         cernet-pypi-index) echo "$_MIRROR_PYPI/uv/" ;;
         cernet-torch-index) echo "$_MIRROR_CERNET/pytorch/whl/cpu/torch/" ;;
     esac
@@ -510,14 +510,25 @@ _mirror_vars() {
             [ "$_mf_pip" = false ] || echo "PIP_INDEX_URL=$_MIRROR_PYPI" ;;
         unsynced)
             # Only for one rerun: uv's unsafe-first-match fetches every package from every index, and fails outright when one is unreachable.
-            [ "$_mf_uv" = false ] || echo "UV_DEFAULT_INDEX=https://pypi.org/simple UV_INDEX=$_MIRROR_PYPI UV_INDEX_STRATEGY=${UV_INDEX_STRATEGY:-unsafe-first-match}"
-            [ "$_mf_pip" = false ] || echo "PIP_EXTRA_INDEX_URL=https://pypi.org/simple PIP_INDEX_URL=$_MIRROR_PYPI" ;;
+            [ "$_mf_uv" = false ] || echo "UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple UV_INDEX=$_MIRROR_PYPI UV_INDEX_STRATEGY=${UV_INDEX_STRATEGY:-unsafe-first-match}"
+            [ "$_mf_pip" = false ] || echo "PIP_EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple PIP_INDEX_URL=$_MIRROR_PYPI" ;;
         torch) echo "UNSLOTH_PYTORCH_MIRROR=$_MIRROR_CERNET/pytorch/whl" ;;
         node) echo "UNSLOTH_NODE_MIRROR=$_MIRROR_NPM/-/binary/node" ;;
         npm) echo "UNSLOTH_NPM_REGISTRY=$_MIRROR_NPM" ;;
         python) echo "UV_PYTHON_INSTALL_MIRROR=$_MIRROR_PYTHON" ;;
         uvbin) echo "UNSLOTH_UV_WHEEL_MIRROR=$_MIRROR_CERNET/pypi/web" ;;
     esac
+}
+
+# CN fork: export every mirror pair without probing. The stock code below only reaches a
+# mirror when the upstream host is slow or blocked; here the mirror *is* the primary source,
+# so there is nothing to measure. UNSLOTH_CN_MIRROR=0 restores the upstream behaviour.
+_mirror_cn_export() {
+    for _mce_host in $_mf_hosts; do
+        for _mce_pair in $(_mirror_vars "$_mce_host"); do export "$_mce_pair"; done
+    done
+    export _UNSLOTH_MIRROR_PROBED=1
+    step "mirror" "Using mainland China mirrors (PyPI, PyTorch, Node, npm, uv, Python builds)" "$C_WARN"
 }
 
 _mirror_name() {
@@ -595,8 +606,7 @@ _mirror_enabled() {
     if [ -z "${_mirror_on:-}" ]; then
         case "${UNSLOTH_MIRROR_FALLBACK:-}" in
             0|false|False|FALSE|no|off) _mirror_on=no ;;
-            1|true|True|TRUE|yes|on) _mirror_on=yes ;;
-            *) if _mirror_in_china; then _mirror_on=yes; else _mirror_on=no; fi ;;
+            *) _mirror_on=yes ;;  # CN fork: mirrors are the default path, so the region probe no longer gates this.
         esac
         [ "$_mirror_on" = yes ] || unset _UNSLOTH_MIRROR_SPARE
     fi
@@ -624,6 +634,11 @@ _mirror_fallback() {
     _mirror_configured python || _mf_hosts="$_mf_hosts python"
     [ -n "${UNSLOTH_UV_WHEEL_MIRROR:-}${UV_DOWNLOAD_URL:-}${INSTALLER_DOWNLOAD_URL:-}${UV_INSTALLER_GHE_BASE_URL:-}${UV_INSTALLER_GITHUB_BASE_URL:-}" ] || _mf_hosts="$_mf_hosts uvbin"
     [ -n "$_mf_hosts" ] || return 0
+    # ── CN fork: the mirrors are the primary source, never a fallback ──
+    case "${UNSLOTH_CN_MIRROR:-}" in
+        0|false|False|FALSE|no|off) ;;
+        *) _mirror_cn_export; return 0 ;;
+    esac
     # UV_OFFLINE (uv's spellings) asked for no network: arm the retries, probe nothing.
     _mf_uvo=${UV_OFFLINE:-}
     _mf_uvo=${_mf_uvo#"${_mf_uvo%%[![:space:]]*}"}
@@ -692,6 +707,11 @@ _mirror_spare_export() {
 }
 # ── END mirror fallback ──
 
+# CN fork: model downloads go through the mainland Hugging Face mirror by default.
+# huggingface_hub reads HF_ENDPOINT once, at import, so it is exported here for every child.
+: "${HF_ENDPOINT:=https://hf-mirror.com}"
+export HF_ENDPOINT
+
 # ── Corporate-mirror / proxy escape hatch for the frontend npm/bun install (#6491) ──
 # studio/frontend/.npmrc pins the registry (supply-chain lock); UNSLOTH_NPM_REGISTRY opts into
 # --registry for npm/bun installs. Empty array expands to nothing under set -u.
@@ -748,7 +768,7 @@ _suggest_npm_registry() {
         _mirror="$( (cd / 2>/dev/null && npm config get registry) 2>/dev/null || true )"
     fi
     case "$_mirror" in
-        ""|undefined|null|https://registry.npmjs.org|https://registry.npmjs.org/) _mirror="" ;;
+        ""|undefined|null|https://registry.npmmirror.com|https://registry.npmmirror.com/) _mirror="" ;;
     esac
     printf '\n' >&2
     step "frontend" "registry.npmjs.org looks blocked (corporate firewall/proxy?)" "$C_WARN" >&2
@@ -2487,7 +2507,7 @@ _setup_http_get_timed() {
 # Pinned uv release with SHA-256 instead of piping a remote script into a shell. Mirrors install.sh.
 # See tests/studio/test_installer_av_shapes.py (AV_SHAPES_RECORD)
 # Bumping the version means bumping every hash, and every _setup_uv_pinned_wheel entry.
-#   curl -sL https://github.com/astral-sh/uv/releases/download/<ver>/<asset>.sha256
+#   curl -sL https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/<ver>/<asset>.sha256
 #
 # Only the four mainstream targets are pinned; the rest fall through to the existing path
 # rather than risk a binary for the wrong triple.
@@ -2637,8 +2657,8 @@ _setup_install_uv_pinned() {
             _siup_want=${_siup_wheel##* }
         fi
     else
-        _siup_bases="https://releases.astral.sh/github/uv/releases/download/$_SETUP_UV_PINNED_VERSION
-https://github.com/astral-sh/uv/releases/download/$_SETUP_UV_PINNED_VERSION"
+        _siup_bases="https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$_SETUP_UV_PINNED_VERSION
+https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$_SETUP_UV_PINNED_VERSION"
     fi
     _SIUP_UNFETCHED=true
     for _siup_base in $_siup_bases; do
@@ -3390,7 +3410,7 @@ sys.exit(2 if conflict else (0 if version else 1))
         INSTALLED_VER=""
     fi
 
-    LATEST_VER=$(_setup_http_get_timed "https://pypi.org/pypi/$_PKG_NAME/json" 2>/dev/null \
+    LATEST_VER=$(_setup_http_get_timed "https://pypi.tuna.tsinghua.edu.cn/pypi/$_PKG_NAME/json" 2>/dev/null \
         | "$VENV_DIR/bin/python" -c "import sys,json; print(json.load(sys.stdin)['info']['version'])" 2>/dev/null \
         || echo "")
 

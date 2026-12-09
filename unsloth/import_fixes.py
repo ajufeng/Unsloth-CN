@@ -5819,10 +5819,10 @@ def patch_ipykernel_hf_xet():
 def patch_trackio():
     # Customize the Trackio dashboard for experiment tracking; see unslothai/notebooks#110.
     os.environ["TRACKIO_LOGO_LIGHT_URL"] = (
-        "https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20black%20text.png"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20black%20text.png"
     )
     os.environ["TRACKIO_LOGO_DARK_URL"] = (
-        "https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20white%20text.png"
+        "https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20white%20text.png"
     )
     os.environ["TRACKIO_PLOT_ORDER"] = "train/reward"
 
@@ -7162,16 +7162,16 @@ def _has_no_matching_public_wheel(torch_version_raw):
 def _torch_wheel_index(torch_version_raw):
     """The ` --index-url ...` fragment that keeps an install on torch's own accelerator family.
 
-    pip's `--index-url` defaults to https://pypi.org/simple, which carries exactly one build
+    pip's `--index-url` defaults to https://pypi.tuna.tsinghua.edu.cn/simple, which carries exactly one build
     per release: the default CUDA one. A ROCm or XPU or CPU torch records its family in the
     local version tag (2.9.0+rocm6.4, 2.9.0+xpu, 2.9.0+cpu) and every one of those builds is
-    published only under https://download.pytorch.org/whl/<tag>, so an unqualified command
+    published only under https://mirrors.nju.edu.cn/pytorch/whl/<tag>, so an unqualified command
     handed to such a user swaps their working torch for an incompatible default build. An
     absent or non-family tag means PyPI, where the unqualified command is already right.
     """
     local = _torch_local_tag(torch_version_raw)
     if local and _TORCH_BACKEND_INDEX.fullmatch(local):
-        return f" --index-url https://download.pytorch.org/whl/{local.lower()}"
+        return f" --index-url https://mirrors.nju.edu.cn/pytorch/whl/{local.lower()}"
     return ""
 
 
@@ -7230,7 +7230,7 @@ def _torch_accelerator_note(torch_version_raw):
     family = {"cu": "CUDA", "rocm": "ROCm", "xpu": "XPU", "cpu": "CPU"}.get(family, local)
     return (
         f"    That takes the default build from PyPI. This torch is a {local} build, and each "
-        f"https://download.pytorch.org/whl/ index carries only the releases built for it, so "
+        f"https://mirrors.nju.edu.cn/pytorch/whl/ index carries only the releases built for it, so "
         f"pick the {family} index for the release you are moving to at "
         f"https://pytorch.org/get-started/locally/ and pass it as --index-url."
     )
@@ -9959,7 +9959,7 @@ def _torch_index_url_for_remedy(local_tag: str) -> str:
     if os.environ.get("UNSLOTH_PYTORCH_MIRROR", "").strip():
         # UNSLOTH_PYTORCH_MIRROR replaces the base of every install_python_stack index, so naming the public site fails on an air-gapped host.
         return f"{_shell_env_ref('UNSLOTH_PYTORCH_MIRROR')}/{leaf}"
-    return f"https://download.pytorch.org/whl/{leaf}"
+    return f"https://mirrors.nju.edu.cn/pytorch/whl/{leaf}"
 
 
 def _torchcodec_version_mismatch_hint() -> str | None:
@@ -12292,7 +12292,7 @@ def _is_broken_causal_conv1d_error(error) -> bool:
 
 # Our Linux x86_64 cp313 CUDA 13 builds for torch 2.13/2.14, which no upstream wheel matches.
 _PREBUILT_KERNEL_RELEASE_URL = (
-    "https://github.com/unslothai/unsloth/releases/download/prebuilt-wheels-cu13"
+    "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/prebuilt-wheels-cu13"
 )
 _FLASH_ATTN_TORCH213_SOURCE = "flash-attn @ git+https://github.com/Dao-AILab/flash-attention@edb5c76ee329b18ed95d1f7ea9aa522a1331ab7d"
 _PREBUILT_KERNEL_VERSIONS = {

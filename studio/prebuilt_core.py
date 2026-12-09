@@ -38,6 +38,13 @@ else:
         sys.path.insert(0, _STUDIO_DIR)
     from backend.utils.auth_safe import AuthSafeRedirectHandler
 
+# CN fork: GitHub is unreachable from most of mainland China, so release assets and metadata
+# are fetched through a domestic proxy. UNSLOTH_GH_PROXY="" opts back into direct GitHub.
+if __package__:
+    from .cn_mirror import proxied as cn_proxied
+else:
+    from cn_mirror import proxied as cn_proxied
+
 _FILELOCK_CLASSES: tuple[Any, Any] | None = None
 
 
@@ -790,6 +797,8 @@ def download_bytes(
 ) -> bytes:
     if attempts is None:
         attempts = ops.HTTP_FETCH_ATTEMPTS
+    # CN fork: GitHub URLs go through the domestic proxy; anything else passes through.
+    url = cn_proxied(url)
     last_exc: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
@@ -859,6 +868,8 @@ def fetch_json(ops: ModuleOps, url: str) -> Any:
 
 def download_file(ops: ModuleOps, url: str, destination: Path) -> None:
     destination.parent.mkdir(parents = True, exist_ok = True)
+    # CN fork: GitHub URLs go through the domestic proxy; anything else passes through.
+    url = cn_proxied(url)
     attempts = ops.HTTP_FETCH_ATTEMPTS
     last_exc: Exception | None = None
     for attempt in range(1, attempts + 1):
@@ -1037,6 +1048,9 @@ def download_host_latest_release_tag(ops: ModuleOps, repo: str) -> str | None:
 
 def _download_host_latest_release_tag_uncached(ops: ModuleOps, repo: str) -> str | None:
     url = f"https://github.com/{urllib.parse.quote(repo, safe = '/')}/releases/latest"
+    # CN fork: proxied like every other GitHub fetch; the proxy keeps /releases/tag/ in the
+    # redirect target, so the tag is still read off the final URL.
+    url = cn_proxied(url)
     request = urllib.request.Request(
         url,
         method = "HEAD",

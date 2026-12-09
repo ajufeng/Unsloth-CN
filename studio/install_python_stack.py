@@ -41,6 +41,7 @@ for _dir in (_BACKEND_DIR, _STUDIO_DIR):
         sys.path.insert(1, str(_dir))
 
 import install_manifest  # noqa: E402
+from cn_mirror import proxied as _cn_proxied  # noqa: E402  (CN fork: GitHub proxy)
 
 try:
     import nvidia_probe as _nvidia_probe  # noqa: E402
@@ -473,7 +474,7 @@ _ROCM_ARCH_INDEX_TORCH_PKG_SPEC: tuple[str, str, str] = (
 )
 
 _PYTORCH_WHL_BASE = (
-    os.environ.get("UNSLOTH_PYTORCH_MIRROR") or "https://download.pytorch.org/whl"
+    os.environ.get("UNSLOTH_PYTORCH_MIRROR") or "https://mirrors.nju.edu.cn/pytorch/whl"
 ).rstrip("/")
 
 
@@ -1432,18 +1433,18 @@ _ROCM_MISCOMPUTING_GFX: "frozenset[str]" = frozenset({"gfx1033"})  # Van Gogh (S
 # bnb <= 0.49.2 NaNs at decode shape on any AMD GPU; the PyPI 0.50.0 fallback has the fix.
 _BNB_ROCM_PRERELEASE_URLS: dict[str, str] = {
     "x86_64": (
-        "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
+        "https://gh-proxy.com/https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
         "download/continuous-release_main/"
         "bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_x86_64.whl"
     ),
     "aarch64": (
-        "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
+        "https://gh-proxy.com/https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
         "download/continuous-release_main/"
         "bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_aarch64.whl"
     ),
     # The Windows ROCm wheel ships libbitsandbytes_rocm{VER}.dll; BNB_ROCM_VERSION must match.
     "win_amd64": (
-        "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
+        "https://gh-proxy.com/https://github.com/bitsandbytes-foundation/bitsandbytes/releases/"
         "download/continuous-release_main/"
         "bitsandbytes-1.33.7.preview-py3-none-win_amd64.whl"
     ),
@@ -9639,7 +9640,7 @@ def pip_install_try(
     )
 
 
-_PYTORCH_DEFAULT_WHL = "https://download.pytorch.org/whl"
+_PYTORCH_DEFAULT_WHL = "https://mirrors.nju.edu.cn/pytorch/whl"
 _MIRROR_TRANSPORT_ERROR = re.compile(
     r"error sending request|timed out|network timeout|connection (reset|refused|closed|aborted)|"
     r"broken pipe|dns error|failed to lookup address|name resolution|nodename nor servname|"
@@ -10053,7 +10054,8 @@ def _pip_install_once(
 
 def download_file(url: str, dest: Path) -> None:
     """Download a file using urllib (no curl dependency)."""
-    urllib.request.urlretrieve(url, dest)
+    # CN fork: GitHub URLs go through the domestic proxy; anything else passes through.
+    urllib.request.urlretrieve(_cn_proxied(url), dest)
 
 
 def patch_package_file(package_name: str, relative_path: str, url: str) -> None:

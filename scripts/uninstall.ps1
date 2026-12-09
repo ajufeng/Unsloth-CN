@@ -25,7 +25,7 @@ function Uninstall-UnslothStudio {
 Unsloth Studio uninstaller (Windows PowerShell).
 
 Usage:
-  irm https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.ps1 | iex
+  irm https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.ps1 | iex
   Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned; .\scripts\uninstall.ps1
 
 RemoteSigned is enough for the second form: a git clone carries no mark of the
@@ -1263,7 +1263,7 @@ Environment:
         Write-Host "If you installed Unsloth Studio with UNSLOTH_STUDIO_HOME or STUDIO_HOME"
         Write-Host "pointing at a custom directory, re-run this script with the same variable"
         Write-Host "set to also remove that install tree, e.g.:"
-        Write-Host "  `$env:UNSLOTH_STUDIO_HOME = 'C:\your\path'; irm https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.ps1 | iex"
+        Write-Host "  `$env:UNSLOTH_STUDIO_HOME = 'C:\your\path'; irm https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.ps1 | iex"
     }
 }
 

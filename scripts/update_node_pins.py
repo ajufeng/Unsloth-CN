@@ -28,8 +28,8 @@ from pathlib import Path
 from typing import Callable, Optional
 
 PINS_PATH = Path(__file__).resolve().parents[1] / "studio" / "node_prebuilt_pins.json"
-_DIST = "https://nodejs.org/dist"
-_KEYRING = "https://raw.githubusercontent.com/nodejs/release-keys/HEAD/gpg/pubring.kbx"
+_DIST = "https://npmmirror.com/mirrors/node"
+_KEYRING = "https://gh-proxy.com/https://raw.githubusercontent.com/nodejs/release-keys/HEAD/gpg/pubring.kbx"
 _TIMEOUT_S = 60
 _CHUNK = 1 << 20
 

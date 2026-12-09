@@ -47,7 +47,7 @@ if [[ $ROCM -eq 1 ]]; then
     IMAGE_NAME="${IMAGE_NAME:-unsloth-rocm}"
     # 7.2 is the floor: rocm6.4 tops out below what unsloth-zoo needs, and RDNA4 needs 7.x.
     ROCM_VERSION="${ROCM_VERSION:-7.2.4}"
-    TORCH_INDEX_URL="${TORCH_INDEX_URL:-https://download.pytorch.org/whl/rocm${ROCM_VERSION%.*}}"
+    TORCH_INDEX_URL="${TORCH_INDEX_URL:-https://mirrors.nju.edu.cn/pytorch/whl/rocm${ROCM_VERSION%.*}}"
 else
     IMAGE_NAME="${IMAGE_NAME:-unsloth-blackwell}"
     CUDA_VERSION="${CUDA_VERSION:-12.8.1}"

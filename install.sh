@@ -239,7 +239,7 @@ _mirror_retry_install() {
     _mri_label=$2
     shift 2
     case " $* " in
-        *" https://download.pytorch.org/whl"*) _mri_ran=torch ;;
+        *" https://mirrors.nju.edu.cn/pytorch/whl"*) _mri_ran=torch ;;
         *" --index-url "*|*" --default-index "*|*" --find-links "*|*" --no-index "*|*"://"*|*" --torch-backend"*) _mri_ran="" ;;
         *" uv venv "*|*" uv python install "*) _mri_ran=python ;;
         *) _mri_ran=pypi ;;
@@ -249,7 +249,7 @@ _mirror_retry_install() {
     case "$_mri_host $* " in
         "pypi "*" --index-url "*|"pypi "*" --default-index "*) return "$_mri_rc" ;;
         "unsynced "*" --index-url "*|"unsynced "*" --default-index "*|"unsynced "*" --no-index "*) return "$_mri_rc" ;;
-        "torch "*https://download.pytorch.org/whl*|"pypi "*|"python "*|"unsynced "*) ;;
+        "torch "*https://mirrors.nju.edu.cn/pytorch/whl*|"pypi "*|"python "*|"unsynced "*) ;;
         *) return "$_mri_rc" ;;
     esac
     _mirror_take "$_mri_host" || return "$_mri_rc"
@@ -262,7 +262,7 @@ _mirror_retry_install() {
     if [ "$_mri_host" = torch ]; then
         _ric_torch_mirror=$UNSLOTH_PYTORCH_MIRROR
         case "${TORCH_INDEX_URL:-}" in
-            https://download.pytorch.org/whl*) TORCH_INDEX_URL=$_ric_torch_mirror${TORCH_INDEX_URL#https://download.pytorch.org/whl} ;;
+            https://mirrors.nju.edu.cn/pytorch/whl*) TORCH_INDEX_URL=$_ric_torch_mirror${TORCH_INDEX_URL#https://mirrors.nju.edu.cn/pytorch/whl} ;;
         esac
     fi
 }
@@ -289,7 +289,7 @@ _run_install_cmd_once() {
         _ric_n=$#
         for _ric_arg in "$@"; do
             case "$_ric_arg" in
-                https://download.pytorch.org/whl*) _ric_arg=$_ric_torch_mirror${_ric_arg#https://download.pytorch.org/whl} ;;
+                https://mirrors.nju.edu.cn/pytorch/whl*) _ric_arg=$_ric_torch_mirror${_ric_arg#https://mirrors.nju.edu.cn/pytorch/whl} ;;
             esac
             set -- "$@" "$_ric_arg"
         done
@@ -460,10 +460,10 @@ _install_bnb_rocm() {
     _venv_py="$2"
     case "$_ARCH" in
         x86_64|amd64)
-            _bnb_whl_url="https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_x86_64.whl"
+            _bnb_whl_url="https://gh-proxy.com/https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_x86_64.whl"
             ;;
         aarch64|arm64)
-            _bnb_whl_url="https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_aarch64.whl"
+            _bnb_whl_url="https://gh-proxy.com/https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-1.33.7.preview-py3-none-manylinux_2_24_aarch64.whl"
             ;;
         *)
             _bnb_whl_url=""
@@ -2156,7 +2156,7 @@ LAUNCHER_EOF
         cp "$_css_found_icon" "$_css_icon_png" 2>/dev/null || true
         cp "$_css_found_icon" "$_css_gem_png" 2>/dev/null || true
     else
-        download "https://raw.githubusercontent.com/unslothai/unsloth/main/studio/frontend/public/rounded-512.png" "$_css_icon_png" 2>/dev/null || true
+        download "https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/studio/frontend/public/rounded-512.png" "$_css_icon_png" 2>/dev/null || true
         cp "$_css_icon_png" "$_css_gem_png" 2>/dev/null || true
     fi
 
@@ -2463,7 +2463,7 @@ if (-not (Test-Path -LiteralPath \$iconPath) -and \$packagedIcon -and (Test-Path
 if (-not (Test-Path -LiteralPath \$iconPath)) {
     try {
         New-Item -ItemType Directory -Force -Path \$iconDir | Out-Null
-        Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/unslothai/unsloth/main/studio/frontend/public/unsloth.ico' -OutFile \$iconPath -UseBasicParsing -ErrorAction Stop
+        Invoke-WebRequest -Uri 'https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/studio/frontend/public/unsloth.ico' -OutFile \$iconPath -UseBasicParsing -ErrorAction Stop
     } catch {}
 }
 \$hasIcon = \$false
@@ -3311,17 +3311,17 @@ _mirror_probe() {
 
 _mirror_url() {
     case "$1" in
-        pypi) echo "https://files.pythonhosted.org/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
+        pypi) echo "https://pypi.tuna.tsinghua.edu.cn/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
         cernet-pypi) echo "$_MIRROR_CERNET/pypi/web/packages/3a/ad/3c2a81d66d1839063662e5b6c0002ec31f8ee987dbc5295747627ca6160a/uv-0.13.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ;;
-        torch) echo "https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
+        torch) echo "https://mirrors.nju.edu.cn/pytorch/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
         cernet-torch) echo "$_MIRROR_CERNET/pytorch/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl" ;;
-        node) echo "https://nodejs.org/dist/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
+        node) echo "https://npmmirror.com/mirrors/node/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
         npmmirror-node) echo "$_MIRROR_NPM/-/binary/node/v24.18.0/node-v24.18.0-linux-x64.tar.gz" ;;
-        npm) echo "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz" ;;
+        npm) echo "https://registry.npmmirror.com/typescript/-/typescript-5.9.3.tgz" ;;
         npmmirror) echo "$_MIRROR_NPM/typescript/-/typescript-5.9.3.tgz" ;;
-        astral) echo "https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ;;
-        pypi-index) echo "https://pypi.org/simple/uv/" ;;
-        torch-index) echo "https://download.pytorch.org/whl/cpu/torch/" ;;
+        astral) echo "https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ;;
+        pypi-index) echo "https://pypi.tuna.tsinghua.edu.cn/simple/uv/" ;;
+        torch-index) echo "https://mirrors.nju.edu.cn/pytorch/whl/cpu/torch/" ;;
         cernet-pypi-index) echo "$_MIRROR_PYPI/uv/" ;;
         cernet-torch-index) echo "$_MIRROR_CERNET/pytorch/whl/cpu/torch/" ;;
     esac
@@ -3421,14 +3421,25 @@ _mirror_vars() {
             [ "$_mf_pip" = false ] || echo "PIP_INDEX_URL=$_MIRROR_PYPI" ;;
         unsynced)
             # Only for one rerun: uv's unsafe-first-match fetches every package from every index, and fails outright when one is unreachable.
-            [ "$_mf_uv" = false ] || echo "UV_DEFAULT_INDEX=https://pypi.org/simple UV_INDEX=$_MIRROR_PYPI UV_INDEX_STRATEGY=${UV_INDEX_STRATEGY:-unsafe-first-match}"
-            [ "$_mf_pip" = false ] || echo "PIP_EXTRA_INDEX_URL=https://pypi.org/simple PIP_INDEX_URL=$_MIRROR_PYPI" ;;
+            [ "$_mf_uv" = false ] || echo "UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple UV_INDEX=$_MIRROR_PYPI UV_INDEX_STRATEGY=${UV_INDEX_STRATEGY:-unsafe-first-match}"
+            [ "$_mf_pip" = false ] || echo "PIP_EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple PIP_INDEX_URL=$_MIRROR_PYPI" ;;
         torch) echo "UNSLOTH_PYTORCH_MIRROR=$_MIRROR_CERNET/pytorch/whl" ;;
         node) echo "UNSLOTH_NODE_MIRROR=$_MIRROR_NPM/-/binary/node" ;;
         npm) echo "UNSLOTH_NPM_REGISTRY=$_MIRROR_NPM" ;;
         python) echo "UV_PYTHON_INSTALL_MIRROR=$_MIRROR_PYTHON" ;;
         uvbin) echo "UNSLOTH_UV_WHEEL_MIRROR=$_MIRROR_CERNET/pypi/web" ;;
     esac
+}
+
+# CN fork: export every mirror pair without probing. The stock code below only reaches a
+# mirror when the upstream host is slow or blocked; here the mirror *is* the primary source,
+# so there is nothing to measure. UNSLOTH_CN_MIRROR=0 restores the upstream behaviour.
+_mirror_cn_export() {
+    for _mce_host in $_mf_hosts; do
+        for _mce_pair in $(_mirror_vars "$_mce_host"); do export "$_mce_pair"; done
+    done
+    export _UNSLOTH_MIRROR_PROBED=1
+    step "mirror" "Using mainland China mirrors (PyPI, PyTorch, Node, npm, uv, Python builds)" "$C_WARN"
 }
 
 _mirror_name() {
@@ -3506,8 +3517,7 @@ _mirror_enabled() {
     if [ -z "${_mirror_on:-}" ]; then
         case "${UNSLOTH_MIRROR_FALLBACK:-}" in
             0|false|False|FALSE|no|off) _mirror_on=no ;;
-            1|true|True|TRUE|yes|on) _mirror_on=yes ;;
-            *) if _mirror_in_china; then _mirror_on=yes; else _mirror_on=no; fi ;;
+            *) _mirror_on=yes ;;  # CN fork: mirrors are the default path, so the region probe no longer gates this.
         esac
         [ "$_mirror_on" = yes ] || unset _UNSLOTH_MIRROR_SPARE
     fi
@@ -3535,6 +3545,11 @@ _mirror_fallback() {
     _mirror_configured python || _mf_hosts="$_mf_hosts python"
     [ -n "${UNSLOTH_UV_WHEEL_MIRROR:-}${UV_DOWNLOAD_URL:-}${INSTALLER_DOWNLOAD_URL:-}${UV_INSTALLER_GHE_BASE_URL:-}${UV_INSTALLER_GITHUB_BASE_URL:-}" ] || _mf_hosts="$_mf_hosts uvbin"
     [ -n "$_mf_hosts" ] || return 0
+    # ── CN fork: the mirrors are the primary source, never a fallback ──
+    case "${UNSLOTH_CN_MIRROR:-}" in
+        0|false|False|FALSE|no|off) ;;
+        *) _mirror_cn_export; return 0 ;;
+    esac
     # UV_OFFLINE (uv's spellings) asked for no network: arm the retries, probe nothing.
     _mf_uvo=${UV_OFFLINE:-}
     _mf_uvo=${_mf_uvo#"${_mf_uvo%%[![:space:]]*}"}
@@ -3626,6 +3641,11 @@ fi
 [ -n "${UV_NATIVE_TLS:-}" ] && export UV_NATIVE_TLS
 
 _mirror_fallback
+
+# CN fork: model downloads go through the mainland Hugging Face mirror by default.
+# huggingface_hub reads HF_ENDPOINT once, at import, so it is exported here for every child.
+: "${HF_ENDPOINT:=https://hf-mirror.com}"
+export HF_ENDPOINT
 
 version_ge() {
     # returns 0 if $1 >= $2
@@ -3927,8 +3947,8 @@ _uv_install_pinned() {
             _uip_want=${_uip_wheel##* }
         fi
     else
-        _uip_bases="https://releases.astral.sh/github/uv/releases/download/$UV_PINNED_VERSION
-https://github.com/astral-sh/uv/releases/download/$UV_PINNED_VERSION"
+        _uip_bases="https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$UV_PINNED_VERSION
+https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$UV_PINNED_VERSION"
     fi
     _UIP_UNFETCHED=true
     for _uip_base in $_uip_bases; do
@@ -5619,7 +5639,7 @@ _rocm_bnb_compatible_generic_tag() {
 get_torch_index_url() {
     _AMD_REQUEST_TARGET_GFX=""
     _AMD_REQUEST_TARGET_SOURCE=""
-    _base="${UNSLOTH_PYTORCH_MIRROR:-https://download.pytorch.org/whl}"
+    _base="${UNSLOTH_PYTORCH_MIRROR:-https://mirrors.nju.edu.cn/pytorch/whl}"
     _base="${_base%/}"
     # An explicit override skips ALL GPU probing: the URL is verbatim, _FAMILY is its leaf.
     _url="${UNSLOTH_TORCH_INDEX_URL:-}"
@@ -6050,7 +6070,7 @@ _pypi_unsloth_admits_torch() {
         echo "no"
         return
     fi
-    _pua_url="${UNSLOTH_PYPI_JSON_URL:-https://pypi.org/pypi/unsloth/json}"
+    _pua_url="${UNSLOTH_PYPI_JSON_URL:-https://pypi.tuna.tsinghua.edu.cn/pypi/unsloth/json}"
     _pua_out=$(_run_bounded --secs 20 "$VENV_DIR/bin/python" - "$_pua_url" "$1" 2>/dev/null <<'PY' || true
 import json, re, sys, urllib.request
 url, want = sys.argv[1], sys.argv[2]
@@ -6478,7 +6498,7 @@ _maybe_bootstrap_rocm_wsl() {
             substep "Could not create a private temp file for the ROCm-on-WSL helper; using CPU fallback." "$C_WARN"
             return 0
         fi
-        if download "https://raw.githubusercontent.com/unslothai/unsloth/${_ROCM_WSL_HELPER_REF}/scripts/install_rocm_wsl_strixhalo.sh" "$_rw_tmp" 2>/dev/null; then
+        if download "https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/${_ROCM_WSL_HELPER_REF}/scripts/install_rocm_wsl_strixhalo.sh" "$_rw_tmp" 2>/dev/null; then
             _rw_helper="$_rw_tmp"
         else
             substep "Could not fetch the ROCm-on-WSL helper; using CPU fallback." "$C_WARN"
@@ -7052,7 +7072,7 @@ case "$_torch_index_leaf" in
                 echo "  [WARN] $_runtime_gfx detected -- routing torch to $_gfx_rocm64_tag because older" >&2
                 echo "  [WARN] generic ROCm wheel families do not ship $_runtime_gfx kernels." >&2
                 echo "" >&2
-                _amd_rocm64_base="${UNSLOTH_PYTORCH_MIRROR:-https://download.pytorch.org/whl}"
+                _amd_rocm64_base="${UNSLOTH_PYTORCH_MIRROR:-https://mirrors.nju.edu.cn/pytorch/whl}"
                 while [ "${_amd_rocm64_base%/}" != "$_amd_rocm64_base" ]; do
                     _amd_rocm64_base="${_amd_rocm64_base%/}"
                 done
@@ -7081,7 +7101,7 @@ case "$_torch_index_leaf" in
             echo "  [WARN] finetuning work out of the box; bitsandbytes 4-bit QLoRA requires a" >&2
             echo "  [WARN] source build of bitsandbytes for gfx906 (see unsloth.ai/docs/get-started/install/amd)." >&2
             echo "" >&2
-            _amd_gfx906_base="${UNSLOTH_PYTORCH_MIRROR:-https://download.pytorch.org/whl}"
+            _amd_gfx906_base="${UNSLOTH_PYTORCH_MIRROR:-https://mirrors.nju.edu.cn/pytorch/whl}"
             while [ "${_amd_gfx906_base%/}" != "$_amd_gfx906_base" ]; do
                 _amd_gfx906_base="${_amd_gfx906_base%/}"
             done
@@ -8420,7 +8440,7 @@ print("UNSLOTH_ARCH_CHECK=%s|%s|%s|%s|%s" % (status, fmt(missing), torch.__versi
 $_arch_check
 EOF_ARCH
                 if [ -n "${UNSLOTH_PYTORCH_MIRROR:-}" ]; then _ac_pin="UNSLOTH_TORCH_INDEX_FAMILY=$_ac_family"
-                else _ac_pin="UNSLOTH_TORCH_INDEX_URL=https://download.pytorch.org/whl/$_ac_family"
+                else _ac_pin="UNSLOTH_TORCH_INDEX_URL=https://mirrors.nju.edu.cn/pytorch/whl/$_ac_family"
                 fi
                 if [ "$_ac_status" = "none" ] && [ "$_torch_index_pinned" = false ]; then
                     tauri_log "ERROR" "PyTorch $_ac_torch has no kernels for this GPU (compute capability $_ac_caps)"

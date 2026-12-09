@@ -247,7 +247,7 @@ class Agent:
                 "  Inference will be roughly 10-15x slower (~200-500 ms rather than ~35 ms).\n"
                 "  If this is a newer NVIDIA GPU (Blackwell / RTX 50-series), your PyTorch build\n"
                 "  may not support its CUDA architecture:\n"
-                "    pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu128\n"
+                "    pip install --pre torch --index-url https://mirrors.nju.edu.cn/pytorch/whl/nightly/cu128\n"
                 "  See https://pytorch.org/get-started/locally/\n"
                 % (fell_back_from, fell_back_why), flush=True)
 

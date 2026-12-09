@@ -57,7 +57,7 @@ def locked(lock: Path) -> dict[str, str]:
 
 
 def release(name: str, version: str) -> dict:
-    with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout = 60) as r:
+    with urllib.request.urlopen(f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/{version}/json", timeout = 60) as r:
         return json.load(r)
 
 

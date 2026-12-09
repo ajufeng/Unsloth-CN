@@ -39,7 +39,7 @@ from utils.utils import hf_env_offline
 
 logger = get_logger(__name__)
 
-_PYPI_JSON_URL = "https://pypi.org/pypi/transformers/json"
+_PYPI_JSON_URL = "https://pypi.tuna.tsinghua.edu.cn/pypi/transformers/json"
 _RAW_URL = (
     "https://raw.githubusercontent.com/huggingface/transformers/{ref}"
     "/src/transformers/models/auto/{name}"
@@ -548,7 +548,7 @@ def _fetch_requires_dist(version: str) -> list[str] | None:
 
 
 def _fetch_package_requires(name: str, version: str) -> list[str] | None:
-    body = _fetch_text(f"https://pypi.org/pypi/{name}/{version}/json")
+    body = _fetch_text(f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/{version}/json")
     if body is None or body == _FETCH_MISSING:
         return None
     try:
@@ -566,7 +566,7 @@ def _fetch_package_requires(name: str, version: str) -> list[str] | None:
 
 def _resolve_exact_version(name: str, specifier) -> str | None:
     """Newest PyPI release of *name* satisfying *specifier* (exact pin for the shadow)."""
-    body = _fetch_text(f"https://pypi.org/pypi/{name}/json")
+    body = _fetch_text(f"https://pypi.tuna.tsinghua.edu.cn/pypi/{name}/json")
     if body is None or body == _FETCH_MISSING:
         return None
     try:

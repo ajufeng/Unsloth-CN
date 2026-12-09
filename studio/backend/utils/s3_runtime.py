@@ -142,7 +142,7 @@ def ensure_boto3():
                     "--constraint",
                     str(constraints),
                     "--index-url",
-                    "https://pypi.org/simple",
+                    "https://pypi.tuna.tsinghua.edu.cn/simple",
                     "boto3>=1.34.0",
                 ]
                 # Installer: TLS/proxy vars only, not AWS/HF credentials or package overrides.

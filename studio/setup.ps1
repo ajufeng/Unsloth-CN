@@ -21,6 +21,10 @@
 
 $ErrorActionPreference = "Stop"
 
+# CN fork: model downloads go through the mainland Hugging Face mirror by default.
+# huggingface_hub reads HF_ENDPOINT once, at import, so set it before anything spawns a child.
+if (-not "$env:HF_ENDPOINT".Trim()) { $env:HF_ENDPOINT = 'https://hf-mirror.com' }
+
 # Windows PowerShell 5.1 progress bar redraws make downloads ~130x slower (38.18s vs 0.29s).
 $ProgressPreference = 'SilentlyContinue'
 
@@ -1148,7 +1152,8 @@ function Invoke-MirrorFallback {
     param([switch]$SpareOnly)
     $optIn = "$env:UNSLOTH_MIRROR_FALLBACK".Trim()
     # When off, a retry state inherited from a parent is dropped so nothing downstream acts on it.
-    if ($optIn -match '^(0|false|no|off)$' -or ($optIn -notmatch '^(1|true|yes|on)$' -and -not (Test-MirrorInChina))) {
+    # CN fork: mirrors are the default path, so the mainland-China probe no longer gates this.
+    if ($optIn -match '^(0|false|no|off)$') {
         Remove-Item Env:_UNSLOTH_MIRROR_SPARE -ErrorAction SilentlyContinue
         return
     }
@@ -1166,16 +1171,16 @@ function Invoke-MirrorFallback {
     $torchWheel = 'whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl'
     $nodeTarball = 'v24.18.0/node-v24.18.0-linux-x64.tar.gz'
     $artifact = @{
-        'pypi' = "https://files.pythonhosted.org/$uvWheel"; 'cernet-pypi' = "$cernet/pypi/web/$uvWheel"
-        'torch' = "https://download-r2.pytorch.org/$torchWheel"; 'cernet-torch' = "$cernet/pytorch/$torchWheel"
-        'node' = "https://nodejs.org/dist/$nodeTarball"; 'npmmirror-node' = "$npmMirror/-/binary/node/$nodeTarball"
-        'npm' = 'https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz'; 'npmmirror' = "$npmMirror/typescript/-/typescript-5.9.3.tgz"
-        'astral' = 'https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz'
+        'pypi' = "https://pypi.tuna.tsinghua.edu.cn/$uvWheel"; 'cernet-pypi' = "$cernet/pypi/web/$uvWheel"
+        'torch' = "https://mirrors.nju.edu.cn/pytorch/whl/$torchWheel"; 'cernet-torch' = "$cernet/pytorch/$torchWheel"
+        'node' = "https://npmmirror.com/mirrors/node/$nodeTarball"; 'npmmirror-node' = "$npmMirror/-/binary/node/$nodeTarball"
+        'npm' = 'https://registry.npmmirror.com/typescript/-/typescript-5.9.3.tgz'; 'npmmirror' = "$npmMirror/typescript/-/typescript-5.9.3.tgz"
+        'astral' = 'https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz'
     }
     $hosts = [ordered]@{}
-    if ($useUv -or $usePip) { $hosts['pypi'] = @('pypi', 'cernet-pypi', $pypiMirror, 'https://pypi.org/simple/uv/', "$pypiMirror/uv/") }
+    if ($useUv -or $usePip) { $hosts['pypi'] = @('pypi', 'cernet-pypi', $pypiMirror, 'https://pypi.tuna.tsinghua.edu.cn/simple/uv/', "$pypiMirror/uv/") }
     if (-not "$env:UNSLOTH_PYTORCH_MIRROR$env:UNSLOTH_TORCH_INDEX_URL") {
-        $hosts['torch'] = @('torch', 'cernet-torch', "$cernet/pytorch/whl", 'https://download.pytorch.org/whl/cpu/torch/', "$cernet/pytorch/whl/cpu/torch/")
+        $hosts['torch'] = @('torch', 'cernet-torch', "$cernet/pytorch/whl", 'https://mirrors.nju.edu.cn/pytorch/whl/cpu/torch/', "$cernet/pytorch/whl/cpu/torch/")
     }
     if (-not $env:UNSLOTH_NODE_MIRROR) { $hosts['node'] = @('node', 'npmmirror-node', "$npmMirror/-/binary/node", $null, $null) }
     if (-not "$env:UNSLOTH_NPM_REGISTRY$env:NPM_CONFIG_REGISTRY") { $hosts['npm'] = @('npm', 'npmmirror', $npmMirror, $null, $null) }
@@ -1184,6 +1189,25 @@ function Invoke-MirrorFallback {
         $hosts['uvbin'] = @('astral', 'cernet-pypi', "$cernet/pypi/web", $null, $null)
     }
     if ($hosts.Count -eq 0) { return }
+    # ── CN fork: the mirrors are the primary source, never a fallback ──
+    # The stock code below probes upstream and switches only when it is slow or blocked;
+    # here the mirror is the destination, so probing would just cost a few seconds.
+    if ("$env:UNSLOTH_CN_MIRROR".Trim() -notmatch '^(0|false|no|off)$') {
+        foreach ($name in @($hosts.Keys)) {
+            $to = $hosts[$name][2]
+            switch ($name) {
+                'pypi' { if ($useUv) { $env:UV_DEFAULT_INDEX = $to }; if ($usePip) { $env:PIP_INDEX_URL = $to } }
+                'torch' { $env:UNSLOTH_PYTORCH_MIRROR = $to }
+                'node' { $env:UNSLOTH_NODE_MIRROR = $to }
+                'npm' { $env:UNSLOTH_NPM_REGISTRY = $to }
+                'python' { $env:UV_PYTHON_INSTALL_MIRROR = $to }
+                'uvbin' { $env:UNSLOTH_UV_WHEEL_MIRROR = $to }
+            }
+        }
+        $env:_UNSLOTH_MIRROR_PROBED = '1'
+        step "mirror" "Using mainland China mirrors (PyPI, PyTorch, Node, npm, uv, Python builds)" "Yellow"
+        return
+    }
     $varsOf = {
         param($name)
         $to = if ($hosts.Contains($name)) { $hosts[$name][2] }
@@ -1195,10 +1219,10 @@ function Invoke-MirrorFallback {
             'unsynced' {
                 # Only for one rerun: uv's unsafe-first-match fetches every package from every index, and fails outright when one is unreachable.
                 if ($useUv) {
-                    'UV_DEFAULT_INDEX=https://pypi.org/simple'; "UV_INDEX=$pypiMirror"
+                    'UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple'; "UV_INDEX=$pypiMirror"
                     "UV_INDEX_STRATEGY=$(if ($env:UV_INDEX_STRATEGY) { $env:UV_INDEX_STRATEGY } else { 'unsafe-first-match' })"
                 }
-                if ($usePip) { 'PIP_EXTRA_INDEX_URL=https://pypi.org/simple'; "PIP_INDEX_URL=$pypiMirror" }
+                if ($usePip) { 'PIP_EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple'; "PIP_INDEX_URL=$pypiMirror" }
             }
             'torch' { "UNSLOTH_PYTORCH_MIRROR=$to" }
             'node' { "UNSLOTH_NODE_MIRROR=$to" }
@@ -2275,7 +2299,7 @@ function Get-PinnedTorchIndexUrl {
         return (Trim-IndexPathSlashes $env:UNSLOTH_TORCH_INDEX_URL)
     }
     if (-not [string]::IsNullOrWhiteSpace($env:UNSLOTH_TORCH_INDEX_FAMILY)) {
-        $base = if ($env:UNSLOTH_PYTORCH_MIRROR) { $env:UNSLOTH_PYTORCH_MIRROR.TrimEnd('/') } else { "https://download.pytorch.org/whl" }
+        $base = if ($env:UNSLOTH_PYTORCH_MIRROR) { $env:UNSLOTH_PYTORCH_MIRROR.TrimEnd('/') } else { "https://mirrors.nju.edu.cn/pytorch/whl" }
         return "$base/$($env:UNSLOTH_TORCH_INDEX_FAMILY.Trim().Trim('/'))"
     }
     return $null
@@ -3321,7 +3345,7 @@ function Show-NpmRegistryHint {
             $mirror = (& npm config get registry 2>$null | Out-String).Trim()
         } catch { $mirror = "" } finally { if ($pushed) { Pop-Location } }
     }
-    if ($mirror -in @("", "undefined", "null", "https://registry.npmjs.org", "https://registry.npmjs.org/")) {
+    if ($mirror -in @("", "undefined", "null", "https://registry.npmmirror.com", "https://registry.npmmirror.com/")) {
         $mirror = ""
     }
     Write-StudioLine ""
@@ -6373,7 +6397,7 @@ function Get-WoaDependencyIndexArgs {
         if (-not $default -and $cfg.DefaultIndex) { $default = $cfg.DefaultIndex }
         if (-not $extras) { $extras = @($cfg.ExtraIndexes) }
     }
-    if (-not $default) { $default = "https://pypi.org/simple" }
+    if (-not $default) { $default = "https://pypi.tuna.tsinghua.edu.cn/simple" }
     $indexArgs = @()
     foreach ($u in @(@($default) + @($extras) | Where-Object { $_ } | Select-Object -Unique)) {
         $indexArgs += @("--extra-index-url", $u)
@@ -7118,7 +7142,7 @@ function Assert-VenvActivated {
 # Mirrors install.ps1's Install-UvFromRelease with a pinned SHA-256 instead of remote script.
 # tests/studio/test_installer_av_shapes.py (AV_SHAPES_RECORD)
 # Bumping the version means bumping all 3 hashes, and each Wheel/WheelSha256 as in install.ps1:
-#   curl -sL https://github.com/astral-sh/uv/releases/download/<ver>/uv-<arch>-pc-windows-msvc.zip.sha256
+#   curl -sL https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/<ver>/uv-<arch>-pc-windows-msvc.zip.sha256
 $UvPinnedVersion = "0.13.5"
 $UvPinnedAssets = @{
     "x86_64" = @{ Asset = "uv-x86_64-pc-windows-msvc.zip";  Sha256 = "A38B8D1902B7CFBC76B423BA1BB456F623F42064CDC72628B6075B89AFD1019A"
@@ -7244,8 +7268,8 @@ function Install-UvFromPinnedRelease {
         $wheelDir = "uv-$UvPinnedVersion.data/scripts"
         @("$($env:UNSLOTH_UV_WHEEL_MIRROR.TrimEnd('/'))")
     } else {
-        @("https://releases.astral.sh/github/uv/releases/download/$UvPinnedVersion",
-          "https://github.com/astral-sh/uv/releases/download/$UvPinnedVersion")
+        @("https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$UvPinnedVersion",
+          "https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/$UvPinnedVersion")
     }
 
     $work = Join-Path ([System.IO.Path]::GetTempPath()) ("unsloth-uv-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -8000,7 +8024,7 @@ sys.exit(2 if conflict else (0 if version else 1))
     } catch { "" }
     $LatestVer = ""
     try {
-        $pypiJson = Invoke-RestMethod -Uri "https://pypi.org/pypi/$_PkgName/json" -TimeoutSec 5 -ErrorAction Stop
+        $pypiJson = Invoke-RestMethod -Uri "https://pypi.tuna.tsinghua.edu.cn/pypi/$_PkgName/json" -TimeoutSec 5 -ErrorAction Stop
         $LatestVer = "$($pypiJson.info.version)".Trim()
     } catch { }
 
@@ -8355,7 +8379,7 @@ if ($TorchIndexPinned -and -not $ROCmIndexUrl -and $PinnedTorchIndexUrl) {
     }
 }
 
-$PyTorchWhlBase = if ($env:UNSLOTH_PYTORCH_MIRROR) { $env:UNSLOTH_PYTORCH_MIRROR.TrimEnd('/') } else { "https://download.pytorch.org/whl" }
+$PyTorchWhlBase = if ($env:UNSLOTH_PYTORCH_MIRROR) { $env:UNSLOTH_PYTORCH_MIRROR.TrimEnd('/') } else { "https://mirrors.nju.edu.cn/pytorch/whl" }
 
 # On a ROCm-install failure the fallback uses the CPU index, not the ROCm pin.
 $TorchInstallIndexUrl = if ($ROCmIndexUrl) { "$PyTorchWhlBase/cpu" } elseif ($PinnedTorchIndexUrl) { $PinnedTorchIndexUrl } else { "$PyTorchWhlBase/$CuTag" }

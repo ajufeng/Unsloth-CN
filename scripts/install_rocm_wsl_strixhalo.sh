@@ -246,7 +246,7 @@ if [ "$SMOKE_TEST" = "1" ]; then
     "$_venv/bin/pip" install --quiet --upgrade pip
     # The constraint keeps pip on the ROCm wheel rather than a newer PyPI CUDA torch.
     "$_venv/bin/pip" install --index-url "$TORCH_INDEX" \
-        --extra-index-url https://pypi.org/simple "$TORCH_CONSTRAINT" || \
+        --extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple "$TORCH_CONSTRAINT" || \
         die "torch install from ${TORCH_INDEX} failed."
     # torch's bundled ROCr must load the DXG bridge, so copy librocdxg into torch/lib.
     _tlib="$("$_venv/bin/python" -c 'import torch,os;print(os.path.join(os.path.dirname(torch.__file__),"lib"))' 2>/dev/null || true)"

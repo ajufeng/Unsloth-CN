@@ -1,19 +1,19 @@
 {
-  "_comment": "Maps Colab GPU runtime pinned wheels to CPU equivalents for ubuntu-latest CI smoke jobs. The Colab GPU image ships +cu128 builds that won't install on a CPU-only runner; this map either rewrites the spec to a CPU wheel from https://download.pytorch.org/whl/cpu or falls back to module-spoof for packages with no CPU build.",
+  "_comment": "Maps Colab GPU runtime pinned wheels to CPU equivalents for ubuntu-latest CI smoke jobs. The Colab GPU image ships +cu128 builds that won't install on a CPU-only runner; this map either rewrites the spec to a CPU wheel from https://mirrors.nju.edu.cn/pytorch/whl/cpu or falls back to module-spoof for packages with no CPU build.",
   "python_version": "3.13",
   "_python_version_comment": "The interpreter the freeze beside this file was captured on. Colab rotated 3.12 to 3.13 and the freeze was refreshed, but notebooks-ci.yml stayed pinned to 3.12, so the seed install was resolving a 3.13 environment against a 3.12 runner and audioop-lts (a backport of the stdlib module 3.13 removed, hence Requires-Python >=3.13) could never resolve. That failed the bulk install on every single run and dropped the job into a 682-pin one-at-a-time fallback that spent the whole 25 minute cap. Recorded here so the workflow can assert on it instead of drifting again the next time Colab rotates.",
   "rewrite": {
     "torch": {
       "from_local_version": "+cu128",
-      "to_index_url": "https://download.pytorch.org/whl/cpu"
+      "to_index_url": "https://mirrors.nju.edu.cn/pytorch/whl/cpu"
     },
     "torchvision": {
       "from_local_version": "+cu128",
-      "to_index_url": "https://download.pytorch.org/whl/cpu"
+      "to_index_url": "https://mirrors.nju.edu.cn/pytorch/whl/cpu"
     },
     "torchaudio": {
       "from_local_version": "+cu128",
-      "to_index_url": "https://download.pytorch.org/whl/cpu"
+      "to_index_url": "https://mirrors.nju.edu.cn/pytorch/whl/cpu"
     }
   },
   "_distro_dev_version_comment": "Pins the Colab image records with a .devN suffix because the DISTRO build carries that label, not because upstream published a prerelease. PyPI has no such release, and one unresolvable pin fails the bulk resolve for every pin. Keyed by exact (package, recorded version) so a genuine PEP 440 prerelease is never silently turned into the final release it is not: if the snapshot later records a different version for one of these, the pin is left alone and the resolve fails loudly, which is a human's call rather than a guess.",

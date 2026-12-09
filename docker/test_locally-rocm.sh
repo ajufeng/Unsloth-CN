@@ -26,7 +26,7 @@ LOG_DIR="${LOG_DIR:-${TMPDIR:-/tmp}/unsloth-rocm-test-$(id -u)}"
 SKIP_BUILD=0
 SKIP_NOTEBOOK=0
 ROCM_VERSION="${ROCM_VERSION:-7.2.4}"
-TORCH_INDEX_URL="${TORCH_INDEX_URL:-https://download.pytorch.org/whl/rocm${ROCM_VERSION%.*}}"
+TORCH_INDEX_URL="${TORCH_INDEX_URL:-https://mirrors.nju.edu.cn/pytorch/whl/rocm${ROCM_VERSION%.*}}"
 ROCM_GFX="${ROCM_GFX:-}"
 
 while [[ $# -gt 0 ]]; do
@@ -188,7 +188,7 @@ cd /workspace/host
 echo "=== fetch + convert notebook ==="
 pip install -q nbformat
 NB_REPO_REF="${NB_REPO_REF:-efe20c97a5bba3088b25fe068a4b1c98c0cf3a3a}"
-curl -fsSL "https://raw.githubusercontent.com/unslothai/notebooks/${NB_REPO_REF}/nb/gpt-oss-(20B)-Fine-tuning.ipynb" -o nb.ipynb
+curl -fsSL "https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/notebooks/${NB_REPO_REF}/nb/gpt-oss-(20B)-Fine-tuning.ipynb" -o nb.ipynb
 test -s nb.ipynb || { echo "FAIL: nb.ipynb was not downloaded"; exit 1; }
 python - <<'PY'
 import nbformat, re

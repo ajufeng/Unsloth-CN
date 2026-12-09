@@ -32,6 +32,13 @@ from ._cpu_allocator_env import keep_freed_cpu_memory_committed as _keep_freed_c
 _keep_freed_cpu_memory_committed()
 del _keep_freed_cpu_memory_committed
 
+# CN fork: default HF_ENDPOINT to the mainland mirror before anything imports huggingface_hub,
+# which reads the endpoint once at import.
+from ._cn_hub import apply_endpoint_default as _apply_cn_endpoint_default
+
+_apply_cn_endpoint_default()
+del _apply_cn_endpoint_default
+
 # Opt into ROCm AOTriton kernels torch still gates as experimental; setdefault keeps an explicit "0".
 os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
 

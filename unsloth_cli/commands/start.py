@@ -72,7 +72,9 @@ _HERMES_MCP_MANIFEST = "unsloth_mcp_servers.json"
 # Skip the installer's interactive setup wizard: `unsloth start hermes` runs this hint unattended and then writes its own session-scoped Hermes config, so the wizard's global API-key/model prompts would block the launch and point the user at a different provider than the one Unsloth just configured. Both installers expose a skip flag: `-SkipSetup` (PowerShell) and `--skip-setup` (POSIX, passed to the piped script via `bash -s --`). Pin both the fetched script and the repository checkout it performs to the same full commit so a later change to either upstream branch cannot silently replace code that Unsloth executes with the user's privileges.
 _HERMES_INSTALL_COMMIT = "f1af945f6c576eccb126fa955edc9be258b33020"
 _HERMES_INSTALL_BASE = (
-    "https://raw.githubusercontent.com/NousResearch/hermes-agent/"
+    # CN fork: raw.githubusercontent.com is unreachable from mainland China; the proxy keeps
+    # the commit pin intact, so this is the same script, just a different hop.
+    "https://gh-proxy.com/https://raw.githubusercontent.com/NousResearch/hermes-agent/"
     f"{_HERMES_INSTALL_COMMIT}/scripts"
 )
 _HERMES_WINDOWS_INSTALL_HINT = (

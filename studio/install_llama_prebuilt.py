@@ -225,7 +225,7 @@ UPSTREAM_REPO = "ggml-org/llama.cpp"
 UPSTREAM_RELEASES_API = f"https://api.github.com/repos/{UPSTREAM_REPO}/releases/latest"
 
 
-TEST_MODEL_URL = "https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf"
+TEST_MODEL_URL = "https://hf-mirror.com/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf"
 TEST_MODEL_SHA256 = "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
 VALIDATION_MODEL_CACHE_DIRNAME = ".cache"
 VALIDATION_MODEL_CACHE_FILENAME = "stories260K.gguf"
@@ -4320,7 +4320,7 @@ def ensure_converter_scripts(
         source_repo = repo or DEFAULT_PUBLISHED_REPO
         ref = release_tag or llama_tag
         raw_base = (
-            f"https://raw.githubusercontent.com/{source_repo}/{urllib.parse.quote(ref, safe = '')}"
+            f"https://gh-proxy.com/https://raw.githubusercontent.com/{source_repo}/{urllib.parse.quote(ref, safe = '')}"
         )
         source_url = f"{raw_base}/convert_hf_to_gguf.py"
         data = download_bytes(

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 # Unsloth Studio uninstaller (macOS / Linux / WSL). Run --help for details.
-# Usage: curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
+# Usage: curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
 
 set -e
 
@@ -11,12 +11,12 @@ _usage() {
 Unsloth Studio uninstaller (macOS / Linux / WSL).
 
 Usage:
-  curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
+  curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
   sh scripts/uninstall.sh
 
 To read this help from the piped form, sh needs -s so the arguments reach the
 script instead of the shell. Spelled out, with the same URL as above:
-  curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh -s -- --help
+  curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh -s -- --help
 
 Never pipe to `sh -h` expecting help. Neither form prints this message: where
 -h is accepted (bash, zsh, macOS /bin/sh) it is the shell's own hashall option,
@@ -1111,7 +1111,7 @@ _unsloth_uninstall_main() {
         echo "If you installed Unsloth Studio with UNSLOTH_STUDIO_HOME or STUDIO_HOME"
         echo "pointing at a custom directory, re-run this script with the same variable"
         echo "set to also remove that install tree, e.g.:"
-        echo "  UNSLOTH_STUDIO_HOME=/your/path sh -c \"\$(curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh)\""
+        echo "  UNSLOTH_STUDIO_HOME=/your/path sh -c \"\$(curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh)\""
     fi
 }
 

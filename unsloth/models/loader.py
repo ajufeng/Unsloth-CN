@@ -1734,6 +1734,11 @@ class FastLanguageModel(FastLlamaModel):
         from ._utils import _unsloth_load_begins, gguf_drop_bitsandbytes
         from .._gguf_load import require_gguf_package, refuse_gguf_fast_inference
         from .gguf_packed import check_gguf_packed_request, gguf_dense_load_goes_packed
+        from .._cn_hub import maybe_localize_model_source
+
+        # CN fork: UNSLOTH_MODEL_SOURCE=modelscope swaps the repo id for a local ModelScope
+        # snapshot; every other source (and the Hugging Face default) passes through untouched.
+        model_name = maybe_localize_model_source(model_name, revision = revision, token = token)
 
         _unsloth_load_begins()
         require_gguf_package(kwargs.get("gguf_file"))
@@ -2864,6 +2869,11 @@ class FastModel(FastBaseModel):
         from ._utils import _unsloth_load_begins, gguf_drop_bitsandbytes
         from .._gguf_load import require_gguf_package, refuse_gguf_fast_inference
         from .gguf_packed import check_gguf_packed_request, gguf_dense_load_goes_packed
+        from .._cn_hub import maybe_localize_model_source
+
+        # CN fork: UNSLOTH_MODEL_SOURCE=modelscope swaps the repo id for a local ModelScope
+        # snapshot; every other source (and the Hugging Face default) passes through untouched.
+        model_name = maybe_localize_model_source(model_name, revision = revision, token = token)
 
         _unsloth_load_begins()
         require_gguf_package(kwargs.get("gguf_file"))

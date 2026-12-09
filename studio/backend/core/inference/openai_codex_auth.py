@@ -42,7 +42,7 @@ OPENAI_CODEX_MODELS_URL = f"{OPENAI_CODEX_API_BASE}/codex/models"
 OPENAI_CODEX_USER_AGENT = "unsloth-studio/1"
 # Catalog hides models whose minimal_client_version exceeds ours; floor for the live npm lookup.
 OPENAI_CODEX_CLIENT_VERSION = "0.172.0"
-OPENAI_CODEX_RELEASE_URL = "https://registry.npmjs.org/@openai/codex/latest"
+OPENAI_CODEX_RELEASE_URL = "https://registry.npmmirror.com/@openai/codex/latest"
 OPENAI_CODEX_COMPATIBILITY_INSTRUCTIONS = (
     "You are operating inside Unsloth Studio. Follow the user's instructions, "
     "use only tools supplied in this request, and return concise, accurate results."

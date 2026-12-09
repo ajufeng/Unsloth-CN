@@ -441,7 +441,7 @@ def direct_wheel_url(
 
 # xformers/_C links one exact (torch, CUDA) pair; a mismatch silently drops attention. Key on cpp_lib.json torch, not cuda; rows never interpolated.
 # ── xFormers ──────────────────────────────────────────────────────────────────
-PYTORCH_WHEEL_INDEX_BASE_URL = "https://download.pytorch.org/whl"
+PYTORCH_WHEEL_INDEX_BASE_URL = "https://mirrors.nju.edu.cn/pytorch/whl"
 
 
 def pytorch_wheel_index_base_url() -> str:

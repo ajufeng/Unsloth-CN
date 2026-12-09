@@ -5,13 +5,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loraFuseLabel } from "../src/features/images/lib/lora-fuse.ts";
-import { readText } from "./helpers/kit.ts";
+import { englishMessage } from "./helpers/kit.ts";
 
-const en = readText("../src/i18n/locales/en.ts");
 const english = (key: string | undefined) =>
-  key
-    ? new RegExp(`^\\s+${key.split(".").pop()}: "((?:[^"\\\\]|\\\\.)*)",$`, "m").exec(en)?.[1]
-    : undefined;
+  key ? englishMessage(key) : undefined;
 
 test("loraFuseLabel names each backend fuse status", () => {
   assert.equal(english(loraFuseLabel("fused")?.label), "Fused");

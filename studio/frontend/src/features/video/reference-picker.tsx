@@ -23,6 +23,7 @@ import {
   readReferenceFile,
 } from "./reference-budget";
 import { classifiedAttachmentFile } from "@/lib/video-utils";
+import { useT } from "@/i18n";
 
 export interface ReferenceMedia {
   name: string;
@@ -71,6 +72,7 @@ export function ReferenceMediaPicker({
   label: string;
   compact?: boolean;
 }) {
+  const t = useT();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [gate] = useState(createReferenceSelectionGate);
   useEffect(() => gate.mount(), [gate]);
@@ -153,7 +155,7 @@ export function ReferenceMediaPicker({
               <HugeiconsIcon icon={TrashIcon} className="size-3.5" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Remove</TooltipContent>
+          <TooltipContent>{t("video.page.remove")}</TooltipContent>
         </Tooltip>
       </div>
     );

@@ -2,7 +2,6 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import {
@@ -13,11 +12,9 @@ import {
   continuationRequest,
   supportsVideoContinuation,
 } from "../src/features/video/video-continuation.ts";
+import { readSrc } from "./helpers/kit.ts";
 
-const page = await readFile(
-  new URL("../src/features/video/video-page.tsx", import.meta.url),
-  "utf8",
-);
+const page = readSrc("features/video/video-page.tsx");
 
 test("only a status that declares it offers continuation (Cosmos3-Nano); older backends do not", () => {
   assert.equal(supportsVideoContinuation({ supports_video_continuation: true }), true);

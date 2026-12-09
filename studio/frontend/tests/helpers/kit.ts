@@ -46,10 +46,18 @@ function englishText(): Map<string, string> {
   return map;
 }
 
+/** The English a `t()` key resolves to, for asserts on labels rather than source. */
+export function englishMessage(key: string): string {
+  return englishText().get(key) ?? key;
+}
+
+// Namespaces whose components now call t(): their English lives in the bundle.
+const DENORMALIZED = "(?:images|video)\\.page\\.\\w+";
+
 function withMessageText(source: string): string {
   const text = englishText();
   return source.replace(
-    /\{?((?:t|translate)\("(images\.page\.\w+)"\))\}?/g,
+    new RegExp(`\\{?((?:t|translate)\\("(${DENORMALIZED})"\\))\\}?`, "g"),
     (call, _inner, key, offset: number, whole: string) => {
       const value = text.get(key);
       if (value === undefined) return call;

@@ -11,12 +11,10 @@ import {
   loraFuseSelection,
 } from "../src/features/images/lib/lora-fuse.ts";
 import type { ResolvedControl } from "../src/lib/resolved-precision.ts";
-import { readText } from "./helpers/kit.ts";
+import { englishMessage } from "./helpers/kit.ts";
 
 test("the Merge LoRA control offers Auto, On and Off with an accuracy hint", () => {
-  const en = readText("../src/i18n/locales/en.ts");
-  const english = (key: string) =>
-    new RegExp(`^\\s+${key.split(".").pop()}: "((?:[^"\\\\]|\\\\.)*)",$`, "m").exec(en)?.[1];
+  const english = englishMessage;
   assert.equal(english(LORA_FUSE_CONTROL_LABEL_KEY), "Merge LoRA for speed");
   assert.deepEqual(
     LORA_FUSE_OPTIONS.map(([value, key]) => [value, english(key)]),

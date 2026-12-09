@@ -25,6 +25,7 @@ import {
   type VideoRestyleStatus,
 } from "./api";
 import { restyleSetupView } from "./restyle-setup";
+import { useT } from "@/i18n";
 
 const POLL_MS = 1000;
 const MAX_FRAMES = 121;
@@ -73,6 +74,7 @@ export interface RestyleRecipe {
 }
 
 export function VideoRestylePanel({ active, restore }: { active: boolean; restore: RestyleRecipe | null }) {
+  const t = useT();
   const [video, setVideo] = useState<File | null>(null);
   const [frames, setFrames] = useState<File[]>([]);
   const [prompt, setPrompt] = useState("");
@@ -331,7 +333,7 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
 
         {setupView?.kind === "offer" && (
           <Alert data-testid="restyle-setup-offer">
-            <AlertTitle>Restyle is not set up yet</AlertTitle>
+            <AlertTitle>{t("video.page.restyleSetUpYet")}</AlertTitle>
             <AlertDescription className="grid gap-2">
               <span>{setupView.message}</span>
               {(setupError ?? setupView.error) && (
@@ -356,7 +358,7 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
 
         {setupView?.kind === "running" && (
           <Alert data-testid="restyle-setup-progress">
-            <AlertTitle>Setting up Restyle</AlertTitle>
+            <AlertTitle>{t("video.page.settingUpRestyle")}</AlertTitle>
             <AlertDescription className="grid gap-2">
               <span data-testid="restyle-setup-phase">{setupView.label}</span>
               {setupView.percent != null ? <Progress value={setupView.percent} /> : <Spinner className="size-4" />}
@@ -376,7 +378,7 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
         )}
 
         <div className="grid gap-2">
-          <Label>Input</Label>
+          <Label>{t("video.page.input")}</Label>
           <div className="flex flex-wrap gap-2">
             <Button asChild={true} variant="outline" size="sm" disabled={busy}>
               <label>
@@ -418,19 +420,19 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
             {source ?? "No input chosen"}
           </span>
           {previewing && (
-            <span className="text-xs text-muted-foreground">Reading the clip...</span>
+            <span className="text-xs text-muted-foreground">{t("video.page.readingClip")}</span>
           )}
           {preview && (
             <div className="grid gap-1.5" data-testid="restyle-preview">
               <div className="grid grid-cols-2 gap-2">
                 <img
                   src={`data:image/jpeg;base64,${preview.frame_jpeg}`}
-                  alt="A frame of the input"
+                  alt={t("video.page.frameInput")}
                   className="w-full rounded-md bg-black"
                 />
                 <img
                   src={`data:image/jpeg;base64,${preview.edges_jpeg}`}
-                  alt="The edges the model follows for that frame"
+                  alt={t("video.page.edgesModelFollowsFrame")}
                   className="w-full rounded-md bg-black"
                 />
               </div>
@@ -443,25 +445,25 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="restyle-prompt">Prompt</Label>
+          <Label htmlFor="restyle-prompt">{t("video.page.prompt")}</Label>
           <Textarea
             id="restyle-prompt"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Make it a red rally car at golden hour"
+            placeholder={t("video.page.makeRedRallyCarGolden")}
             rows={4}
             disabled={busy}
           />
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="restyle-seed">Seed</Label>
+          <Label htmlFor="restyle-seed">{t("video.page.seed")}</Label>
           <Input
             id="restyle-seed"
             inputMode="numeric"
             value={seed}
             onChange={(e) => setSeed(e.target.value.replace(/[^0-9]/g, ""))}
-            placeholder="Random"
+            placeholder={t("video.page.random")}
             disabled={busy}
           />
         </div>
@@ -521,7 +523,7 @@ export function VideoRestylePanel({ active, restore }: { active: boolean; restor
           </div>
         )}
         {phase === "cancelled" && !running && !outcomeStale && (
-          <p className="text-xs text-muted-foreground">Cancelled.</p>
+          <p className="text-xs text-muted-foreground">{t("video.page.cancelled")}</p>
         )}
         {error && <p className="text-xs text-destructive">{error}</p>}
         {previewError && <p className="text-xs text-destructive">{previewError}</p>}

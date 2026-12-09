@@ -14,6 +14,7 @@ import { LoraAddMenu } from "@/features/images/lora-add-menu";
 import { TrashIcon } from "@/lib/hugeicons-derived";
 
 import { MAX_VIDEO_LORAS } from "./video-lora";
+import { useT } from "@/i18n";
 
 /** The Video page's load-time LoRA picker. Adapters are merged into the denoiser when the model loads, so
  * the rows are a pending selection: `reloadNeeded` flags one that differs from what the resident build baked. */
@@ -34,6 +35,7 @@ export function VideoLoraField({
   reloadDisabled: boolean;
   onReload: () => void;
 }) {
+  const t = useT();
   const [focusRow, setFocusRow] = useState<number | null>(null);
   const sorted = useMemo(
     () => [...catalog].sort((a, b) => Number(Boolean(b.fine_tuned)) - Number(Boolean(a.fine_tuned))),
@@ -46,7 +48,7 @@ export function VideoLoraField({
   return (
     <div className="flex flex-col gap-1.5" data-testid="video-loras">
       <div className="flex items-center gap-1">
-        <span className="text-xs font-medium text-muted-foreground">LoRAs</span>
+        <span className="text-xs font-medium text-muted-foreground">{t("video.page.loras")}</span>
         <InfoHint>
           Adapters trained for this model, merged into its weights when it loads. Changing the
           set or a weight reloads the model; 1.0 is the full effect, 0 leaves it out.
@@ -75,7 +77,7 @@ export function VideoLoraField({
                 autoFocus={i === focusRow}
                 onFocus={i === focusRow ? () => setFocusRow(null) : undefined}
                 list={sorted.length > 0 ? "video-lora-suggestions" : undefined}
-                placeholder="LoRA id"
+                placeholder={t("video.page.loraId")}
                 aria-label={`LoRA ${i + 1}`}
                 spellCheck={false}
                 autoCapitalize="none"
@@ -96,7 +98,7 @@ export function VideoLoraField({
             </div>
             <ParamSlider
               inline={true}
-              label="Weight"
+              label={t("video.page.weight")}
               value={sel.weight}
               min={0}
               max={2}
@@ -124,7 +126,7 @@ export function VideoLoraField({
         )}
         {reloadNeeded && (
           <div className="flex items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
-            <span>LoRAs are merged at load. Reload to apply this selection.</span>
+            <span>{t("video.page.lorasMergedLoadReloadApply")}</span>
             <Button
               type="button"
               size="sm"

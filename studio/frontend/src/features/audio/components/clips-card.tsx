@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { TrashIcon } from "@/lib/hugeicons-derived";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 /** The 40px column every row in a results card starts with, so icons and play buttons line up down the card. */
 export const CLIP_ICON_COLUMN = "size-[calc(40px*var(--ui-space-scale,1))]";
@@ -64,6 +65,7 @@ export function ClipsDeleteAll({
   active: boolean;
   onConfirm: () => Promise<void>;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -85,7 +87,7 @@ export function ClipsDeleteAll({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={busy}>{t("audio.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={busy}

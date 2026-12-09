@@ -19,6 +19,7 @@ import {
 import { PlaybackTime, WaveformBarGlyphs } from "./waveform";
 import { computePeaks, formatSeconds } from "./waveform-peaks";
 import { PlayIcon } from "lucide-react";
+import { useT } from "@/i18n";
 
 const SEEK_STEP_SECONDS = 5;
 // Decoding holds every sample in memory; past this the bars stay flat.
@@ -93,6 +94,7 @@ export function ABCompare({
   autoFocusRef?: Ref<HTMLButtonElement>;
   className?: string;
 }) {
+  const t = useT();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [ab, setAb] = useState<ABState>(INITIAL_AB_STATE);
   const [mediaDuration, setMediaDuration] = useState<
@@ -166,7 +168,7 @@ export function ABCompare({
   return (
     <div className={cn("grid gap-2", className)}>
       <PillTabs
-        ariaLabel="Compare"
+        ariaLabel={t("audio.page.compare")}
         value={ab.side}
         onValueChange={(side) => choose(side as ABSide)}
         fit={true}

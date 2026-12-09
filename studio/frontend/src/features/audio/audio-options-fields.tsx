@@ -23,6 +23,7 @@ import {
   coerceAudioOptionValue,
 } from "./audio-options";
 import { FieldLabel } from "./components/field";
+import { useT } from "@/i18n";
 
 function OptionHint({ text }: { text?: string | null }) {
   return text ? (
@@ -46,6 +47,7 @@ export function AudioOptionFields({
   disabled?: boolean;
   family?: string | null;
 }) {
+  const t = useT();
   return (
     <>
       {specs.map((spec) => {
@@ -101,7 +103,7 @@ export function AudioOptionFields({
                 disabled={disabled}
               >
                 <SelectTrigger id={id} size="sm" className="w-full">
-                  <SelectValue placeholder="Model default" />
+                  <SelectValue placeholder={t("audio.page.model_default")} />
                 </SelectTrigger>
                 <SelectContent>
                   {(spec.values ?? []).map((choice) => (

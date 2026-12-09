@@ -52,7 +52,7 @@ export function englishMessage(key: string): string {
 }
 
 // Namespaces whose components now call t(): their English lives in the bundle.
-const DENORMALIZED = "(?:images|video)\\.page\\.\\w+";
+const DENORMALIZED = "(?:images|video|audio)\\.page\\.\\w+";
 
 function withMessageText(source: string): string {
   const text = englishText();

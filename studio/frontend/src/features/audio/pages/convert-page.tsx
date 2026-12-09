@@ -34,6 +34,7 @@ import { useAudioConvertStore } from "../stores/audio-convert-store";
 import { AudioToolPanels } from "../tools/tool-panel-host";
 import { RecommendedModelPicks } from "../components/recommended-model-picks";
 import { TtsFooter, TtsOutput, TtsRailFields } from "./tts-workspace";
+import { useT } from "@/i18n";
 
 type RailProps = Omit<
   ComponentProps<typeof TtsRailFields>,
@@ -55,6 +56,7 @@ function ConvertInputs({
   historyClips: readonly AudioGalleryClip[];
   disabled: boolean;
 }) {
+  const t = useT();
   const store = useAudioConvertStore.getState();
   const { caps, source, pitchSupport } = convert;
   const maxMinutes = Math.round((caps?.source_max_seconds ?? 300) / 60);
@@ -63,7 +65,7 @@ function ConvertInputs({
       <div data-tour="audio-convert-source">
         <AudioSourceInput
           id="convert-source"
-          label="Recording"
+          label={t("audio.page.recording")}
           hint={`The speech or singing to convert. Converts the first ${maxMinutes} minutes.`}
           value={source}
           onChange={store.setSource}
@@ -81,9 +83,9 @@ function ConvertInputs({
       <div data-tour="audio-convert-target">
         {caps?.target === "builtin" ? (
           <Field
-            label="Target voice"
+            label={t("audio.page.target_voice")}
             htmlFor="convert-builtin-voice"
-            hint="This model converts to its built-in voices only."
+            hint={t("audio.page.this_model_converts_to_its_built_in_voices_only")}
           >
             <Select
               value={convert.builtinVoice}
@@ -109,8 +111,8 @@ function ConvertInputs({
         ) : (
           <AudioSourceInput
             id="convert-target"
-            label="Target voice"
-            hint="A few seconds of the voice the recording should take."
+            label={t("audio.page.target_voice")}
+            hint={t("audio.page.a_few_seconds_of_the_voice_the_recording_should_")}
             value={convert.target}
             onChange={store.setTarget}
             disabled={disabled}
@@ -128,7 +130,7 @@ function ConvertInputs({
             The recording is
           </span>
           <PillTabs
-            ariaLabel="Speech or singing"
+            ariaLabel={t("audio.page.speech_or_singing")}
             value={convert.mode}
             onValueChange={(mode) =>
               store.setMode(mode === "singing" ? "singing" : "speech")
@@ -199,6 +201,7 @@ function SourceTextField({
   convert: ConvertGeneration;
   disabled: boolean;
 }) {
+  const t = useT();
   const store = useAudioConvertStore.getState();
   const { transcriber, source } = convert;
   const sourceUsable =
@@ -236,7 +239,7 @@ function SourceTextField({
         disabled={transcriber.transcribing}
         aria-busy={transcriber.transcribing}
         onChange={(event) => store.setSourceText(event.target.value)}
-        placeholder="Type the words in the recording, or press Transcribe."
+        placeholder={t("audio.page.type_the_words_in_the_recording_or_press_transcr")}
         className="min-h-16"
       />
       {transcriber.error ? (
@@ -412,6 +415,7 @@ export function ConvertOutput({
   recommendedModels?: readonly ModelOption[];
   onPickModel?: (id: string) => void;
 }) {
+  const t = useT();
   const compareSide = useAudioConvertStore((state) => state.compareSide);
   const setCompareSide = useAudioConvertStore((state) => state.setCompareSide);
   const sourceSide = useSourceSide(props.selectedClip);
@@ -425,7 +429,7 @@ export function ConvertOutput({
       renderPlayer={(clip, src, focusRef) => (
         <ABCompare
           key={clip.id}
-          ariaLabel="Compare the source and the converted voice"
+          ariaLabel={t("audio.page.compare_the_source_and_the_converted_voice")}
           a={{ label: "Source", ...sourceSide }}
           b={{
             label: "Converted",

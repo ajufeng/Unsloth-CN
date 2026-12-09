@@ -29,6 +29,7 @@ import { useAudioEditStore } from "../stores/audio-edit-store";
 import { AudioToolPanels } from "../tools/tool-panel-host";
 import { RecommendedModelPicks } from "../components/recommended-model-picks";
 import { TtsFooter, TtsOutput, TtsRailFields } from "./tts-workspace";
+import { useT } from "@/i18n";
 
 type RailProps = Omit<
   ComponentProps<typeof TtsRailFields>,
@@ -57,6 +58,7 @@ function EditInputs({
   historyClips: readonly AudioGalleryClip[];
   disabled: boolean;
 }) {
+  const t = useT();
   const setTranscript = useAudioEditStore((state) => state.setTranscript);
   const setEdited = useAudioEditStore((state) => state.setEdited);
   const resetEdited = useAudioEditStore((state) => state.resetEdited);
@@ -93,7 +95,7 @@ function EditInputs({
             className="text-ui-13 font-medium text-foreground"
           >
             {EDIT_COPY.transcriptLabel}
-            {mode === "delivery" ? <FieldTag>Optional</FieldTag> : null}
+            {mode === "delivery" ? <FieldTag>{t("audio.page.optional")}</FieldTag> : null}
           </FieldLabel>
           <Button
             type="button"
@@ -146,7 +148,7 @@ function EditInputs({
 
       {deliveryRange ? (
         <PillTabs
-          ariaLabel="What to change"
+          ariaLabel={t("audio.page.what_to_change")}
           value={mode}
           onValueChange={(next) => setMode(next as "words" | "delivery")}
           disabled={disabled}
@@ -173,7 +175,7 @@ function EditInputs({
             dataTour="audio-edit-changes"
           />
           {edit.transcript.trim() && edit.edited === edit.transcript ? (
-            <div className="flex flex-wrap gap-1.5" aria-label="Examples">
+            <div className="flex flex-wrap gap-1.5" aria-label={t("audio.page.examples")}>
               <Button
                 type="button"
                 variant="outline"

@@ -165,6 +165,7 @@ import { useAudioWorkspaceStore } from "./stores/audio-workspace-store";
 import { clipSendTargets, transcriptSendTargets } from "./send-targets";
 import { AudioToolPanels } from "./tools/tool-panel-host";
 import type { TranscriptSource } from "./transcript-model";
+import { useT } from "@/i18n";
 import {
   type AudioWorkflowId,
   audioWorkflowTab,
@@ -269,6 +270,7 @@ export function AudioPage({
   active?: boolean;
   onInitialReady?: () => void;
 }) {
+  const t = useT();
   const initialReadySent = useRef(false);
   const isMobileShell = useIsMobileShell();
   const { pinned } = useSidebar();
@@ -1948,7 +1950,7 @@ export function AudioPage({
               // TTS/ASR use the checkpoint's own tokenizer, so any publisher's audio repo loads.
               communityModelPolicy="search-only"
               hubCapability="audio"
-              placeholder="Select audio model"
+              placeholder={t("audio.page.select_audio_model")}
               open={active && selectorOpen}
               onOpenChange={(o) => setSelectorOpen(active && o)}
             />
@@ -1957,7 +1959,7 @@ export function AudioPage({
         <div className="grid h-full min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]">
           <div data-media-header-centre className="pointer-events-auto col-start-2 justify-self-center pt-[var(--studio-chat-header-padding-top,11px)]">
             <PillTabs
-              ariaLabel="Page mode"
+              ariaLabel={t("audio.page.page_mode")}
               // Always "create": Train navigates away, so the pill never latches.
               value="create"
               onValueChange={(v) => {

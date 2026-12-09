@@ -80,6 +80,7 @@ import type { SpeechGeneration } from "../hooks/use-speech-generation";
 import { useRowPreview } from "../hooks/use-row-preview";
 import { historyRows, variationSiblings } from "../music/variation-groups";
 import { type AudioWorkflowId, audioWorkflowTab, clipWorkflow } from "../workflows";
+import { translate } from "@/i18n";
 
 export interface GenerateAction {
   label: string;
@@ -277,7 +278,7 @@ export function TtsRailFields({
           />
           {musicGeneration ? null : (
             <PromptExamples
-              label="Example sentences"
+              label={translate("audio.page.example_sentences")}
               examples={SPEECH_TEXT_EXAMPLES}
               empty={!prompt.trim()}
               onPick={setPrompt}
@@ -315,7 +316,7 @@ export function TtsRailFields({
               Load model into
             </span>
             <PillTabs
-              ariaLabel="Load model into"
+              ariaLabel={translate("audio.page.load_model_into")}
               value={audioDevice === "cpu" ? "cpu" : "auto"}
               disabled={busy !== null}
               onValueChange={(value) => {
@@ -347,7 +348,7 @@ export function TtsRailFields({
           </div>
           {!musicGeneration && samplingControls ? (
             <ParamSlider
-              label="Temperature"
+              label={translate("audio.page.temperature")}
               value={temperature}
               min={0}
               max={mossFrameLimit !== null ? 2 : 1.5}
@@ -357,7 +358,7 @@ export function TtsRailFields({
           ) : null}
           {musicGeneration ? (
             <ParamSlider
-              label="Max duration (seconds)"
+              label={translate("audio.page.max_duration_seconds")}
               value={musicSeconds}
               min={musicRange.min}
               max={musicRange.max}
@@ -372,7 +373,7 @@ export function TtsRailFields({
             />
           ) : mossFrameLimit !== null ? (
             <ParamSlider
-              label="Max duration (seconds)"
+              label={translate("audio.page.max_duration_seconds")}
               value={mossMaxSeconds}
               min={1}
               max={mossMaxSecondsLimit}
@@ -383,7 +384,7 @@ export function TtsRailFields({
             />
           ) : samplingControls ? (
             <ParamSlider
-              label="Max tokens"
+              label={translate("audio.page.max_tokens")}
               value={maxTokens}
               min={256}
               max={TTS_MAX_TOKENS}
@@ -471,7 +472,7 @@ export function TtsFooter({
           </output>
           <Progress
             indeterminate
-            aria-label="Audio task in progress"
+            aria-label={translate("audio.page.audio_task_in_progress")}
             className="h-1.5"
           />
         </>
@@ -763,7 +764,7 @@ export function TtsOutput({
       </output>
       <ClipsCard
         label={clips.length > 0 ? "Clips" : tab.heading}
-        title="Clips"
+        title={translate("audio.page.clips")}
         bare={clips.length === 0 && !pending && !selectedClip && !fallbackClip}
         count={clips.length}
         countMore={hasMore}

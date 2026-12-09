@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { NativeAudioInstructionsKind } from "../audio-page-policy";
 import { Field } from "./field";
+import { useT } from "@/i18n";
 
 export function InstructionsField({
   instructionsKind,
@@ -83,11 +84,12 @@ export function MossLanguageField({
   audioLanguage: string;
   setAudioLanguage: (value: string) => void;
 }) {
+  const t = useT();
   return (
     <Field
-      label="Language"
+      label={t("audio.page.language")}
       htmlFor="audio-language"
-      hint="Optional, but MOSS Local v1.5 recommends a language tag when known (for example English, Arabic, or French)."
+      hint={t("audio.page.optional_but_moss_local_v1_5_recommends_a_langua")}
     >
       <Input
         id="audio-language"

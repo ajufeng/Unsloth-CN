@@ -2,6 +2,7 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 
 export interface PromptExample {
   label: string;
@@ -23,6 +24,7 @@ export function PromptExamples({
   onPick: (text: string) => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   if (!empty) {
     return hint ? (
       <p className="text-ui-12 leading-normal text-muted-foreground">{hint}</p>
@@ -33,7 +35,7 @@ export function PromptExamples({
       className="m-0 flex min-w-0 flex-wrap items-center gap-1 border-0 p-0"
       aria-label={label}
     >
-      <span className="me-0.5 text-ui-11p5 text-muted-foreground">Try</span>
+      <span className="me-0.5 text-ui-11p5 text-muted-foreground">{t("audio.page.try")}</span>
       {examples.map((example) => (
         <Button
           key={example.label}

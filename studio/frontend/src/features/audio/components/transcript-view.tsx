@@ -49,6 +49,7 @@ import {
 import { FieldLabel } from "./field";
 import { Waveform, type WaveformControl } from "./waveform";
 import { decodePeaks } from "./waveform-decode";
+import { useT } from "@/i18n";
 
 const VIEW_TABS = [
   { value: "text", label: "Text" },
@@ -109,6 +110,7 @@ function SpeakerChip({
   names: Readonly<Record<string, string>>;
   onRename: (id: string, name: string) => void;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const inputId = useId();
@@ -130,7 +132,7 @@ function SpeakerChip({
       <PopoverTrigger asChild={true}>
         <button
           type="button"
-          title="Rename speaker"
+          title={t("audio.page.rename_speaker")}
           aria-label={`Rename ${label}`}
           className="inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-ui-11p5 font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
@@ -200,6 +202,7 @@ export function TranscriptView({
   meta: ReactNode;
   actions: ReactNode;
 }) {
+  const t = useT();
   const { segments, speakers, source } = details;
   const view = useAudioTranscribeStore((state) => state.view);
   const audio = useSourceAudio(source);
@@ -310,7 +313,7 @@ export function TranscriptView({
             title={hasSegments ? undefined : noSegmentsHint}
           >
           <PillTabs
-            ariaLabel="Transcript view"
+            ariaLabel={t("audio.page.transcript_view")}
             tabs={VIEW_TABS}
             value={shown}
             onValueChange={(next) =>

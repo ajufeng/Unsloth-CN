@@ -45,6 +45,7 @@ import { clipWorkflow } from "../workflows";
 import { VoicePicker } from "./voice-picker";
 import { Waveform } from "./waveform";
 import { formatSeconds } from "./waveform-peaks";
+import { useT } from "@/i18n";
 
 const AudioHistoryContext = createContext<readonly AudioGalleryClip[]>([]);
 export const AudioHistoryProvider = AudioHistoryContext.Provider;
@@ -178,6 +179,7 @@ export function AudioSourceInput({
   idealSeconds?: readonly [number, number];
   headerAction?: ReactNode;
 }) {
+  const t = useT();
   const active = useContext(AudioActiveContext);
   const source = useAudioSource({ value, onChange, maxRecordSeconds, active });
   const history = useContext(AudioHistoryContext);
@@ -368,7 +370,7 @@ export function AudioSourceInput({
                   status.progress === null ? undefined : status.progress * 100
                 }
                 indeterminate={status.progress === null}
-                aria-label="Upload progress"
+                aria-label={t("audio.page.upload_progress")}
                 className="h-1"
               />
               <output
@@ -447,7 +449,7 @@ export function AudioSourceInput({
               )}
             >
               <HugeiconsIcon icon={PlusSignIcon} className="size-5" />
-              <span>Drop audio or choose a file</span>
+              <span>{t("audio.page.drop_audio_or_choose_a_file")}</span>
             </button>
           ) : null}
           {tab === "record" || recording ? (

@@ -3,6 +3,7 @@
 
 import { cn } from "@/lib/utils";
 import type { MouseEvent, ReactNode } from "react";
+import { useT } from "@/i18n";
 
 const CONTROL = "button, input, select, textarea, a[href], [role='switch']";
 
@@ -52,6 +53,7 @@ export function Field({
   htmlFor: string;
   children: ReactNode;
 }) {
+  const t = useT();
   return (
     <div className="grid gap-2">
       <FieldLabel
@@ -59,7 +61,7 @@ export function Field({
         htmlFor={htmlFor}
       >
         {label}
-        {optional ? <FieldTag>Optional</FieldTag> : null}
+        {optional ? <FieldTag>{t("audio.page.optional")}</FieldTag> : null}
       </FieldLabel>
       {children}
       {hint ? (

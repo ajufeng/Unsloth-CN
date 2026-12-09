@@ -72,6 +72,7 @@ import {
   formatTimestamp,
 } from "./transcript-model";
 import type { TranscriptRecord } from "./transcript-stream";
+import { useT } from "@/i18n";
 
 export function TranscriptExportItems({
   timed,
@@ -193,6 +194,7 @@ export function TranscriptGallery({
   canSelect: () => boolean;
   sendHandlersFor: TranscriptSendHandlers;
 }) {
+  const t = useT();
   const [records, setRecords] = useState<TranscriptRecord[]>([]);
   const [archived, setArchived] = useState(false);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -302,8 +304,8 @@ export function TranscriptGallery({
             variant="ghost"
             size="icon"
             className={triggerClassName}
-            title="More"
-            aria-label="Transcript actions"
+            title={t("audio.page.more")}
+            aria-label={t("audio.page.transcript_actions")}
           >
             <HugeiconsIcon icon={MoreVerticalIcon} className="size-3.5" />
           </Button>
@@ -364,7 +366,7 @@ export function TranscriptGallery({
     // `contents`: the card is the layout box; this wrapper only holds it and the confirm dialog.
     <div className="contents">
       <ClipsCard
-        label="Transcripts"
+        label={t("audio.page.transcripts")}
         title={
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -412,7 +414,7 @@ export function TranscriptGallery({
         {!topRow && !archived && !loading && records.length === 0 ? (
           <ClipsCardEmpty
             icon={audioWorkflowTab("transcribe").icon}
-            title="Transcripts will appear here"
+            title={t("audio.page.transcripts_will_appear_here")}
             text={emptyText}
           />
         ) : null}
@@ -484,14 +486,14 @@ export function TranscriptGallery({
       <AlertDialog open={active && confirmingClear} onOpenChange={setConfirmingClear}>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete all transcripts?</AlertDialogTitle>
+            <AlertDialogTitle>{t("audio.page.delete_all_transcripts")}</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes all transcripts on this page. Archived transcripts are kept. This
               cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("audio.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => void mutate(() => deleteTranscript(), null)}

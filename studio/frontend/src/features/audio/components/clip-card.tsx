@@ -25,6 +25,7 @@ import {
 } from "./clips-card";
 import { Waveform, type WaveformControl } from "./waveform";
 import { ArrowUpIcon, PlayIcon } from "lucide-react";
+import { useT } from "@/i18n";
 
 export type ClipSendHandlers = Partial<Record<AudioWorkflowId, () => void>>;
 
@@ -85,6 +86,7 @@ export function ClipCard({
   onFocused?: () => void;
   player?: ReactNode;
 }) {
+  const t = useT();
   const control = useRef<WaveformControl | null>(null);
   const [playing, setPlaying] = useState(false);
   const onPosition = useCallback(
@@ -139,8 +141,8 @@ export function ClipCard({
           <Button
             variant="ghost"
             size="icon-sm"
-            title="Download"
-            aria-label="Download audio clip"
+            title={t("audio.page.download")}
+            aria-label={t("audio.page.download_audio_clip")}
             disabled={!onDownload}
             onClick={onDownload ?? undefined}
             className="rounded-full text-muted-foreground"
@@ -183,6 +185,7 @@ export function PendingClipCard({
   canStop: boolean;
   onStop: () => void;
 }) {
+  const t = useT();
   return (
     <div className={CLIPS_TOP_ROW} aria-busy="true">
       <div className="flex items-center gap-3">
@@ -225,7 +228,7 @@ export function PendingClipCard({
           peaks={null}
           durationS={null}
           src={null}
-          label="clip in progress"
+          label={t("audio.page.clip_in_progress")}
           size="lg"
           hidePlay={true}
         />

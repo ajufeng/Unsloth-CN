@@ -29,6 +29,7 @@ import { useAudioVoicesStore } from "../stores/audio-voices-store";
 import { AudioToolPanels } from "../tools/tool-panel-host";
 import { RecommendedModelPicks } from "../components/recommended-model-picks";
 import { TtsFooter, TtsOutput, TtsRailFields } from "./tts-workspace";
+import { useT } from "@/i18n";
 
 type RailProps = Omit<
   ComponentProps<typeof TtsRailFields>,
@@ -53,6 +54,7 @@ function CloneInputs({
   historyClips: readonly AudioGalleryClip[];
   disabled: boolean;
 }) {
+  const t = useT();
   const setReferenceText = useAudioCloneStore(
     (state) => state.setReferenceText,
   );
@@ -68,8 +70,8 @@ function CloneInputs({
       <div data-tour="audio-clone-reference">
         <AudioSourceInput
           id="clone-reference"
-          label="Reference"
-          hint="5 to 15 s of one clear voice works best."
+          label={t("audio.page.reference")}
+          hint={t("audio.page.reference_clip_seconds")}
           idealSeconds={[5, 15]}
           value={reference}
           onChange={adoptReference}
@@ -112,7 +114,7 @@ function CloneInputs({
             disabled={transcriber.transcribing}
             aria-busy={transcriber.transcribing}
             onChange={(event) => setReferenceText(event.target.value)}
-            placeholder="Type the words in the clip exactly, or press Transcribe."
+            placeholder={t("audio.page.type_the_words_in_the_clip_exactly_or_press_tran")}
             className="min-h-16"
           />
           {transcriber.error ? (
@@ -155,11 +157,11 @@ function CloneInputs({
           id={CLONE_TEXT_FIELD_ID}
           value={clone.text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="Type what the voice should say…"
+          placeholder={t("audio.page.type_what_the_voice_should_say")}
           className="min-h-28"
         />
         <PromptExamples
-          label="Example sentences"
+          label={t("audio.page.example_sentences")}
           examples={SPEECH_TEXT_EXAMPLES}
           empty={!clone.text.trim()}
           onPick={setText}
@@ -168,10 +170,10 @@ function CloneInputs({
       {clone.languageShown ? (
         <LanguageSelect
           id="clone-language"
-          label="Language"
+          label={t("audio.page.language")}
           value={clone.language}
           onChange={setLanguage}
-          hint="The language of the text to speak. Auto lets the model detect it."
+          hint={t("audio.page.the_language_of_the_text_to_speak_auto_lets_the_")}
         />
       ) : null}
     </AudioHistoryProvider>

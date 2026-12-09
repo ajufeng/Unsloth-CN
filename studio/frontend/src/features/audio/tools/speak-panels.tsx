@@ -23,6 +23,7 @@ import {
   vibeVoiceDialogueLogic,
 } from "./panel-logic";
 import type { AudioModelContext, AudioToolPanel } from "./types";
+import { translate } from "@/i18n";
 
 /** The model's built-in voice list, unless a saved voice is in use. */
 const builtinVoiceSpecs = (
@@ -47,7 +48,7 @@ const speakVoicePanel: AudioToolPanel<SpeakVoiceValue> = {
             </span>
           ) : null}
           <PillTabs
-            ariaLabel="Voice"
+            ariaLabel={translate("audio.page.voice")}
             value={value.source}
             onValueChange={(source) =>
               onChange({
@@ -102,7 +103,7 @@ const vibeVoiceDialoguePanel: AudioToolPanel<null> = {
     const script = formatVibeVoiceScript(text);
     return (
       <div className="grid gap-2">
-        <span className="text-ui-13 font-medium text-foreground">Dialogue</span>
+        <span className="text-ui-13 font-medium text-foreground">{translate("audio.page.dialogue")}</span>
         <p className="text-ui-12 leading-normal text-muted-foreground">
           This model reads a script with one line per speaker, such as “Speaker
           1: Hello.” Plain text is read by Speaker 1.
@@ -142,7 +143,7 @@ const supertonicLanguagePanel: AudioToolPanel<string> = {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value={DEFAULT_LANGUAGE}>English (default)</SelectItem>
+          <SelectItem value={DEFAULT_LANGUAGE}>{translate("audio.page.english_default")}</SelectItem>
           {SUPERTONIC_LANGUAGES.filter((code) => code !== "en").map((code) => (
             <SelectItem key={code} value={code}>
               {LANGUAGE_NAMES.of(code) ?? code}

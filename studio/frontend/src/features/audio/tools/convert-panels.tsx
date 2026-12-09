@@ -35,6 +35,7 @@ import {
   vevo2StyleLogic,
 } from "./convert-panel-logic";
 import type { AudioToolPanel } from "./types";
+import { translate } from "@/i18n";
 
 function PanelSection({
   title,
@@ -136,23 +137,23 @@ export const seedVcPanel: AudioToolPanel<SeedVcValue> = {
         {v2 ? (
           <>
             <ParamSlider
-              label="Sound like the target"
+              label={translate("audio.page.sound_like_the_target")}
               value={value.similarity}
               min={SEED_VC_GUIDANCE_RANGE.min}
               max={SEED_VC_GUIDANCE_RANGE.max}
               step={0.05}
               disabled={disabled}
-              info="Higher follows the target voice more closely."
+              info={translate("audio.page.higher_follows_the_target_voice_more_closely")}
               onChange={(similarity) => onChange({ ...value, similarity })}
             />
             <ParamSlider
-              label="Keep words clear"
+              label={translate("audio.page.keep_words_clear")}
               value={value.intelligibility}
               min={SEED_VC_GUIDANCE_RANGE.min}
               max={SEED_VC_GUIDANCE_RANGE.max}
               step={0.05}
               disabled={disabled}
-              info="Higher keeps the words easier to understand."
+              info={translate("audio.page.higher_keeps_the_words_easier_to_understand")}
               onChange={(intelligibility) =>
                 onChange({ ...value, intelligibility })
               }
@@ -160,13 +161,13 @@ export const seedVcPanel: AudioToolPanel<SeedVcValue> = {
           </>
         ) : (
           <ParamSlider
-            label="Guidance"
+            label={translate("audio.page.guidance")}
             value={value.guidance}
             min={SEED_VC_GUIDANCE_RANGE.min}
             max={SEED_VC_GUIDANCE_RANGE.max}
             step={0.05}
             disabled={disabled}
-            info="How strongly the output is pushed toward the target voice."
+            info={translate("audio.page.how_strongly_the_output_is_pushed_toward_the_tar")}
             onChange={(guidance) => onChange({ ...value, guidance })}
           />
         )}
@@ -175,24 +176,24 @@ export const seedVcPanel: AudioToolPanel<SeedVcValue> = {
           onOpenChange={(more) => onChange({ ...value, more })}
         >
           <ParamSlider
-            label="Length"
+            label={translate("audio.page.length")}
             value={value.length}
             min={SEED_VC_LENGTH_RANGE.min}
             max={SEED_VC_LENGTH_RANGE.max}
             step={0.05}
             disabled={disabled}
             format={(v) => `${v.toFixed(2)}×`}
-            info="Below 1 speeds the result up, above 1 slows it down."
+            info={translate("audio.page.below_1_speeds_the_result_up_above_1_slows_it_do")}
             onChange={(length) => onChange({ ...value, length })}
           />
           <ParamSlider
-            label="Steps"
+            label={translate("audio.page.steps")}
             value={value.steps}
             min={SEED_VC_STEPS_RANGE.min}
             max={SEED_VC_STEPS_RANGE.max}
             step={1}
             disabled={disabled}
-            info="More steps can sound cleaner but take longer."
+            info={translate("audio.page.more_steps_can_sound_cleaner_but_take_longer")}
             onChange={(steps) => onChange({ ...value, steps })}
           />
           {v2 ? (
@@ -227,33 +228,33 @@ export const rvcPanel: AudioToolPanel<RvcValue> = {
   Component: ({ value, onChange, disabled }) => (
     <PanelSection title="RVC">
       <ParamSlider
-        label="Index blend"
+        label={translate("audio.page.index_blend")}
         value={value.blend}
         min={0}
         max={1}
         step={0.05}
         disabled={disabled}
-        info="Higher brings in more of the voice's accent and texture; too high can blur words."
+        info={translate("audio.page.higher_brings_in_more_of_the_voice_s_accent_and_")}
         onChange={(blend) => onChange({ ...value, blend })}
       />
       <ParamSlider
-        label="Protect consonants"
+        label={translate("audio.page.protect_consonants")}
         value={value.protect}
         min={0}
         max={0.5}
         step={0.01}
         disabled={disabled}
-        info="Keeps breaths and soft consonants from the recording. 0.5 turns it off."
+        info={translate("audio.page.keeps_breaths_and_soft_consonants_from_the_recor")}
         onChange={(protect) => onChange({ ...value, protect })}
       />
       <ParamSlider
-        label="Volume envelope mix"
+        label={translate("audio.page.volume_envelope_mix")}
         value={value.rms}
         min={0}
         max={1}
         step={0.05}
         disabled={disabled}
-        info="0 keeps the recording's loudness changes; 1 uses the voice's own."
+        info={translate("audio.page.keep_recording_loudness")}
         onChange={(rms) => onChange({ ...value, rms })}
       />
     </PanelSection>
@@ -265,13 +266,13 @@ export const chatterboxConvertPanel: AudioToolPanel<ChatterboxConvertValue> = {
   Component: ({ value, onChange, disabled }) => (
     <PanelSection title="Chatterbox">
       <ParamSlider
-        label="Guidance"
+        label={translate("audio.page.guidance")}
         value={value.guidance}
         min={CHATTERBOX_CONVERT_GUIDANCE_RANGE.min}
         max={CHATTERBOX_CONVERT_GUIDANCE_RANGE.max}
         step={0.05}
         disabled={disabled}
-        info="How strongly the output is pushed toward the target voice."
+        info={translate("audio.page.how_strongly_the_output_is_pushed_toward_the_tar")}
         onChange={(guidance) => onChange({ ...value, guidance })}
       />
       <MoreSettings
@@ -279,13 +280,13 @@ export const chatterboxConvertPanel: AudioToolPanel<ChatterboxConvertValue> = {
         onOpenChange={(more) => onChange({ ...value, more })}
       >
         <ParamSlider
-          label="Steps"
+          label={translate("audio.page.steps")}
           value={value.steps}
           min={CHATTERBOX_CONVERT_STEPS_RANGE.min}
           max={CHATTERBOX_CONVERT_STEPS_RANGE.max}
           step={1}
           disabled={disabled}
-          info="More steps can sound cleaner but take longer."
+          info={translate("audio.page.more_steps_can_sound_cleaner_but_take_longer")}
           onChange={(steps) => onChange({ ...value, steps })}
         />
       </MoreSettings>
@@ -312,7 +313,7 @@ export const vevo2StylePanel: AudioToolPanel<Vevo2StyleValue> = {
     >
       {ctx.convertMode === "singing" ? null : (
         <PillTabs
-          ariaLabel="Style"
+          ariaLabel={translate("audio.page.style")}
           value={value.style}
           onValueChange={(style) =>
             onChange({ style: style === "target" ? "target" : "source" })

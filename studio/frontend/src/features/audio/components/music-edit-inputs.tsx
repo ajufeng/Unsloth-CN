@@ -34,6 +34,7 @@ import { Waveform } from "./waveform";
 import { secondsBeyondEnd } from "./waveform-range";
 import { WaveformRangeSelect } from "./waveform-range-select";
 import { FieldLabel } from "./field";
+import { useT } from "@/i18n";
 
 export { musicEditProblem } from "../music/music-edit-rules";
 
@@ -57,6 +58,7 @@ export function MusicEditInputs({
   onSourceStatusChange,
   sourceHandleRef,
 }: MusicEditInputsProps): JSX.Element {
+  const t = useT();
   const actions = editActions(rule);
   const action: MusicEditAction | null =
     draft.action && actions.includes(draft.action) ? draft.action : null;
@@ -94,7 +96,7 @@ export function MusicEditInputs({
     <div className="grid gap-4">
       <AudioSourceInput
         id={SOURCE_ID}
-        label="Clip to edit"
+        label={t("audio.page.clip_to_edit")}
         hint={
           rule.max_source_s
             ? `Up to ${formatEditLimit(rule.max_source_s)} of music.`
@@ -155,7 +157,7 @@ export function MusicEditInputs({
             What to do
           </span>
           <PillTabs
-            ariaLabel="What to do with the clip"
+            ariaLabel={t("audio.page.what_to_do_with_the_clip")}
             value={action ?? ""}
             onValueChange={(next) => {
               const nextAction = next as MusicEditAction;
@@ -205,7 +207,7 @@ export function MusicEditInputs({
 
       {editUsesStrength(action) && defaultStrength !== undefined ? (
         <ParamSlider
-          label="How much to change"
+          label={t("audio.page.how_much_to_change")}
           value={draft.strength ?? defaultStrength}
           min={0}
           max={1}
@@ -213,13 +215,13 @@ export function MusicEditInputs({
           onChange={(strength) => onChange({ strength })}
           format={(v) => v.toFixed(2)}
           disabled={disabled}
-          info="Lower keeps more of the original."
+          info={t("audio.page.lower_keeps_more_of_the_original")}
         />
       ) : null}
 
       {action === "extend" ? (
         <ParamSlider
-          label="Add seconds"
+          label={t("audio.page.add_seconds")}
           value={Math.min(EXTEND_MAX_S, Math.max(EXTEND_MIN_S, draft.extendS))}
           min={EXTEND_MIN_S}
           max={EXTEND_MAX_S}
@@ -227,7 +229,7 @@ export function MusicEditInputs({
           onChange={(extendS) => onChange({ extendS })}
           onDraft={setDraggedExtendS}
           disabled={disabled}
-          info="New music is added after the clip's end."
+          info={t("audio.page.new_music_is_added_after_the_clip_s_end")}
         />
       ) : null}
 

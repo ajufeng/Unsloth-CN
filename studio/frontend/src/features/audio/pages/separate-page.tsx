@@ -79,6 +79,7 @@ import {
   ClipsCardEmpty,
 } from "../components/clips-card";
 import { TtsFooter, TtsRailFields } from "./tts-workspace";
+import { useT } from "@/i18n";
 
 export function separateOutputStems(
   family: string | null | undefined,
@@ -131,6 +132,7 @@ function SeparateInputs({
   pageModelLoaded: boolean;
   pageModelId: string | null;
 }) {
+  const t = useT();
   const setSource = useAudioSeparateStore((state) => state.setSource);
   const outputs = separateOutputStems(
     pageModelLoaded ? separate.family : null,
@@ -142,8 +144,8 @@ function SeparateInputs({
       <div data-tour="audio-separate-source">
         <AudioSourceInput
           id="separate-source"
-          label="Recording"
-          hint="A song, a voice memo or any audio. Up to 10 minutes."
+          label={t("audio.page.recording")}
+          hint={t("audio.page.a_song_a_voice_memo_or_any_audio_up_to_10_minute")}
           value={separate.source}
           onChange={setSource}
           disabled={disabled}
@@ -417,6 +419,7 @@ export function SeparateOutput({
       name: string,
     ) => void;
   }) {
+  const t = useT();
   const groups = useMemo(
     () => groupSeparationClips(clips, hasMore),
     [clips, hasMore],
@@ -532,7 +535,7 @@ export function SeparateOutput({
       </output>
       <ClipsCard
         label={groups.length > 0 ? "Separations" : "Separate audio"}
-        title="Separations"
+        title={t("audio.page.separations")}
         bare={groups.length === 0 && !pendingRun && !selected && !fallbackClip}
         count={groups.length}
         countMore={hasMore}
@@ -586,7 +589,7 @@ export function SeparateOutput({
           </div>
         ) : fallbackClip ? (
           <ClipsCardEmpty
-            text="Stems saved, waiting for the history to list them."
+            text={t("audio.page.stems_saved_waiting_for_the_history_to_list_them")}
             actions={
               <div>
                 <Button

@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { useAudioVoicesStore } from "../stores/audio-voices-store";
 import { Field } from "./field";
 import { LanguageSelect } from "./language-select";
+import { useT } from "@/i18n";
 
 export interface VoiceDetails {
   name: string;
@@ -70,6 +71,7 @@ function SaveVoiceForm({
   onCancel: () => void;
   onSubmit: (details: VoiceDetails) => Promise<void>;
 }) {
+  const t = useT();
   const [name, setName] = useState(initial.name.slice(0, 80));
   const [transcript, setTranscript] = useState(initial.transcript);
   const [language, setLanguage] = useState(initial.language);
@@ -121,7 +123,7 @@ function SaveVoiceForm({
             : "Change how this voice is listed and what its clip says."}
         </DialogDescription>
       </DialogHeader>
-      <Field label="Name" htmlFor="save-voice-name">
+      <Field label={t("audio.page.name")} htmlFor="save-voice-name">
         <Input
           id="save-voice-name"
           value={name}
@@ -130,13 +132,13 @@ function SaveVoiceForm({
           autoFocus={true}
           onFocus={(event) => event.currentTarget.select()}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Narrator"
+          placeholder={t("audio.page.narrator")}
         />
       </Field>
       <Field
-        label="What's said in the clip"
+        label={t("audio.page.what_s_said_in_the_clip")}
         htmlFor="save-voice-transcript"
-        hint="Optional. Saves transcribing the clip again next time."
+        hint={t("audio.page.optional_saves_transcribing_the_clip_again_next_")}
       >
         <Textarea
           id="save-voice-transcript"
@@ -148,7 +150,7 @@ function SaveVoiceForm({
       </Field>
       <LanguageSelect
         id="save-voice-language"
-        label="Language"
+        label={t("audio.page.language")}
         value={language}
         onChange={setLanguage}
         emptyLabel="Not set"

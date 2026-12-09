@@ -29,6 +29,7 @@ import { useAudioMusicStore } from "../stores/audio-music-store";
 import { PromptExamples } from "../components/prompt-examples";
 import { RecommendedModelPicks } from "../components/recommended-model-picks";
 import { TtsOutput, TtsRailFields } from "./tts-workspace";
+import { useT } from "@/i18n";
 
 export const MUSIC_DESCRIPTION_FIELD_ID = "music-description";
 export const MUSIC_LYRICS_FIELD_ID = "music-lyrics";
@@ -80,12 +81,13 @@ function VariationsSlider({
   disabled: boolean;
   notice: string | null;
 }) {
+  const t = useT();
   const max = variationsMax(rule);
   if (max === null) return null;
   return (
     <div className="grid gap-2">
       <ParamSlider
-        label="Variations"
+        label={t("audio.page.variations")}
         value={Math.min(max, Math.max(1, value))}
         min={1}
         max={max}
@@ -94,7 +96,7 @@ function VariationsSlider({
         disabled={disabled}
         onChange={onChange}
         commitWhileDragging
-        info="Several takes of the same request, kept together in history."
+        info={t("audio.page.variations_hint")}
       />
       {notice ? (
         <p className="text-ui-12 leading-normal text-muted-foreground">
@@ -122,6 +124,7 @@ function SongInputs({
   setDescription: (next: string) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const patch = useAudioMusicStore.getState().patchDraft;
   const instrumental = instrumentalChoice(rule, music.song.instrumental);
   const showLyrics = lyricsShown(rule, instrumental.value);
@@ -129,7 +132,7 @@ function SongInputs({
     <>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5">
         <Field
-          label="Description"
+          label={t("audio.page.description")}
           optional={rule.description !== "required"}
           htmlFor={MUSIC_DESCRIPTION_FIELD_ID}
         >
@@ -148,7 +151,7 @@ function SongInputs({
           />
         </Field>
         <PromptExamples
-          label="Example descriptions"
+          label={t("audio.page.example_descriptions")}
           examples={
             instrumental.value
               ? MUSIC_EXAMPLES.instrumental
@@ -189,7 +192,7 @@ function SongInputs({
         <div className="grid gap-2">
           <LyricsEditor
             id={MUSIC_LYRICS_FIELD_ID}
-            label="Lyrics"
+            label={t("audio.page.lyrics")}
             optional={rule.lyrics !== "required"}
             value={lyrics}
             onChange={setLyrics}
@@ -260,25 +263,26 @@ function SfxInputs({
   music: MusicGeneration;
   disabled: boolean;
 }) {
+  const t = useT();
   const patch = useAudioMusicStore.getState().patchDraft;
   return (
     <>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5">
-        <Field label="Sound" htmlFor={MUSIC_SFX_FIELD_ID}>
+        <Field label={t("audio.page.sound")} htmlFor={MUSIC_SFX_FIELD_ID}>
           <Textarea
             id={MUSIC_SFX_FIELD_ID}
             value={music.sfx.prompt}
             disabled={disabled}
             onChange={(event) => patch("sfx", { prompt: event.target.value })}
-            placeholder="What you want to hear, and where…"
+            placeholder={t("audio.page.what_you_want_to_hear_and_where")}
             className="min-h-16"
           />
         </Field>
         <PromptExamples
-          label="Example sounds"
+          label={t("audio.page.example_sounds")}
           examples={MUSIC_EXAMPLES.sfx}
           empty={!music.sfx.prompt.trim()}
-          hint="What you want to hear, and where."
+          hint={t("audio.page.what_you_want_to_hear_and_where_2")}
           onPick={(prompt) => patch("sfx", { prompt })}
           disabled={disabled}
         />
@@ -317,6 +321,7 @@ export function MusicStudioInputs({
   historyClips: readonly AudioGalleryClip[];
   disabled: boolean;
 }) {
+  const t = useT();
   const { capabilities, rule } = music;
   if (!capabilities || !rule) return null;
   const modes = capabilities.modes.map((mode) => mode.id);
@@ -326,7 +331,7 @@ export function MusicStudioInputs({
       {modes.length > 1 ? (
         <div className="grid gap-2">
           <PillTabs
-            ariaLabel="What to make"
+            ariaLabel={t("audio.page.what_to_make")}
             value={rule.id}
             onValueChange={(mode) => music.setMusicMode(mode as MusicMode)}
             disabled={disabled}

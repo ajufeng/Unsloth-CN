@@ -66,6 +66,7 @@ import {
   type GenerateBlocker,
 } from "./tts-workspace";
 import { ArrowUpIcon } from "lucide-react";
+import { useT } from "@/i18n";
 
 // Radix Select cannot hold an empty value, so "detect" travels as this.
 const AUTO = "__auto__";
@@ -154,6 +155,7 @@ export function TranscribeRail({
   languages: readonly { code: string; name: string }[];
   onUseSpeakersModel?: () => void;
 }) {
+  const t = useT();
   const source = useAudioTranscribeStore((state) => state.source);
   const language = useAudioTranscribeStore((state) => state.language);
   const speakerAccent = useAudioTranscribeStore((state) => state.speakerAccent);
@@ -169,7 +171,7 @@ export function TranscribeRail({
       <div data-tour="audio-record">
         <AudioSourceInput
           id="transcribe-source"
-          label="Audio"
+          label={t("audio.page.audio")}
           hint={switches.sourceHint}
           value={source}
           onChange={(next) => useAudioTranscribeStore.setState({ source: next })}
@@ -185,9 +187,9 @@ export function TranscribeRail({
 
       {languages.length > 1 ? (
         <Field
-          label="Language"
+          label={t("audio.page.language")}
           htmlFor="transcribe-language"
-          hint="Picking the spoken language helps with short or noisy clips."
+          hint={t("audio.page.picking_the_spoken_language_helps_with_short_or_")}
         >
           <Select
             value={languageValue}
@@ -217,7 +219,7 @@ export function TranscribeRail({
       ) : null}
 
       <Field
-        label="Speaker accent"
+        label={t("audio.page.speaker_accent")}
         optional
         htmlFor="transcribe-accent"
         hint={sharedHint ? undefined : switches.accent.hint}
@@ -230,7 +232,7 @@ export function TranscribeRail({
               speakerAccent: event.target.value,
             })
           }
-          placeholder="For example, Chinese-accented English"
+          placeholder={t("audio.page.for_example_chinese_accented_english")}
           maxLength={200}
           autoComplete="off"
           spellCheck={false}
@@ -326,6 +328,7 @@ export function TranscribeOutput({
   Pick<AudioHostState, "busy" | "active" | "mode"> & {
     sendHandlersFor: TranscriptSendHandlers;
   }) {
+  const t = useT();
   const language = transcriptDetails.language ?? transcriptRecord?.language;
   const duration = transcriptDetails.duration ?? transcriptRecord?.duration;
   const sendHandlers = sendHandlersFor({
@@ -356,7 +359,7 @@ export function TranscribeOutput({
       <section
         id="transcribe-result"
         tabIndex={-1}
-        aria-label="Transcript"
+        aria-label={t("audio.page.transcript")}
         aria-busy={busy === "loading" ? true : undefined}
         className={cn(
           CLIPS_TOP_ROW,
@@ -394,8 +397,8 @@ export function TranscribeOutput({
                 variant="ghost"
                 size="icon"
                 className={iconAction}
-                aria-label="Copy transcript"
-                title="Copy"
+                aria-label={t("audio.page.copy_transcript")}
+                title={t("audio.page.copy")}
                 onClick={handleCopyTranscript}
               >
                 <HugeiconsIcon icon={Copy01Icon} className="size-4" />
@@ -406,8 +409,8 @@ export function TranscribeOutput({
                     variant="ghost"
                     size="icon"
                     className={iconAction}
-                    aria-label="Download transcript"
-                    title="Download"
+                    aria-label={t("audio.page.download_transcript")}
+                    title={t("audio.page.download")}
                   >
                     <HugeiconsIcon icon={Download01Icon} className="size-4" />
                   </Button>
@@ -427,8 +430,8 @@ export function TranscribeOutput({
                       variant="ghost"
                       size="icon"
                       className={iconAction}
-                      aria-label="Send transcript to"
-                      title="Send to"
+                      aria-label={t("audio.page.send_transcript_to")}
+                      title={t("audio.page.send_to")}
                     >
                       <ArrowUpIcon className="size-4" />
                     </Button>
@@ -455,7 +458,7 @@ export function TranscribeOutput({
     <>
         <TranscriptGallery
           top={top}
-          emptyText="Record or upload audio, then press Transcribe. Finished transcripts are kept here."
+          emptyText={t("audio.page.record_or_upload_audio_then_press_transcribe_fin")}
           autoSelect={!transcript && !transcribedName && busy === null}
           active={active && mode === "transcribe"}
           currentId={transcriptRecord?.id ?? null}
@@ -497,6 +500,7 @@ export function TranscribeFooter({
   modelName: string;
   progress: TranscriptProgress | null;
 }) {
+  const t = useT();
   const running = busy === "transcribing";
   const working = running || busy === "loading";
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -536,7 +540,7 @@ export function TranscribeFooter({
           </output>
           <Progress
             indeterminate
-            aria-label="Transcription in progress"
+            aria-label={t("audio.page.transcription_in_progress")}
             className="h-1.5"
           />
         </>

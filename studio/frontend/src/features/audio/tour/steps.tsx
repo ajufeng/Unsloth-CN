@@ -3,6 +3,7 @@
 
 import type { TourStep } from "@/features/tour";
 import type { AudioWorkflowId } from "../workflows";
+import { useT } from "@/i18n";
 
 const modeStep: TourStep = {
   id: "mode",
@@ -59,6 +60,7 @@ export function buildAudioTourSteps({
 }: {
   workflow: AudioWorkflowId;
 }): TourStep[] {
+  const t = useT();
   if (workflow === "transcribe") {
     return [
       modeStep,
@@ -137,7 +139,7 @@ export function buildAudioTourSteps({
         id: "text",
         target: "audio-clone-text",
         title: "Text to speak",
-        body: <>What the cloned voice should say.</>,
+        body: <>{t("audio.page.what_the_cloned_voice_should_say")}</>,
       },
       outputStep,
     ];

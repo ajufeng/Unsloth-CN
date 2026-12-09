@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { Waveform } from "./waveform";
+import { useT } from "@/i18n";
 import {
   type RangeEdge,
   type RangeLimits,
@@ -76,6 +77,7 @@ export function WaveformRangeSelect({
   disabled?: boolean;
   className?: string;
 }) {
+  const t = useT();
   const duration = durationS && durationS > 0 ? durationS : 0;
   const limits: RangeLimits = useMemo(
     () => ({ durationS: duration, maxRanges, beyondEndS }),
@@ -304,7 +306,7 @@ export function WaveformRangeSelect({
                   disabled={disabled}
                   aria-label={`${rangeLabel(index, range)}${beyond > 0 ? `, ${beyond} seconds past the end` : ""}`}
                   aria-keyshortcuts="Delete Backspace ArrowLeft ArrowRight"
-                  title="Arrow keys move it, Shift+arrow by a second, Delete removes it"
+                  title={t("audio.page.arrow_keys_move_it_shift_arrow_by_a_second_delet")}
                   className={cn(
                     "rounded-l-full py-0.5 pl-2.5 pr-1 font-mono text-ui-11p5 tabular-nums text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     focused === index && "underline underline-offset-2",
@@ -318,7 +320,7 @@ export function WaveformRangeSelect({
                 <button
                   type="button"
                   disabled={disabled}
-                  title="Remove range"
+                  title={t("audio.page.remove_range")}
                   aria-label={`Remove range ${index + 1}`}
                   className="flex items-center rounded-r-full py-1 pl-0.5 pr-2 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => remove(index)}

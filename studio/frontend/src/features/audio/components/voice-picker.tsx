@@ -25,6 +25,7 @@ import { SaveVoiceDialog } from "./save-voice-dialog";
 import { formatSeconds } from "./waveform-peaks";
 import { Tick02Icon } from "@/lib/tick-icon";
 import { PlayIcon } from "lucide-react";
+import { useT } from "@/i18n";
 
 // About 20 saved voices (30 s of 24 kHz mono each); older previews re-fetch.
 const voiceUrls = new BlobUrlCache(32 * 1024 * 1024);
@@ -42,6 +43,7 @@ export function VoicePicker({
   disabled?: boolean;
   className?: string;
 }) {
+  const t = useT();
   const voices = useAudioVoicesStore((state) => state.voices);
   const loaded = useAudioVoicesStore((state) => state.loaded);
   const loading = useAudioVoicesStore((state) => state.loading);
@@ -204,7 +206,7 @@ export function VoicePicker({
                     <HugeiconsIcon
                       icon={Tick02Icon}
                       className="size-3.5 shrink-0 text-foreground"
-                      aria-label="Selected"
+                      aria-label={t("audio.page.selected")}
                     />
                   ) : null}
                 </button>
@@ -215,7 +217,7 @@ export function VoicePicker({
                       variant="ghost"
                       size="icon"
                       className="size-[calc(28px*var(--ui-space-scale,1))] shrink-0"
-                      title="More"
+                      title={t("audio.page.more")}
                       aria-label={`More for ${voice.name}`}
                       disabled={disabled}
                     >

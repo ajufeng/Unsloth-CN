@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import type { AudioGalleryClip } from "../api";
 import { audioModelLabel, formatClipDuration } from "../audio-workspace-utils";
 import { variationLabel } from "../music/variation-groups";
+import { useT } from "@/i18n";
 import {
   CLIP_ROW,
   CLIP_ROW_ICON,
@@ -72,10 +73,11 @@ export function VariationChips({
   selectedId: string;
   onSelect: (id: string) => void;
 }) {
+  const t = useT();
   if (siblings.length < 2) return null;
   return (
     <fieldset
-      aria-label="Variations"
+      aria-label={t("audio.page.variations")}
       className={cn("m-0 flex min-w-0 flex-wrap items-center gap-1 border-0 p-0", CLIPS_TITLE_INSET)}
     >
       <span className="me-1.5 text-ui-12 text-muted-foreground">

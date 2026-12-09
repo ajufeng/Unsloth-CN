@@ -138,7 +138,10 @@ test("the Train hint and the Export banner both carry an Install Training button
   assert.match(sidebar, /interactiveTooltip=\{Boolean\(tooltip && tooltipAction\)\}/);
 
   const exportPage = await readSrcAsync("features/export/export-page.tsx");
-  const banner = /<AlertTitle>Export unavailable<\/AlertTitle>[\s\S]*?<\/Alert>/.exec(exportPage);
+  const banner =
+    /<AlertTitle>\{t\("export\.page\.export_unavailable"\)\}<\/AlertTitle>[\s\S]*?<\/Alert>/.exec(
+      exportPage,
+    );
   assert.ok(banner, "could not find the Export unavailable banner");
   assert.match(banner[0], /\{offerFullInstall && \([\s\S]*?setFullInstallOpen\(true\)[\s\S]*?Install Training/);
   // Without a GPU the full install trains on CPU and still cannot export, so the banner does not offer it.

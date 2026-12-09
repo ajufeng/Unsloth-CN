@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import type { MoeInfo } from "../api/export-api";
+import { translate } from "@/i18n";
 import {
   REAP_SAMPLES,
   REAP_SPARSITIES,
@@ -33,7 +34,7 @@ export function ReapCard({
     <div className="space-y-3 rounded-lg border p-3">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <div className="text-sm font-medium">Prune experts (REAP)</div>
+          <div className="text-sm font-medium">{translate("export.page.prune_experts_reap")}</div>
           <div className="text-xs text-muted-foreground">
             This model routes each token to {moe.top_k} of {moe.num_experts}{" "}
             experts. REAP scores every expert on calibration chats and removes
@@ -42,7 +43,7 @@ export function ReapCard({
         </div>
         <Switch
           className="mt-[var(--ui-title-cap-inset)]"
-          aria-label="Prune experts (REAP)"
+          aria-label={translate("export.page.prune_experts_reap")}
           checked={settings.enabled}
           onCheckedChange={(enabled) => set({ enabled })}
           disabled={disabled}
@@ -51,7 +52,7 @@ export function ReapCard({
       {settings.enabled && (
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <div className="text-sm font-medium">Experts to remove</div>
+            <div className="text-sm font-medium">{translate("export.page.experts_to_remove")}</div>
             <div className="flex flex-wrap gap-2">
               {REAP_SPARSITIES.map((s) => (
                 <Button
@@ -77,7 +78,7 @@ export function ReapCard({
             </div>
           </div>
           <div className="space-y-1.5">
-            <div className="text-sm font-medium">Calibration</div>
+            <div className="text-sm font-medium">{translate("export.page.calibration")}</div>
             <div className="flex flex-wrap gap-2">
               {REAP_SAMPLES.map((o) => (
                 <Button
@@ -94,7 +95,7 @@ export function ReapCard({
               ))}
             </div>
             <Input
-              aria-label="Calibration dataset"
+              aria-label={translate("export.page.calibration_dataset")}
               placeholder="mlabonne/open-perfectblend (default)"
               value={settings.dataset}
               onChange={(e) => set({ dataset: e.target.value })}

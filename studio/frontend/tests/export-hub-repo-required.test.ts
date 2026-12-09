@@ -10,6 +10,7 @@ import type * as ExportRunPanelModule from "../src/features/export/components/ex
 import * as constants from "../src/features/export/constants.ts";
 import * as logStyle from "../src/features/export/lib/log-style.ts";
 import { loadWithStubs } from "./helpers/module-stubs.ts";
+import { englishMessage } from "./helpers/kit.ts";
 
 const tag =
   (name: string) =>
@@ -63,6 +64,10 @@ const { ExportRunPanel } = loadWithStubs<typeof ExportRunPanelModule>(
       TooltipContent: none,
     },
     "@/features/model-picker": { FolderBrowser: none },
+    "@/i18n": {
+      useT: () => englishMessage,
+      translate: (key: string) => englishMessage(key),
+    },
     "@hugeicons/core-free-icons": {},
     "@/lib/folder-icons": {},
     "@/lib/chevron-icons": {},

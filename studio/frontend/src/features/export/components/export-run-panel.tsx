@@ -29,6 +29,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { memo, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import type { ExportDrafterInfo, ExportLogEntry } from "../api/export-api";
+import { useT } from "@/i18n";
 import {
   EXPORT_METHODS,
   type ExportMethod,
@@ -122,6 +123,7 @@ export interface ExportRunPanelProps {
 }
 
 export function ExportRunPanel(props: ExportRunPanelProps) {
+  const t = useT();
   const {
     exportMethod,
     quantLevels,
@@ -226,7 +228,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label="Close export panel"
+            aria-label={t("export.page.close_export_panel")}
             onClick={onClose}
           >
             <HugeiconsIcon icon={CancelCircleIcon} className="size-4" />
@@ -292,7 +294,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
                       variant="outline"
                       size="icon"
                       onClick={() => setFolderBrowserOpen(true)}
-                      aria-label="Browse save folder"
+                      aria-label={t("export.page.browse_save_folder")}
                     >
                       <HugeiconsIcon
                         icon={FolderSearchIcon}
@@ -300,7 +302,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
                       />
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent>Browse</TooltipContent>
+                  <TooltipContent>{t("export.page.browse")}</TooltipContent>
                 </Tooltip>
               </div>
               <p className="text-ui-11 text-muted-foreground/70">
@@ -470,7 +472,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
       {/* Summary */}
       <div className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground flex flex-col gap-1">
         <div className="flex justify-between">
-          <span>Base Model</span>
+          <span>{t("export.page.base_model")}</span>
           <span className="font-medium text-foreground">
             {summaryBaseModel}
           </span>
@@ -482,14 +484,14 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
           </span>
         </div>
         <div className="flex justify-between">
-          <span>Export Method</span>
+          <span>{t("export.page.export_method")}</span>
           <span className="font-medium text-foreground">
             {summaryMethodLabel}
           </span>
         </div>
         {summaryMethod === "merged" && summaryFormats.length > 0 && (
           <div className="flex justify-between gap-3">
-            <span>Formats</span>
+            <span>{t("export.page.formats")}</span>
             <span className="font-medium text-foreground text-right">
               {summaryFormats.join(", ")}
             </span>
@@ -497,7 +499,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
         )}
         {summaryMethod === "gguf" && summaryQuants.length > 0 && (
           <div className="flex justify-between">
-            <span>Quantizations</span>
+            <span>{t("export.page.quantizations")}</span>
             <span className="font-medium text-foreground">
               {summaryQuants.join(", ")}
             </span>
@@ -505,7 +507,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
         )}
         {summaryReap && (
           <div className="flex justify-between gap-3">
-            <span>Expert pruning</span>
+            <span>{t("export.page.expert_pruning")}</span>
             <span className="font-medium text-foreground text-right">
               REAP, {summaryReap}
             </span>
@@ -609,7 +611,7 @@ export function ExportRunPanel(props: ExportRunPanelProps) {
             Cancel Export
           </Button>
         )}
-        {isTerminal && <Button onClick={onClose}>Done</Button>}
+        {isTerminal && <Button onClick={onClose}>{t("export.page.done")}</Button>}
       </div>
 
       <FolderBrowser

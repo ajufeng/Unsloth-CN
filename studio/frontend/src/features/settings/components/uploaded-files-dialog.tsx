@@ -41,6 +41,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useSettingsDialogStore } from "../stores/settings-dialog-store";
+import { useT } from "@/i18n";
 
 function formatUploadedAt(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === "") return "-";
@@ -327,6 +328,7 @@ function errorMessage(error: unknown, fallback: string): string {
 }
 
 export function UploadedFilesView() {
+  const t = useT();
   const [ragFiles, setRagFiles] = useState<SourceLoad<UploadedDocument[]>>({
     status: "loading",
     data: [],
@@ -533,9 +535,9 @@ export function UploadedFilesView() {
       ) : rows.length > 0 ? (
         <div>
           <div className="hidden items-center gap-3 border-b border-border/60 px-1 pb-2 text-xs font-semibold text-foreground sm:flex">
-            <span className="flex-1">Name</span>
-            <span className="w-36 shrink-0">Location</span>
-            <span className="w-24 shrink-0">Uploaded</span>
+            <span className="flex-1">{t("settings.files.name")}</span>
+            <span className="w-36 shrink-0">{t("settings.files.location")}</span>
+            <span className="w-24 shrink-0">{t("settings.files.uploaded")}</span>
             <span className="w-16 shrink-0" />
           </div>
           {rows.map((row) => (
@@ -606,7 +608,7 @@ export function UploadedFilesView() {
                   type="button"
                   onClick={() => void handleOpen(row)}
                   aria-label={`Open ${row.name}`}
-                  title="Open"
+                  title={t("settings.files.open")}
                   className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <HugeiconsIcon
@@ -621,7 +623,7 @@ export function UploadedFilesView() {
                     disabled={loadingMore}
                     onClick={() => setConfirmingDelete(row)}
                     aria-label={`Delete ${row.name}`}
-                    title="Delete"
+                    title={t("settings.files.delete")}
                     className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:cursor-wait disabled:opacity-50"
                   >
                     <HugeiconsIcon
@@ -657,7 +659,7 @@ export function UploadedFilesView() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete file</AlertDialogTitle>
+            <AlertDialogTitle>{t("settings.files.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
               Delete{" "}
               <span className="font-medium text-foreground">
@@ -667,7 +669,7 @@ export function UploadedFilesView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

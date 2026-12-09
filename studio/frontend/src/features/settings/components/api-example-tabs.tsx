@@ -102,7 +102,7 @@ export function ApiExampleTabNav({
   const t = useT();
   const kinds = useApiExampleKinds();
   return (
-    <nav aria-label="Example" className={cn("flex flex-wrap gap-1", className)}>
+    <nav aria-label={t("settings.apiKeys.example")} className={cn("flex flex-wrap gap-1", className)}>
       {kinds.map((entry) => (
         <button
           key={entry.id}

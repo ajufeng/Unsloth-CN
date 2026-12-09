@@ -323,16 +323,14 @@ test("searching memory finds the learned memory rows, in render order", () => {
 });
 
 test("every learned memory label is a rendered scroll target", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const source = await readFile(
-    new URL(
-      "../src/features/settings/components/learned-memory-section.tsx",
-      import.meta.url,
-    ),
-    "utf8",
-  );
-  for (const label of ["Memory", "Use memory", "Memories for"]) {
-    assert.match(source, new RegExp(`(title|label)="${label}"`));
+  const { readSrc } = await import("./helpers/kit.ts");
+  const source = readSrc("features/settings/components/learned-memory-section.tsx");
+  for (const key of [
+    "settings.memory.title",
+    "settings.memory.use",
+    "settings.memory.scope",
+  ]) {
+    assert.match(source, new RegExp(`(title|label)=\\{t\\("${key.replace(/\./g, "\\.")}"\\)\\}`));
   }
 });
 

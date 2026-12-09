@@ -33,6 +33,7 @@ import {
 import { useSettingsDialogStore } from "../stores/settings-dialog-store";
 import { SettingsRow } from "./settings-row";
 import { SettingsSection } from "./settings-section";
+import { useT } from "@/i18n";
 
 type MemoryDraft = { kind: "new" | "edit"; key: string; value: string };
 
@@ -47,6 +48,7 @@ function newMemoryDraft(): MemoryDraft {
   };
 }
 export function LearnedMemorySection() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const scrollTarget = useSettingsDialogStore((state) => state.scrollTarget);
   useEffect(() => {
@@ -79,8 +81,8 @@ export function LearnedMemorySection() {
   return (
     <div ref={ref}>
       <SettingsSection
-        title="Memory"
-        description="Remember your preferences and project details across chats."
+        title={t("settings.memory.title")}
+        description={t("settings.memory.description")}
       >
         <MemoryEditor
           key={`${projectId}:${threadId}:${incognito}`}
@@ -93,14 +95,14 @@ export function LearnedMemorySection() {
                 setProjectId(value === "personal" ? "" : value)
               }
             >
-              <SelectTrigger aria-label="Memories for" className="w-48">
+              <SelectTrigger aria-label={t("settings.memory.scope")} className="w-48">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent align="end">
-                <SelectItem value="personal">Personal · all chats</SelectItem>
+                <SelectItem value="personal">{t("settings.memory.personalAllChats")}</SelectItem>
                 {projects.length > 0 && (
                   <SelectGroup>
-                    <SelectLabel>Projects</SelectLabel>
+                    <SelectLabel>{t("settings.memory.projects")}</SelectLabel>
                     {projects.map((project) => (
                       <SelectItem key={project.id} value={project.id}>
                         {project.name}
@@ -122,6 +124,7 @@ function MemoryEditor({
   threadId,
   scopeControl,
 }: { projectId: string; threadId?: string; scopeControl: ReactNode }) {
+  const t = useT();
   const factId = useId();
   const [memory, setMemory] = useState<LearnedMemory | null>(null);
   const [draft, setDraft] = useState(newMemoryDraft);
@@ -204,11 +207,11 @@ function MemoryEditor({
   return (
     <div className="flex flex-col">
       <SettingsRow
-        label="Use memory"
-        description="Use saved memories and remember useful details as you chat. Turning this off keeps your saved memories."
+        label={t("settings.memory.use")}
+        description={t("settings.memory.useHint")}
       >
         <Switch
-          aria-label="Use memory"
+          aria-label={t("settings.memory.use")}
           disabled={!memory || busy}
           checked={memory?.enabled ?? false}
           onCheckedChange={(enabled) => void save({ enabled })}
@@ -216,11 +219,11 @@ function MemoryEditor({
       </SettingsRow>
       {threadId && (
         <SettingsRow
-          label="Memory in this chat"
-          description="Controls reading and saving facts in the current chat."
+          label={t("settings.memory.inThisChat")}
+          description={t("settings.memory.inThisChatHint")}
         >
           <Switch
-            aria-label="Memory in this chat"
+            aria-label={t("settings.memory.inThisChat")}
             disabled={!memory?.enabled || busy}
             checked={Boolean(memory?.enabled && memory.thread_enabled)}
             onCheckedChange={(threadEnabled) =>
@@ -230,7 +233,7 @@ function MemoryEditor({
         </SettingsRow>
       )}
       <SettingsRow
-        label="Memories for"
+        label={t("settings.memory.scope")}
         description={
           projectId
             ? "Used only in this project's chats, along with your personal memories. Good for its stack, conventions and decisions."
@@ -377,7 +380,7 @@ function MemoryEditor({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

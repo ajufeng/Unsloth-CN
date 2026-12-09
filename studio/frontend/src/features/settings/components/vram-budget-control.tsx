@@ -7,6 +7,7 @@ import { InfoHint } from "@/components/ui/info-hint";
 import { usePlatformStore } from "@/config/env";
 // eslint-disable-next-line no-restricted-imports -- leaf import; the UI barrels would cycle.
 import { AdvancedGpuSlider } from "@/features/model-picker/components/advanced-gpu-slider";
+import { useT } from "@/i18n";
 // eslint-disable-next-line no-restricted-imports -- Pure conversions; avoid the model-picker UI barrel.
 import {
   VRAM_BUDGET_PERCENT_STEP,
@@ -29,6 +30,7 @@ export function VramBudgetControl({
   modelLoading = false,
   image = false,
 }: { modelLoading?: boolean; image?: boolean }) {
+  const t = useT();
   // macOS sizes Metal from _APPLE_UNIFIED_MEMORY_FRACTION and ignores this budget.
   const isMac = usePlatformStore((s) => s.deviceType === "mac");
   const [settings, setSettings] = useState<VramBudgetSettings | null>(null);
@@ -163,7 +165,7 @@ export function VramBudgetControl({
   return (
     <div className="space-y-1">
       <AdvancedGpuSlider
-        label="VRAM Budget"
+        label={t("settings.resources.vramBudget")}
         value={percent}
         min={vramFractionToPercent(settings.minFraction)}
         max={vramFractionToPercent(settings.maxFraction)}

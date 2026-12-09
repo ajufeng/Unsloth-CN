@@ -319,7 +319,7 @@ export function ApiKeysTab() {
       />
 
       {/* Installation-wide, so owner-only routes. */}
-      <SettingsSection title="Access & monitoring">
+      <SettingsSection title={t("settings.apiKeys.accessMonitoring")}>
         {isOwner ? <UnslothStudioMcpRow /> : null}
         {isOwner ? <KeylessApiAccessLink /> : null}
         {isOwner ? <CorsOriginsLink /> : null}

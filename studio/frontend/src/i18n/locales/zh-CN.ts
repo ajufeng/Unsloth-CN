@@ -3232,6 +3232,7 @@ export const zhCN = {
         unknown: "未知",
         vramWithShared: "{vram} 显存 + {shared} 共享内存",
       },
+      vramBudget: "显存预算",
     },
     agents: {
       title: "智能体",
@@ -4297,6 +4298,8 @@ export const zhCN = {
       },
       usageNoModel:
         "加载或下载一个模型后即可看到可运行的示例。此服务器目前还没有可指定的模型。",
+      accessMonitoring: "访问与监控",
+      example: "示例",
     },
     about: {
       title: "关于",
@@ -4408,6 +4411,32 @@ export const zhCN = {
         docsDocker: "Docker",
         docsAmd: "AMD",
       },
+    },
+    access: {
+      cors: "浏览器访问（CORS）",
+      corsHint: "允许其他地址的网页（例如运行在 localhost 上的页面）在浏览器中调用 Unsloth。请在「远程与局域网」中放行它的地址。",
+      openInRemoteLan: "在「远程与局域网」中打开",
+      keyless: "免密钥 API 访问",
+      keylessHint: "无需创建 API 密钥即可在其他应用中使用 Unsloth。请在「远程与局域网」中开启。",
+    },
+    memory: {
+      title: "记忆",
+      description: "在不同对话之间记住你的偏好和项目细节。",
+      scope: "记忆范围",
+      personalAllChats: "个人 · 所有对话",
+      projects: "项目",
+      use: "启用记忆",
+      useHint: "使用已保存的记忆，并在对话过程中记住有用的细节。关闭后已保存的记忆仍会保留。",
+      inThisChat: "本对话的记忆",
+      inThisChatHint: "控制是否在当前对话中读取和保存事实。",
+    },
+    files: {
+      name: "名称",
+      location: "位置",
+      uploaded: "上传时间",
+      open: "打开",
+      delete: "删除",
+      deleteTitle: "删除文件",
     },
   },
   studio: {

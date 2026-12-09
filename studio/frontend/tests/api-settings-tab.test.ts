@@ -45,10 +45,10 @@ test("usage examples sit right under the keys, where a new key lands", () => {
 test("MCP, keyless access and the monitor sit under one heading", () => {
   assert.match(
     TAB,
-    /<SettingsSection title="Access & monitoring">\s*\{isOwner \? <UnslothStudioMcpRow \/> : null\}\s*\{isOwner \? <KeylessApiAccessLink \/> : null\}\s*\{isOwner \? <CorsOriginsLink \/> : null\}\s*<MonitorLink hideHeading=\{true\} \/>\s*<\/SettingsSection>/,
+    /<SettingsSection title=\{t\("settings\.apiKeys\.accessMonitoring"\)\}>\s*\{isOwner \? <UnslothStudioMcpRow \/> : null\}\s*\{isOwner \? <KeylessApiAccessLink \/> : null\}\s*\{isOwner \? <CorsOriginsLink \/> : null\}\s*<MonitorLink hideHeading=\{true\} \/>\s*<\/SettingsSection>/,
   );
   const keyless = readSrc("features/settings/components/keyless-api-access-link.tsx");
-  assert.match(keyless, /<SettingsRow\s+label="Keyless API access"/);
+  assert.match(keyless, /<SettingsRow\s+label=\{t\("settings\.access\.keyless"\)\}/);
   assert.doesNotMatch(keyless, /SettingsSection/);
   const monitor = readSrc("features/settings/components/monitor-link.tsx");
   assert.match(monitor, /hideHeading=\{hideHeading\}/);

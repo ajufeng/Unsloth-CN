@@ -3354,6 +3354,7 @@ export const zhTW = {
         unknown: "未知",
         vramWithShared: "{vram} VRAM + {shared} 共用",
       },
+      vramBudget: "顯存預算",
     },
     agents: {
       title: "代理程式",
@@ -4374,6 +4375,8 @@ export const zhTW = {
         keywords:
           "mcp model context protocol 模型上下文協定 agents 代理程式 claude codex tools 工具",
       },
+      accessMonitoring: "訪問與監控",
+      example: "示例",
     },
     mcp: {
       title: "Unsloth MCP",
@@ -4569,6 +4572,32 @@ export const zhTW = {
         docsDocker: "Docker",
         docsAmd: "AMD",
       },
+    },
+    access: {
+      cors: "瀏覽器訪問（CORS）",
+      corsHint: "允許其他地址的網頁（例如運行在 localhost 上的頁面）在瀏覽器中調用 Unsloth。請在「遠程與局域網」中放行它的地址。",
+      openInRemoteLan: "在「遠程與局域網」中打開",
+      keyless: "免密鑰 API 訪問",
+      keylessHint: "無需創建 API 密鑰即可在其他應用中使用 Unsloth。請在「遠程與局域網」中開啓。",
+    },
+    memory: {
+      title: "記憶",
+      description: "在不同對話之間記住你的偏好和項目細節。",
+      scope: "記憶範圍",
+      personalAllChats: "個人 · 所有對話",
+      projects: "項目",
+      use: "啓用記憶",
+      useHint: "使用已保存的記憶，並在對話過程中記住有用的細節。關閉後已保存的記憶仍會保留。",
+      inThisChat: "本對話的記憶",
+      inThisChatHint: "控制是否在當前對話中讀取和保存事實。",
+    },
+    files: {
+      name: "名稱",
+      location: "位置",
+      uploaded: "上傳時間",
+      open: "打開",
+      delete: "刪除",
+      deleteTitle: "刪除文件",
     },
   },
   studio: {

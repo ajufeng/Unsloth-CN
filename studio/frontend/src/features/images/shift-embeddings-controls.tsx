@@ -7,6 +7,7 @@ import { InfoHint } from "@/components/ui/info-hint";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 import { listDiffusionEmbeddings, type DiffusionEmbeddingInfo } from "./embeddings-api";
 import { FAST_CFG_HINT } from "./lib/fast-cfg";
 import { shiftFieldInvalid, type ShiftControl, type ShiftValue } from "./lib/shift-choice";
@@ -60,16 +61,17 @@ export function ShiftField({
   value: ShiftValue;
   onChange: (next: ShiftValue) => void;
 }) {
+  const t = useT();
   if (!control) return null;
   if (control.node === "sd3") {
     return (
       <div className="flex flex-col gap-1.5 pt-2">
         <Label
-          label="Shift"
-          hint="Moves denoising effort toward the early, composition-forming steps (higher) or the late, detail steps (lower). Same as ComfyUI's ModelSamplingSD3 / AuraFlow shift. Leave empty for the model's default."
+          label={t("images.page.shift")}
+          hint={t("images.page.movesDenoisingEffortTowardEarly")}
         />
         <NumberBox
-          ariaLabel="Shift"
+          ariaLabel={t("images.page.shift")}
           value={value.shift}
           placeholder={control.shift != null ? `Model default (${roundShift(control.shift)})` : "Model default"}
           exclusiveMin
@@ -81,19 +83,19 @@ export function ShiftField({
   return (
     <div className="flex flex-col gap-1.5 pt-2">
       <Label
-        label="Shift (base / max)"
-        hint="Resolution-dependent shift, as ComfyUI's ModelSamplingFlux: base shift applies at 256 latent tokens, max shift at 4096 (1024x1024), interpolated for your size. Higher spends more steps on composition. Empty boxes keep the value Unsloth already uses for this model (shown in grey)."
+        label={t("images.page.shiftBaseMax")}
+        hint={t("images.page.resolutionDependentShiftComfyuiS")}
       />
       <div className="flex items-center gap-2">
         <NumberBox
-          ariaLabel="Base shift"
+          ariaLabel={t("images.page.baseShift")}
           value={value.baseShift}
           placeholder={`Base (${roundShift(control.base_shift ?? 0.5)})`}
           exclusiveMin={false}
           onChange={(baseShift) => onChange({ ...value, baseShift })}
         />
         <NumberBox
-          ariaLabel="Max shift"
+          ariaLabel={t("images.page.maxShift")}
           value={value.maxShift}
           placeholder={`Max (${roundShift(control.max_shift ?? 1.15)})`}
           exclusiveMin={false}
@@ -113,11 +115,12 @@ export function FastCfgField({
   enabled: boolean;
   onChange: (next: boolean) => void;
 }) {
+  const t = useT();
   if (!available) return null;
   return (
     <div className="flex items-center justify-between pt-2">
-      <Label label="Fast CFG" hint={FAST_CFG_HINT} />
-      <Switch checked={enabled} onCheckedChange={onChange} aria-label="Fast CFG" />
+      <Label label={t("images.page.fastCfg")} hint={FAST_CFG_HINT} />
+      <Switch checked={enabled} onCheckedChange={onChange} aria-label={t("images.page.fastCfg")} />
     </div>
   );
 }
@@ -132,6 +135,7 @@ export function EmbeddingsField({
   enabled: boolean;
   onInsert: (trigger: string, target: "prompt" | "negative") => void;
 }) {
+  const t = useT();
   // Keyed by family, so a list fetched for the previous model is never shown for this one.
   const [listing, setListing] = useState<{
     family: string;
@@ -160,7 +164,7 @@ export function EmbeddingsField({
   return (
     <div className="flex flex-col gap-1.5 pt-2">
       <Label
-        label="Embeddings"
+        label={t("images.page.embeddings")}
         hint={
           <>
             Textual inversion embeddings (.safetensors) such as EasyNegative. Put files in{" "}
@@ -170,7 +174,7 @@ export function EmbeddingsField({
         }
       />
       {items.length === 0 ? (
-        <p className="text-xs text-muted-foreground">No embeddings for this model yet.</p>
+        <p className="text-xs text-muted-foreground">{t("images.page.embeddingsModelYet")}</p>
       ) : (
         <div className="flex flex-wrap gap-1.5">
           {items.map((e) => (

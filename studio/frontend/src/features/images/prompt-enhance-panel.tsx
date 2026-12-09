@@ -17,6 +17,7 @@ import { formatBytes, getHfToken, hfApiToken } from "@/features/hub";
 import { copyToClipboard } from "@/lib/copy-to-clipboard";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 import {
   cancelPromptUpsamplerDownload,
@@ -94,6 +95,7 @@ function UpsamplerDownloadNotice({
   family?: string | null;
   onChanged: () => void;
 }) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   // The download and cancel routes are owner-only; a managed account is told who can fetch it instead.
   const owner = useIsAccountOwner();
@@ -178,7 +180,7 @@ function UpsamplerDownloadNotice({
               {size ? `Download (${size})` : "Download"}
             </Button>
           ) : (
-            <span className="text-muted-foreground">Ask the owner of this Unsloth install to download it.</span>
+            <span className="text-muted-foreground">{t("images.page.askOwnerUnslothInstallDownload")}</span>
           )}
         </>
       )}
@@ -208,6 +210,7 @@ export function EnhancePromptControls({
   /** Put the caption in the prompt box and turn enhancement off. */
   onUseCaption: (caption: string) => void;
 }) {
+  const t = useT();
   const { status, refresh } = usePromptUpsamplerStatus(true, family);
   // Re-read once a download ends, so the notice clears without a reload.
   const wasDownloading = useRef(false);
@@ -328,7 +331,7 @@ export function EnhancePromptControls({
             </button>
             <button
               type="button"
-              aria-label="Dismiss enhanced prompt"
+              aria-label={t("images.page.dismissEnhancedPrompt")}
               className="text-muted-foreground hover:text-foreground"
               onClick={() => setPreview(null)}
             >
@@ -341,7 +344,7 @@ export function EnhancePromptControls({
                 {preview.caption}
               </p>
               <div className="flex items-center justify-end gap-1">
-                <CopyButton text={preview.caption} label="Copy enhanced prompt" />
+                <CopyButton text={preview.caption} label={t("images.page.copyEnhancedPrompt")} />
                 <Button
                   type="button"
                   size="sm"
@@ -365,6 +368,7 @@ export function EnhancePromptControls({
 
 /** The recipe's "Enhanced prompt" row: collapsible, with copy. */
 export function EnhancedPromptRecipeRow({ caption }: { caption: string }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <div className="grid grid-cols-[72px_1fr] items-start gap-2">
@@ -388,7 +392,7 @@ export function EnhancedPromptRecipeRow({ caption }: { caption: string }) {
         </span>
         {open ? (
           <div className="flex justify-end">
-            <CopyButton text={caption} label="Copy enhanced prompt" />
+            <CopyButton text={caption} label={t("images.page.copyEnhancedPrompt")} />
           </div>
         ) : null}
       </div>

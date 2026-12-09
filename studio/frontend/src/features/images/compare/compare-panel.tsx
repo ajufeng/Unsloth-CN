@@ -24,6 +24,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { downloadBlobStreaming, isDownloadCancelled } from "@/lib/native-files";
 import { toast } from "@/lib/toast";
+import { useT } from "@/i18n";
 import { fetchGalleryBlob } from "../api";
 import {
   availableAxes,
@@ -133,6 +134,7 @@ async function composeGrid(
 }
 
 export default function ComparePanel(props: ComparePanelProps) {
+  const t = useT();
   const { context, busy } = props;
   const [enabled, setEnabled] = useState(false);
   const [axes, setAxes] = useState<AxisInput[]>(EMPTY_AXES);
@@ -259,7 +261,7 @@ export default function ComparePanel(props: ComparePanelProps) {
               Last grid
             </Button>
           )}
-          <Switch id="images-compare-toggle" checked={enabled} onCheckedChange={setEnabled} aria-label="Compare grid" />
+          <Switch id="images-compare-toggle" checked={enabled} onCheckedChange={setEnabled} aria-label={t("images.page.compareGrid")} />
         </div>
       </div>
       {enabled && (
@@ -309,7 +311,7 @@ export default function ComparePanel(props: ComparePanelProps) {
               <Switch size="sm" checked={legend} onCheckedChange={setLegend} />
               Draw legend
             </label>
-            <label className="flex items-center gap-1.5" title="Every cell draws its own random seed when the Seed box is empty">
+            <label className="flex items-center gap-1.5" title={t("images.page.everyCellDrawsOwnRandom")}>
               <Switch size="sm" checked={keepRandom} onCheckedChange={setKeepRandom} />
               Keep -1 for seeds
             </label>
@@ -323,7 +325,7 @@ export default function ComparePanel(props: ComparePanelProps) {
                 value={margin}
                 onChange={(e) => setMargin(Math.max(0, Math.min(200, Math.round(Number(e.target.value) || 0))))}
                 className="h-7 w-16 text-xs"
-                aria-label="Grid margin in pixels"
+                aria-label={t("images.page.gridMarginPixels")}
               />
             </label>
             <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => swap(0, 1)}>
@@ -350,7 +352,7 @@ export default function ComparePanel(props: ComparePanelProps) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="corner-squircle dialog-soft-surface gap-4 sm:max-w-5xl">
           <DialogHeader>
-            <DialogTitle>Compare grid</DialogTitle>
+            <DialogTitle>{t("images.page.compareGrid")}</DialogTitle>
             <DialogDescription>
               Each cell is also in the gallery with its own recipe. The PNG carries the grid's parameters.
             </DialogDescription>

@@ -13,6 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { toast } from "@/lib/toast";
+import { useT } from "@/i18n";
 
 import {
   deleteDiffusionDatasetImage,
@@ -35,6 +36,7 @@ function ShowcaseTile({
   onBrowse: () => void;
   onRemove: (filename: string) => void;
 }) {
+  const t = useT();
   const [url, setUrl] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -92,7 +94,7 @@ function ShowcaseTile({
             )}
           </button>
         </TooltipTrigger>
-        <TooltipContent>Browse and caption these images</TooltipContent>
+        <TooltipContent>{t("images.page.browseCaptionTheseImages")}</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild={true}>
@@ -110,7 +112,7 @@ function ShowcaseTile({
             )}
           </button>
         </TooltipTrigger>
-        <TooltipContent>Remove this image from the dataset</TooltipContent>
+        <TooltipContent>{t("images.page.removeImageFromDataset")}</TooltipContent>
       </Tooltip>
     </div>
   );
@@ -129,6 +131,7 @@ export function DatasetShowcase({
   onBrowse: () => void;
   onChanged?: () => void;
 }) {
+  const t = useT();
   const [names, setNames] = useState<string[] | null>(null);
 
   useEffect(() => {
@@ -192,7 +195,7 @@ export function DatasetShowcase({
                 className="flex size-14 shrink-0 flex-col items-center justify-center rounded-md bg-muted text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="text-sm font-medium">+{remaining}</span>
-                <span className="text-ui-9">more</span>
+                <span className="text-ui-9">{t("images.page.more")}</span>
               </button>
             )}
           </>

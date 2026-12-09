@@ -20,6 +20,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ChevronDownStandardIcon } from "@/lib/chevron-icons";
+import { useT } from "@/i18n";
 
 import type { DiffusionLoraInfo, LoraSpecInput } from "./api";
 import { customLoraId, loraAddGroups } from "./lib/lora-add-options";
@@ -37,6 +38,7 @@ export function LoraAddMenu({
   takenIds: ReadonlySet<string>;
   onAdd: (spec: LoraSpecInput, focusRow: boolean) => void;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const keepFocusOnRow = useRef(false);
@@ -102,8 +104,8 @@ export function LoraAddMenu({
           <CommandInput
             value={query}
             onValueChange={setQuery}
-            aria-label="Search LoRAs"
-            placeholder="Search LoRAs or paste owner/name"
+            aria-label={t("images.page.searchLoras")}
+            placeholder={t("images.page.searchLorasPasteOwnerName")}
           />
           {/* Only the catalog scrolls and shrinks, so the footer stays visible in a short window; the flex column runs through cmdk's sizer div. */}
           <CommandList className="flex max-h-none min-h-0 flex-col overflow-hidden [&>[cmdk-list-sizer]]:flex [&>[cmdk-list-sizer]]:min-h-0 [&>[cmdk-list-sizer]]:flex-col">

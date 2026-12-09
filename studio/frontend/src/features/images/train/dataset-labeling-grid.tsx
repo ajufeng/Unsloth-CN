@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { toast } from "@/lib/toast";
+import { useT } from "@/i18n";
 
 const PAGE_SIZE = 24;
 
@@ -43,6 +44,7 @@ function LabelTile({
   onSaved: (rec: DiffusionDatasetImageRecord) => void;
   onDeleted: (filename: string) => void;
 }) {
+  const t = useT();
   const [thumb, setThumb] = useState<string | null>(null);
   const [caption, setCaption] = useState(record.caption ?? "");
   const [saving, setSaving] = useState(false);
@@ -119,7 +121,7 @@ function LabelTile({
               type="button"
               onClick={remove}
               disabled={deleting}
-              aria-label="Remove image"
+              aria-label={t("images.page.removeImage")}
               className="absolute right-1.5 top-1.5 flex size-6 items-center justify-center rounded-full bg-background/85 text-muted-foreground opacity-0 any-pointer-coarse:opacity-100 shadow-sm backdrop-blur-sm transition-opacity hover:bg-background hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover/tile:opacity-100"
             >
               {deleting ? (
@@ -129,7 +131,7 @@ function LabelTile({
               )}
             </button>
           </TooltipTrigger>
-          <TooltipContent>Remove this image from the dataset</TooltipContent>
+          <TooltipContent>{t("images.page.removeImageFromDataset")}</TooltipContent>
         </Tooltip>
       </div>
       <div className="flex min-w-0 flex-col gap-1.5 p-2">
@@ -140,7 +142,7 @@ function LabelTile({
           onBlur={() => void save()}
           rows={2}
           spellCheck={false}
-          placeholder="Describe this image..."
+          placeholder={t("images.page.describeImage")}
           className="min-h-[calc(2.75rem*var(--ui-space-scale,1))] rounded-sm px-2 py-1.5 text-ui-11! leading-snug md:text-ui-11!"
           aria-label={`Caption for ${record.filename}`}
         />
@@ -153,11 +155,11 @@ function LabelTile({
             <TooltipContent>{record.filename}</TooltipContent>
           </Tooltip>
           {saving ? (
-            <span className="shrink-0 whitespace-nowrap">Saving</span>
+            <span className="shrink-0 whitespace-nowrap">{t("images.page.saving")}</span>
           ) : savedTick ? (
-            <span className="shrink-0 whitespace-nowrap text-emerald-600">Saved</span>
+            <span className="shrink-0 whitespace-nowrap text-emerald-600">{t("images.page.saved")}</span>
           ) : uncaptioned ? (
-            <span className="shrink-0 whitespace-nowrap text-amber-600">No caption</span>
+            <span className="shrink-0 whitespace-nowrap text-amber-600">{t("images.page.caption")}</span>
           ) : null}
         </div>
       </div>
@@ -174,6 +176,7 @@ export function DatasetLabelingGrid({
   refreshKey?: number;
   onCountsChanged?: () => void;
 }) {
+  const t = useT();
   const [records, setRecords] = useState<DiffusionDatasetImageRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(0);
@@ -224,7 +227,7 @@ export function DatasetLabelingGrid({
     );
   }
   if (records.length === 0) {
-    return <p className="text-ui-11 text-muted-foreground">This dataset has no images yet.</p>;
+    return <p className="text-ui-11 text-muted-foreground">{t("images.page.datasetHasImagesYet")}</p>;
   }
 
   const uncaptioned = records.filter((r) => !r.caption || r.caption.trim() === "").length;
@@ -253,7 +256,7 @@ export function DatasetLabelingGrid({
               className="size-6"
               disabled={clampedPage === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              aria-label="Previous images"
+              aria-label={t("images.page.previousImages")}
             >
               <HugeiconsIcon icon={ChevronLeftStandardIcon} className="size-3.5" />
             </Button>
@@ -264,7 +267,7 @@ export function DatasetLabelingGrid({
               className="size-6"
               disabled={clampedPage >= pageCount - 1}
               onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-              aria-label="Next images"
+              aria-label={t("images.page.nextImages")}
             >
               <HugeiconsIcon icon={ChevronRightStandardIcon} className="size-3.5" />
             </Button>

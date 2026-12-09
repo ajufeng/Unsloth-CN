@@ -15,6 +15,7 @@ import { useIsAccountOwner } from "@/features/auth";
 import { formatBytes, getHfToken, hfApiToken } from "@/features/hub";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 import {
   MASK_FROM_TEXT_HINT,
@@ -76,6 +77,7 @@ function SegmenterDownloadNotice({
   status: SegmenterStatus;
   onChanged: () => void;
 }) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   // The download and cancel routes are owner-only; a managed account is told who can fetch it instead.
   const owner = useIsAccountOwner();
@@ -176,7 +178,7 @@ function SegmenterDownloadNotice({
               {size ? `Download (${size})` : "Download"}
             </Button>
           ) : (
-            <span className="text-muted-foreground">Ask the owner of this Unsloth install to download it.</span>
+            <span className="text-muted-foreground">{t("images.page.askOwnerUnslothInstallDownload")}</span>
           )}
         </>
       )}
@@ -192,6 +194,7 @@ export function MaskFromTextPanel({
   image: string;
   onMask: (mask: { dataUrl: string; additive: boolean; empty?: boolean }) => void;
 }) {
+  const t = useT();
   const { status, refresh } = useSegmenterStatus();
   const [prompt, setPrompt] = useState("");
   const [additive, setAdditive] = useState(false);
@@ -306,9 +309,9 @@ export function MaskFromTextPanel({
           checked={additive}
           onCheckedChange={setAdditive}
           disabled={!ready}
-          aria-label="Add to current mask"
+          aria-label={t("images.page.addCurrentMask")}
         />
-        <span className="text-ui-11 text-muted-foreground">Add to current mask</span>
+        <span className="text-ui-11 text-muted-foreground">{t("images.page.addCurrentMask")}</span>
       </div>
       {error ? <p className="text-ui-11 leading-snug text-destructive">{error}</p> : null}
       {summary && !error ? (

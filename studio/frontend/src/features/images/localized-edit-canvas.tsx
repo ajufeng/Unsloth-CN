@@ -1,3 +1,4 @@
+import { useT } from "@/i18n";
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
@@ -34,6 +35,7 @@ export function LocalizedEditCanvas({
   /** A "Mask from text" result for the paint and mask modes; each new key is drawn into the layer once. */
   applyMask?: AppliedMask | null;
 }) {
+  const t = useT();
   const dispRef = useRef<HTMLCanvasElement | null>(null);
   const layerRef = useRef<HTMLCanvasElement | null>(null);
   const dims = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
@@ -211,7 +213,7 @@ export function LocalizedEditCanvas({
     >
       <img
         src={image}
-        alt="Edit source"
+        alt={t("images.page.editSource")}
         className="block w-full select-none"
         draggable={false}
       />

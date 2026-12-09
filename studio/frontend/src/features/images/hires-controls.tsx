@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { useT } from "@/i18n";
 import {
   effectiveUpscaler,
   hiresGuidanceSupported,
@@ -85,6 +86,7 @@ export function HiresControls({
   width: number;
   height: number;
 }) {
+  const t = useT();
   const target = hiresTargetSize(width, height, choice.scale, capability.max_side);
   const upscaler = effectiveUpscaler(choice, capability);
   const minDenoise = hiresMinDenoiseFor(choice, capability);
@@ -92,8 +94,8 @@ export function HiresControls({
     <div className="flex flex-col gap-2 pt-2">
       <div className="flex items-center justify-between">
         <Label
-          label="Hires fix"
-          hint="Render, enlarge, then redraw the enlarged image at a denoise, in one run (AUTOMATIC1111 Hires. fix, ComfyUI 2-pass). Adds detail a single pass at the large size would not."
+          label={t("images.page.hiresFix")}
+          hint={t("images.page.renderEnlargeThenRedrawEnlarged")}
         />
         <Switch
           checked={choice.enabled}
@@ -109,15 +111,15 @@ export function HiresControls({
                 : { ...choice, enabled },
             )
           }
-          aria-label="Hires fix"
+          aria-label={t("images.page.hiresFix")}
         />
       </div>
       {choice.enabled && (
         <div className="flex flex-col gap-2 rounded-lg border border-border/60 p-2">
           <div className="flex items-center justify-between gap-2">
-            <Label label="Upscale by" hint="Output size is the base size times this factor, rounded to a multiple of 16." />
+            <Label label={t("images.page.upscale2")} hint={t("images.page.outputSizeBaseSizeTimes")} />
             <NumberInput
-              ariaLabel="Hires upscale by"
+              ariaLabel={t("images.page.hiresUpscale")}
               value={choice.scale}
               min={1}
               max={4}
@@ -127,7 +129,7 @@ export function HiresControls({
           </div>
           <div className="flex items-center justify-between gap-2">
             <Label
-              label="Denoise"
+              label={t("images.page.denoise")}
               hint={
                 minDenoise > 0
                   ? "How much the second pass redraws. 0.5 is ComfyUI's two-pass default; the latent upscaler needs about 0.5 or more."
@@ -135,7 +137,7 @@ export function HiresControls({
               }
             />
             <NumberInput
-              ariaLabel="Hires denoise"
+              ariaLabel={t("images.page.hiresDenoise")}
               value={choice.denoise}
               min={minDenoise}
               max={1}
@@ -144,11 +146,11 @@ export function HiresControls({
             />
           </div>
           <div className="flex items-center justify-between gap-2">
-            <Label label="Hires steps" hint="Exactly how many steps the second pass runs. Empty uses the base Steps." />
+            <Label label={t("images.page.hiresSteps")} hint={t("images.page.exactlyHowManyStepsSecond")} />
             <NumberInput
-              ariaLabel="Hires steps"
+              ariaLabel={t("images.page.hiresSteps")}
               value={choice.steps}
-              placeholder="Same"
+              placeholder={t("images.page.same")}
               min={1}
               max={100}
               step={1}
@@ -158,8 +160,8 @@ export function HiresControls({
           </div>
           <div className="flex items-center justify-between gap-2">
             <Label
-              label="Upscaler"
-              hint="Latent enlarges the latents (SDXL), Lanczos the pixels, R-ESRGAN runs an upscaling model first (downloaded on first use)."
+              label={t("images.page.upscaler")}
+              hint={t("images.page.latentEnlargesLatentsSdxlLanczos")}
             />
             <Select
               value={upscaler}
@@ -168,7 +170,7 @@ export function HiresControls({
                 onChange({ ...next, denoise: Math.max(next.denoise, hiresMinDenoiseFor(next, capability)) });
               }}
             >
-              <SelectTrigger className="h-8 w-44 text-xs" aria-label="Hires upscaler">
+              <SelectTrigger className="h-8 w-44 text-xs" aria-label={t("images.page.hiresUpscaler")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -182,11 +184,11 @@ export function HiresControls({
           </div>
           {hiresGuidanceSupported(capability) && (
             <div className="flex items-center justify-between gap-2">
-              <Label label="Hires CFG" hint="Guidance for the second pass. Empty uses the base guidance." />
+              <Label label={t("images.page.hiresCfg")} hint={t("images.page.guidanceSecondPassEmptyUses")} />
               <NumberInput
-                ariaLabel="Hires CFG"
+                ariaLabel={t("images.page.hiresCfg")}
                 value={choice.guidance}
-                placeholder="Same"
+                placeholder={t("images.page.same")}
                 min={0}
                 max={20}
                 step={0.5}
@@ -194,7 +196,7 @@ export function HiresControls({
               />
             </div>
           )}
-          <p className="text-xs text-muted-foreground" aria-label="Hires output size">
+          <p className="text-xs text-muted-foreground" aria-label={t("images.page.hiresOutputSize")}>
             {width}x{height} {"->"} {target.width}x{target.height}
           </p>
         </div>
@@ -212,20 +214,21 @@ export function UpscaleModelField({
   value: string | null;
   onChange: (id: string | null) => void;
 }) {
+  const t = useT();
   if (!models || models.length === 0) return null;
   const current = value && models.some((m) => m.id === value) ? value : "lanczos";
   return (
     <div className="flex items-center justify-between gap-2 pt-2">
       <Label
-        label="Upscaler"
-        hint="Lanczos resizes the pixels. A model upscaler (R-ESRGAN) enlarges first and keeps edges sharper; it downloads on first use."
+        label={t("images.page.upscaler")}
+        hint={t("images.page.lanczosResizesPixelsModelUpscaler")}
       />
       <Select value={current} onValueChange={(id) => onChange(id === "lanczos" ? null : id)}>
-        <SelectTrigger className="h-8 w-44 text-xs" aria-label="Upscaler">
+        <SelectTrigger className="h-8 w-44 text-xs" aria-label={t("images.page.upscaler")}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="lanczos">Lanczos</SelectItem>
+          <SelectItem value="lanczos">{t("images.page.lanczos")}</SelectItem>
           {models.map((m) => (
             <SelectItem key={m.id} value={m.id}>
               {m.label}

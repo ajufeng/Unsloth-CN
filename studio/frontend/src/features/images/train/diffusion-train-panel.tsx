@@ -125,6 +125,7 @@ import {
   diffusionBlockSwapSummary,
 } from "./diffusion-block-swap";
 import { useSystemInfo } from "@/hooks/use-system";
+import { useT } from "@/i18n";
 import { diffusionTrainGuideUrl } from "./diffusion-train-guides";
 import { diffusionTrainingProgress } from "./diffusion-train-progress";
 import { runningTrainingSelection, trainingRunSelection } from "./diffusion-train-restore";
@@ -240,6 +241,7 @@ function FolderPickButton({
   disabled: boolean;
   onPick: () => void;
 }) {
+  const t = useT();
   return (
     <Tooltip>
       <TooltipTrigger asChild={true}>
@@ -247,7 +249,7 @@ function FolderPickButton({
           type="button"
           size="icon"
           variant="outline"
-          aria-label="Add a folder of images"
+          aria-label={t("images.page.addFolderImages")}
           className="size-8 shrink-0"
           onClick={onPick}
           disabled={disabled}
@@ -255,7 +257,7 @@ function FolderPickButton({
           <HugeiconsIcon icon={FolderAddIcon} className="size-3.5" />
         </Button>
       </TooltipTrigger>
-      <TooltipContent>Add a whole folder of images</TooltipContent>
+      <TooltipContent>{t("images.page.addWholeFolderImages")}</TooltipContent>
     </Tooltip>
   );
 }
@@ -442,6 +444,7 @@ export function DiffusionTrainPanel({
   // Video-family adapters bake into the video loader instead; absent = no Deploy for them.
   onDeployVideo?: (args: AdapterDeployRequest) => void;
 }) {
+  const t = useT();
   const [info, setInfo] = useState<DiffusionTrainingInfo | null>(null);
   const [infoLoadState, setInfoLoadState] = useState<
     "idle" | "loading" | "loaded" | "failed"
@@ -1626,13 +1629,13 @@ export function DiffusionTrainPanel({
         >
           <SelectTrigger
             className="h-8 w-24 pr-2.5 text-xs [&_svg]:size-3.5"
-            aria-label="Run length unit"
+            aria-label={t("images.page.runLengthUnit")}
           >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="steps">Steps</SelectItem>
-            <SelectItem value="epochs">Epochs</SelectItem>
+            <SelectItem value="steps">{t("images.page.steps")}</SelectItem>
+            <SelectItem value="epochs">{t("images.page.epochs")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -1724,7 +1727,7 @@ export function DiffusionTrainPanel({
           hint: "How big each update is. Too high burns the style in and adds artifacts; too low barely learns. 0.0001 is a safe start.",
         })}
         <div className={fieldClass}>
-          <FieldLabel hint="How the learning rate moves over the run. Constant is fine for most runs; a decay can help a long one settle.">
+          <FieldLabel hint={t("images.page.howLearningRateMovesOver")}>
             LR schedule
           </FieldLabel>
           <Select
@@ -1734,14 +1737,14 @@ export function DiffusionTrainPanel({
               setLrScheduler(v as LrScheduler);
             }}
           >
-            <SelectTrigger className={selectClass} aria-label="LR schedule">
+            <SelectTrigger className={selectClass} aria-label={t("images.page.lrSchedule")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="constant">Constant</SelectItem>
-              <SelectItem value="constant_with_warmup">Constant + warmup</SelectItem>
-              <SelectItem value="cosine">Cosine decay</SelectItem>
-              <SelectItem value="linear">Linear decay</SelectItem>
+              <SelectItem value="constant">{t("images.page.constant")}</SelectItem>
+              <SelectItem value="constant_with_warmup">{t("images.page.constantWarmup")}</SelectItem>
+              <SelectItem value="cosine">{t("images.page.cosineDecay")}</SelectItem>
+              <SelectItem value="linear">{t("images.page.linearDecay")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -1757,57 +1760,57 @@ export function DiffusionTrainPanel({
 
       <div className="grid grid-cols-1 items-start gap-x-6 gap-y-5 @min-[324px]:grid-cols-2 @min-[498px]:grid-cols-3">
         <div className={fieldClass}>
-          <FieldLabel hint="Recomputes activations instead of holding them in memory: less VRAM, slightly slower steps.">
+          <FieldLabel hint={t("images.page.recomputesActivationsInsteadHoldingThem")}>
             Gradient checkpointing
           </FieldLabel>
           <Select
             value={gradCheckpoint ? "on" : "off"}
             onValueChange={(v) => setGradCheckpoint(v === "on")}
           >
-            <SelectTrigger className={selectClass} aria-label="Gradient checkpointing">
+            <SelectTrigger className={selectClass} aria-label={t("images.page.gradientCheckpointing")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="on">On (less VRAM)</SelectItem>
-              <SelectItem value="off">Off (faster steps)</SelectItem>
+              <SelectItem value="on">{t("images.page.lessVram")}</SelectItem>
+              <SelectItem value="off">{t("images.page.offFasterSteps")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {supportsBucketing && (
           <div className={fieldClass}>
-            <FieldLabel hint="Trains each image at the same pixel count but its own shape (portrait, landscape or square), so non-square photos are not cropped square.">
+            <FieldLabel hint={t("images.page.trainsEachImageSamePixel")}>
               Aspect ratio buckets
             </FieldLabel>
             <Select
               value={bucketing ? "on" : "off"}
               onValueChange={(v) => setBucketing(v === "on")}
             >
-              <SelectTrigger className={selectClass} aria-label="Aspect ratio buckets">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.aspectRatioBuckets")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="on">On (keep aspect)</SelectItem>
-                <SelectItem value="off">Off (square crop)</SelectItem>
+                <SelectItem value="on">{t("images.page.keepAspect")}</SelectItem>
+                <SelectItem value="off">{t("images.page.offSquareCrop")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
         )}
         {!isH3 && !isH3Image && (
           <div className={fieldClass}>
-            <FieldLabel hint="Mirrors images left-right at random for extra variety. Leave off for text, logos or subjects with one-sided features (a side parting, a scar); try on for styles and symmetric subjects.">
+            <FieldLabel hint={t("images.page.mirrorsImagesLeftRightRandom")}>
               Random flip
             </FieldLabel>
             <Select
               value={randomFlip ? "on" : "off"}
               onValueChange={(v) => setRandomFlip(v === "on")}
             >
-              <SelectTrigger className={selectClass} aria-label="Random flip">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.randomFlip")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="off">Off</SelectItem>
-                <SelectItem value="on">On (mirror images)</SelectItem>
+                <SelectItem value="off">{t("images.page.off")}</SelectItem>
+                <SelectItem value="on">{t("images.page.mirrorImages")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -1827,19 +1830,19 @@ export function DiffusionTrainPanel({
         })}
         {supportsFlowShift && (
           <div className={fieldClass}>
-            <FieldLabel hint="Which noise levels training spends its steps on. Default follows the model's own schedule (Qwen-Image and LTX-2 match the one they generate with). Custom sets the shift directly: higher favours composition and layout, lower fine detail.">
+            <FieldLabel hint={t("images.page.whichNoiseLevelsTrainingSpends")}>
               Timestep shift
             </FieldLabel>
             <Select
               value={flowShiftMode}
               onValueChange={(v) => setFlowShiftMode(v as "default" | "custom")}
             >
-              <SelectTrigger className={selectClass} aria-label="Timestep shift">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.timestepShift")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="default">Default</SelectItem>
-                <SelectItem value="custom">Custom</SelectItem>
+                <SelectItem value="default">{t("images.page.default")}</SelectItem>
+                <SelectItem value="custom">{t("images.page.custom")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -1855,7 +1858,7 @@ export function DiffusionTrainPanel({
 
         {isDiT ? (
           <div className={fieldClass}>
-            <FieldLabel hint="How the frozen base is quantised while the LoRA trains. Auto picks the best fit for your GPU; NF4 uses the least VRAM. NF4 is the bitsandbytes 4-bit format QLoRA uses, not NVIDIA's NVFP4, which Studio runs for image and video generation only.">
+            <FieldLabel hint={t("images.page.howFrozenBaseQuantisedWhile")}>
               Base precision
             </FieldLabel>
             <Select
@@ -1866,7 +1869,7 @@ export function DiffusionTrainPanel({
               }}
               disabled={familyUntrainable}
             >
-              <SelectTrigger className={selectClass} aria-label="Base precision">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.basePrecision")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -1892,27 +1895,27 @@ export function DiffusionTrainPanel({
           </div>
         ) : (
           <div className={fieldClass}>
-            <FieldLabel hint="The mixed-precision mode for training math. bf16 is right for modern GPUs; fp16 is for older ones that lack it.">
+            <FieldLabel hint={t("images.page.mixedPrecisionModeTrainingMath")}>
               Precision
             </FieldLabel>
             <Select
               value={precision}
               onValueChange={(v) => setPrecision(v as "bf16" | "fp16" | "no")}
             >
-              <SelectTrigger className={selectClass} aria-label="Precision">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.precision")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="bf16">bf16 (default)</SelectItem>
-                <SelectItem value="fp16">fp16 (older GPUs)</SelectItem>
-                <SelectItem value="no">fp32 (no mixed)</SelectItem>
+                <SelectItem value="bf16">{t("images.page.bf16Default")}</SelectItem>
+                <SelectItem value="fp16">{t("images.page.fp16OlderGpus")}</SelectItem>
+                <SelectItem value="no">{t("images.page.fp32Mixed")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
         )}
         {supportsCompile && (
           <div className={fieldClass}>
-            <FieldLabel hint="torch.compile the transformer. The first step is slower while it compiles, every step after is faster.">
+            <FieldLabel hint={t("images.page.torchCompileTransformerFirstStep")}>
               Compile transformer
             </FieldLabel>
             <Select
@@ -1921,33 +1924,33 @@ export function DiffusionTrainPanel({
                 setCompileTransformer(v as typeof compileTransformer)
               }
             >
-              <SelectTrigger className={selectClass} aria-label="Compile transformer">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.compileTransformer")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="auto">Auto</SelectItem>
-                <SelectItem value="on">On (faster after warmup)</SelectItem>
-                <SelectItem value="off">Off</SelectItem>
+                <SelectItem value="auto">{t("images.page.auto")}</SelectItem>
+                <SelectItem value="on">{t("images.page.fasterAfterWarmup")}</SelectItem>
+                <SelectItem value="off">{t("images.page.off")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
         )}
         {blockSwapApplies && (
           <div className={fieldClass}>
-            <FieldLabel hint="Keeps some transformer blocks in system RAM and streams them to the GPU each step, so a bf16 base bigger than your VRAM trains at full bf16 accuracy. Slower than fitting on the card; Auto swaps only as many blocks as needed.">
+            <FieldLabel hint={t("images.page.keepsSomeTransformerBlocksSystem")}>
               Block swap
             </FieldLabel>
             <Select
               value={blockSwapMode}
               onValueChange={(v) => setBlockSwapMode(v as DiffusionBlockSwapMode)}
             >
-              <SelectTrigger className={selectClass} aria-label="Block swap">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.blockSwap")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="off">Off</SelectItem>
-                <SelectItem value="auto">Auto (as few as fit)</SelectItem>
-                <SelectItem value="count">Fixed number of blocks</SelectItem>
+                <SelectItem value="off">{t("images.page.off")}</SelectItem>
+                <SelectItem value="auto">{t("images.page.autoFewFit")}</SelectItem>
+                <SelectItem value="count">{t("images.page.fixedNumberBlocks")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -1991,7 +1994,7 @@ export function DiffusionTrainPanel({
                   href={diffusionTrainGuideUrl(familyName, info?.families)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open the LoRA training guide in a new tab"
+                  aria-label={t("images.page.openLoraTrainingGuideNew")}
                   className="text-primary underline"
                 >
                   Guide
@@ -2010,7 +2013,7 @@ export function DiffusionTrainPanel({
           </div>
 
           <div className={fieldClass}>
-            <FieldLabel hint="The architecture you are training. Each family brings its own bases, starting hyperparameters and VRAM floor.">
+            <FieldLabel hint={t("images.page.architectureTrainingEachFamilyBrings")}>
               Model family
             </FieldLabel>
             <Select
@@ -2020,7 +2023,7 @@ export function DiffusionTrainPanel({
                 setFamilyName(v);
               }}
             >
-              <SelectTrigger className={selectClass} aria-label="Model family">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.modelFamily")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -2035,7 +2038,7 @@ export function DiffusionTrainPanel({
           </div>
 
           <div className={fieldClass}>
-            <FieldLabel hint="The exact checkpoint the LoRA trains against. A 4-bit (bnb) base needs the least VRAM; the dense one needs the most.">
+            <FieldLabel hint={t("images.page.exactCheckpointLoraTrainsAgainst")}>
               Base model
             </FieldLabel>
             <Select
@@ -2046,7 +2049,7 @@ export function DiffusionTrainPanel({
                 setBaseChoice(v);
               }}
             >
-              <SelectTrigger className={selectClass} aria-label="Base model">
+              <SelectTrigger className={selectClass} aria-label={t("images.page.baseModel")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -2055,13 +2058,13 @@ export function DiffusionTrainPanel({
                     {repo}
                   </SelectItem>
                 ))}
-                <SelectItem value={CUSTOM_BASE}>Custom repo or local path...</SelectItem>
+                <SelectItem value={CUSTOM_BASE}>{t("images.page.customRepoLocalPath")}</SelectItem>
               </SelectContent>
             </Select>
             {effectiveBase === CUSTOM_BASE && (
               <Input
                 value={customBase}
-                placeholder="Repo id or local folder"
+                placeholder={t("images.page.repoIdLocalFolder")}
                 spellCheck={false}
                 onChange={(e) => {
                   modelPickedByUser.current = true;
@@ -2095,7 +2098,7 @@ export function DiffusionTrainPanel({
             }}
             onDrop={(e) => void onDrop(e)}
           >
-            <FieldLabel hint="The set the LoRA learns from. 10-50 images is plenty, and captions are optional.">
+            <FieldLabel hint={t("images.page.setLoraLearnsFrom10")}>
               Training images
             </FieldLabel>
             <div className="flex items-center gap-2">
@@ -2118,7 +2121,7 @@ export function DiffusionTrainPanel({
                 }}
                 disabled={importingId !== null}
               >
-                <SelectTrigger className={cn(selectClass, "flex-1")} aria-label="Training images">
+                <SelectTrigger className={cn(selectClass, "flex-1")} aria-label={t("images.page.trainingImages")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -2129,7 +2132,7 @@ export function DiffusionTrainPanel({
                   ))}
                   {pendingExamples.length > 0 && (
                     <SelectGroup>
-                      <SelectLabel>Examples</SelectLabel>
+                      <SelectLabel>{t("images.page.examples")}</SelectLabel>
                       {pendingExamples.map((ex) => (
                         <SelectItem key={ex.id} value={`${EXAMPLE_PREFIX}${ex.id}`}>
                           {shortExampleLabel(ex.label)} - {ex.image_cap} images
@@ -2137,7 +2140,7 @@ export function DiffusionTrainPanel({
                       ))}
                     </SelectGroup>
                   )}
-                  <SelectItem value={UPLOAD_DATASET}>Upload new images...</SelectItem>
+                  <SelectItem value={UPLOAD_DATASET}>{t("images.page.uploadNewImages")}</SelectItem>
                 </SelectContent>
               </Select>
               {!uploadMode && selectedDataset && (
@@ -2148,7 +2151,7 @@ export function DiffusionTrainPanel({
                     multiple
                     accept={DATASET_FILE_ACCEPT}
                     className="hidden"
-                    aria-label="More training images"
+                    aria-label={t("images.page.moreTrainingImages")}
                     onChange={(e) => {
                       const files = Array.from(e.target.files ?? []);
                       e.target.value = "";
@@ -2176,7 +2179,7 @@ export function DiffusionTrainPanel({
               multiple
               {...({ webkitdirectory: "", directory: "" } as object)}
               className="hidden"
-              aria-label="Training image folder"
+              aria-label={t("images.page.trainingImageFolder")}
               onChange={(e) => {
                 const files = Array.from(e.target.files ?? []);
                 e.target.value = "";
@@ -2197,14 +2200,14 @@ export function DiffusionTrainPanel({
                 <div className="flex items-center gap-2">
                   <Input
                     value={uploadName}
-                    placeholder="my-photos"
+                    placeholder={t("images.page.myPhotos")}
                     spellCheck={false}
                     onChange={(e) => {
                       uploadNameEdited.current = true;
                       setUploadName(e.target.value);
                     }}
                     className="h-8 min-w-0 flex-1 text-xs"
-                    aria-label="New dataset name"
+                    aria-label={t("images.page.newDatasetName")}
                   />
                   <input
                     ref={fileInputRef}
@@ -2212,7 +2215,7 @@ export function DiffusionTrainPanel({
                     multiple
                     accept={DATASET_FILE_ACCEPT}
                     className="hidden"
-                    aria-label="Training image files"
+                    aria-label={t("images.page.trainingImageFiles")}
                     onChange={(e) => {
                       const files = Array.from(e.target.files ?? []);
                       e.target.value = "";
@@ -2268,7 +2271,7 @@ export function DiffusionTrainPanel({
                 )}
                 {namesUnavailable && (
                   <div className="flex items-center gap-2 text-ui-11 text-destructive">
-                    <span>Could not load existing image sets.</span>
+                    <span>{t("images.page.couldLoadExistingImageSets")}</span>
                     <Button
                       type="button"
                       size="sm"
@@ -2338,24 +2341,24 @@ export function DiffusionTrainPanel({
             </p>
           ) : (
             <div className={fieldClass}>
-              <FieldLabel hint="The words you will use later to get this style back. Pick something the base model would not already know.">
+              <FieldLabel hint={t("images.page.wordsWillUseLaterGet")}>
                 Trigger prompt
               </FieldLabel>
               <Input
                 value={instancePrompt}
-                placeholder="a photo in mystyle"
+                placeholder={t("images.page.photoMystyle")}
                 onChange={(e) => setInstancePrompt(e.target.value)}
                 className="h-8 text-xs"
               />
             </div>
           )}
           <div className={fieldClass}>
-            <FieldLabel hint="What the finished LoRA is called in the Create tab's picker.">
+            <FieldLabel hint={t("images.page.whatFinishedLoraCalledCreate")}>
               Adapter name
             </FieldLabel>
             <Input
               value={outputDir}
-              placeholder="my-style"
+              placeholder={t("images.page.myStyle")}
               spellCheck={false}
               onChange={(e) => setOutputDir(e.target.value)}
               className="h-8 text-xs"
@@ -2403,14 +2406,14 @@ export function DiffusionTrainPanel({
                 </Button>
               </div>
               <div className="grid grid-cols-2 gap-3 @min-[440px]:grid-cols-4">
-                <Stat label="Status" value={viewRun.status} />
-                <Stat label="Steps" value={`${viewRun.step}/${viewRun.total_steps}`} />
+                <Stat label={t("images.page.status")} value={viewRun.status} />
+                <Stat label={t("images.page.steps")} value={`${viewRun.step}/${viewRun.total_steps}`} />
                 <Stat
-                  label="Avg loss"
+                  label={t("images.page.avgLoss")}
                   value={viewRun.avg_loss != null ? viewRun.avg_loss.toFixed(4) : "-"}
                 />
                 <Stat
-                  label="Peak VRAM"
+                  label={t("images.page.peakVram")}
                   value={
                     viewRun.peak_memory_gb != null
                       ? `${viewRun.peak_memory_gb.toFixed(1)} GB`
@@ -2500,7 +2503,7 @@ export function DiffusionTrainPanel({
 
             {prevRuns.length > 0 && (
               <div className="flex flex-col gap-2 border-t border-border/60 pt-4">
-                <span className="text-sm font-semibold">Previous runs</span>
+                <span className="text-sm font-semibold">{t("images.page.previousRuns")}</span>
                 <div className="flex flex-col divide-y divide-border/60">
                   {prevRuns.map((r) => (
                     <button
@@ -2544,15 +2547,15 @@ export function DiffusionTrainPanel({
               {!runProgress.preparing && (
                 <div className="grid grid-cols-2 gap-3 @min-[440px]:grid-cols-4">
                 <Stat
-                  label="Loss"
+                  label={t("images.page.loss")}
                   value={status?.loss != null ? status.loss.toFixed(4) : "-"}
                 />
                 <Stat
-                  label="Avg loss"
+                  label={t("images.page.avgLoss")}
                   value={status?.avg_loss != null ? status.avg_loss.toFixed(4) : "-"}
                 />
                 <Stat
-                  label="Speed"
+                  label={t("images.page.speed")}
                   value={
                     status?.samples_per_second != null
                       ? `${status.samples_per_second.toFixed(2)} img/s`
@@ -2560,7 +2563,7 @@ export function DiffusionTrainPanel({
                   }
                 />
                 <Stat
-                  label="Peak VRAM"
+                  label={t("images.page.peakVram")}
                   value={
                     status?.peak_memory_gb != null
                       ? `${status.peak_memory_gb.toFixed(1)} GB`
@@ -2705,14 +2708,14 @@ export function DiffusionTrainPanel({
       <AlertDialog open={stopDialogOpen} onOpenChange={setStopDialogOpen}>
         <AlertDialogContent overlayClassName="bg-background/40">
           <AlertDialogHeader>
-            <AlertDialogTitle>Stop training?</AlertDialogTitle>
+            <AlertDialogTitle>{t("images.page.stopTraining")}</AlertDialogTitle>
             <AlertDialogDescription>
               Save the adapter trained so far, or discard this run? Either way the current step
               finishes first.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-wrap items-center">
-            <AlertDialogCancel>Continue training</AlertDialogCancel>
+            <AlertDialogCancel>{t("images.page.continueTraining")}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => void onStop(false)}>
               Stop without saving
             </AlertDialogAction>

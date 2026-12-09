@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { isModEnter } from "@/features/settings/lib/keyboard-shortcuts";
+import { useT } from "@/i18n";
 
 const EXAMPLE =
   "a sloth hiking, <lora:sloth-style:0.8>\nNegative prompt: blurry\nSteps: 28, Sampler: DPM++ 2M, Schedule type: Karras, CFG scale: 6, Seed: 12345, Size: 832x1216";
@@ -30,6 +31,7 @@ export function PasteParametersDialog({
   onTextChange: (text: string) => void;
   onApply: (text: string) => Promise<boolean>;
 }) {
+  const t = useT();
   // Closes only once the settings are applied; a failed or superseded paste keeps the text.
   const apply = async () => {
     if (text.trim() && (await onApply(text))) {
@@ -58,7 +60,7 @@ export function PasteParametersDialog({
             </DialogDescription>
           </DialogHeader>
           <Textarea
-            aria-label="Generation parameters"
+            aria-label={t("images.page.generationParameters")}
             autoFocus
             rows={8}
             spellCheck={false}

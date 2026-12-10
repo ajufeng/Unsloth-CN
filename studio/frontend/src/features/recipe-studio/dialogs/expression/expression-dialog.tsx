@@ -18,6 +18,7 @@ import { getAvailableVariables } from "../../utils/variables";
 import { AvailableVariables } from "../shared/available-variables";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 const DTYPE_OPTIONS: ExpressionDtype[] = ["str", "int", "float", "bool"];
 
@@ -60,9 +61,9 @@ export function ExpressionDialog({
       />
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Output type"
+          label={translate("recipeStudio.page.output_type")}
           htmlFor={dtypeId}
-          hint="Choose how this formula should be stored in the final dataset."
+          hint={translate("recipeStudio.page.choose_how_this_formula_should_be_stored_in_the_final_datase")}
         />
         <Select
           value={config.dtype}
@@ -71,7 +72,7 @@ export function ExpressionDialog({
           }
         >
           <SelectTrigger className="nodrag w-full" id={dtypeId}>
-            <SelectValue placeholder="Select type" />
+            <SelectValue placeholder={translate("recipeStudio.page.select_type")} />
           </SelectTrigger>
           <SelectContent>
             {DTYPE_OPTIONS.map((dtype) => (
@@ -84,9 +85,9 @@ export function ExpressionDialog({
       </div>
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Formula"
+          label={translate("recipeStudio.page.formula")}
           htmlFor={exprId}
-          hint="Build this field from other fields."
+          hint={translate("recipeStudio.page.build_this_field_from_other_fields")}
         />
         <Textarea
           id={exprId}

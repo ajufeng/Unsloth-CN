@@ -10,6 +10,7 @@ import { RECIPE_FLOATING_ICON_BUTTON_CLASS } from "../recipe-floating-icon-butto
 import { CenterFocusIcon, MinusSignIcon, PlusSignIcon, SquareUnlock02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ContractArrowsIcon, ExpandArrowsIcon } from "@/lib/expand-icons";
+import { translate } from "@/i18n";
 
 type ViewportControlsProps = {
   interactive: boolean;
@@ -51,7 +52,7 @@ export function ViewportControls({
         size="icon"
         className={RECIPE_FLOATING_ICON_BUTTON_CLASS}
         onClick={handleZoomIn}
-        aria-label="Zoom in"
+        aria-label={translate("recipeStudio.page.zoom_in")}
       >
         <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
       </Button>
@@ -61,7 +62,7 @@ export function ViewportControls({
         size="icon"
         className={RECIPE_FLOATING_ICON_BUTTON_CLASS}
         onClick={handleZoomOut}
-        aria-label="Zoom out"
+        aria-label={translate("recipeStudio.page.zoom_out")}
       >
         <HugeiconsIcon icon={MinusSignIcon} className="size-4" />
       </Button>
@@ -71,7 +72,7 @@ export function ViewportControls({
         size="icon"
         className={RECIPE_FLOATING_ICON_BUTTON_CLASS}
         onClick={handleFitView}
-        aria-label="Center view"
+        aria-label={translate("recipeStudio.page.center_view")}
       >
         <HugeiconsIcon icon={CenterFocusIcon} className="size-4" />
       </Button>

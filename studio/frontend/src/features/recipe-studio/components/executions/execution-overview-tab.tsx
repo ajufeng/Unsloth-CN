@@ -22,6 +22,7 @@ import { isExecutionInProgress } from "../../executions/execution-helpers";
 import type { RecipeExecutionRecord } from "../../execution-types";
 import type { ModelUsageRow } from "./executions-view-helpers";
 import { formatMetricValue } from "./executions-view-helpers";
+import { translate } from "@/i18n";
 
 function formatSourceResource(value: string | null | undefined): string {
   if (value === "pulls") {
@@ -87,7 +88,7 @@ export function ExecutionOverviewTab({
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-full rounded-xl border border-border/60 bg-card/55 p-3">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs text-muted-foreground">Run summary</p>
+                <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.run_summary")}</p>
                 <HugeiconsIcon
                   icon={Database01Icon}
                   className="size-4 text-muted-foreground"
@@ -95,28 +96,28 @@ export function ExecutionOverviewTab({
               </div>
               <div className="space-y-1.5 text-xs">
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Records</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.records")}</span>
                   <span className="font-semibold">
                     {formatMetricValue(recordsMetric)} / {formatMetricValue(totalMetric)}
                   </span>
                 </p>
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Duration</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.duration")}</span>
                   <span className="font-semibold">{runDuration}</span>
                 </p>
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Columns analyzed</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.columns_analyzed")}</span>
                   <span className="font-semibold">{formatMetricValue(columnCount)}</span>
                 </p>
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Final stage</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.final_stage")}</span>
                   <span className="truncate font-semibold">{execution.stage ?? "--"}</span>
                 </p>
               </div>
             </div>
             <div className="h-full rounded-xl border border-border/60 bg-card/55 p-3">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs text-muted-foreground">Insights</p>
+                <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.insights")}</p>
                 <HugeiconsIcon
                   icon={Database02Icon}
                   className="size-4 text-muted-foreground"
@@ -125,16 +126,16 @@ export function ExecutionOverviewTab({
               <div className="space-y-1.5 text-xs">
                 {llmColumnCount > 0 && (
                   <p className="flex items-center justify-between gap-3">
-                    <span className="text-muted-foreground">LLM columns</span>
+                    <span className="text-muted-foreground">{translate("recipeStudio.page.llm_columns")}</span>
                     <span className="font-semibold">{formatMetricValue(llmColumnCount)}</span>
                   </p>
                 )}
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Null rate</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.null_rate")}</span>
                   <span className="font-semibold">{nullRate?.toFixed(1) ?? "--"}%</span>
                 </p>
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Side-effect columns</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.side_effect_columns")}</span>
                   <span className="font-semibold">{formatMetricValue(sideEffects.length)}</span>
                 </p>
                 {sideEffects.length > 0 && (
@@ -149,7 +150,7 @@ export function ExecutionOverviewTab({
                   </div>
                 )}
                 <p className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Low uniqueness flags</span>
+                  <span className="text-muted-foreground">{translate("recipeStudio.page.low_uniqueness_flags")}</span>
                   <span className="font-semibold">
                     {formatMetricValue(lowUniquenessColumns.length)}
                   </span>
@@ -176,19 +177,19 @@ export function ExecutionOverviewTab({
           {(llmColumnCount > 0 || modelUsageRows.length > 0) && (
             <div className="rounded-lg border border-border/60 bg-card/55 p-3">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs text-muted-foreground">Model usage</p>
+                <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.model_usage")}</p>
                 <HugeiconsIcon icon={Flag02Icon} className="size-4 text-muted-foreground" />
               </div>
               {modelUsageRows.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No model usage yet.</p>
+                <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.no_model_usage_yet")}</p>
               ) : (
                 <div className="overflow-hidden rounded-md border border-border/60 bg-card/50">
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Model</TableHead>
-                        <TableHead className="text-right">Input</TableHead>
-                        <TableHead className="text-right">Output</TableHead>
+                        <TableHead>{translate("recipeStudio.page.model")}</TableHead>
+                        <TableHead className="text-right">{translate("recipeStudio.page.input")}</TableHead>
+                        <TableHead className="text-right">{translate("recipeStudio.page.output")}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -214,7 +215,7 @@ export function ExecutionOverviewTab({
       {sourceProgress?.source === "github" && (
         <div className="rounded-lg border border-border/60 bg-card/55 p-3">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">Source data</p>
+            <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.source_data")}</p>
             <HugeiconsIcon icon={GithubIcon} className="size-4 text-muted-foreground" />
           </div>
           <p className="text-sm font-medium text-foreground">
@@ -227,24 +228,24 @@ export function ExecutionOverviewTab({
           </p>
           <div className="mt-2 grid gap-1.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <p className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">Repo</span>
+              <span className="text-muted-foreground">{translate("recipeStudio.page.repo")}</span>
               <span className="truncate font-semibold">{sourceProgress.repo ?? "--"}</span>
             </p>
             <p className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">Resource</span>
+              <span className="text-muted-foreground">{translate("recipeStudio.page.resource")}</span>
               <span className="font-semibold">
                 {formatSourceResource(sourceProgress.resource)}
                 {typeof sourceProgress.page === "number" ? ` page ${sourceProgress.page}` : ""}
               </span>
             </p>
             <p className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">Fetched</span>
+              <span className="text-muted-foreground">{translate("recipeStudio.page.fetched")}</span>
               <span className="font-semibold">
                 {formatMetricValue(sourceProgress.fetched_items)}
               </span>
             </p>
             <p className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">Rate remaining</span>
+              <span className="text-muted-foreground">{translate("recipeStudio.page.rate_remaining")}</span>
               <span className="font-semibold">
                 {formatMetricValue(sourceProgress.rate_remaining)}
               </span>
@@ -254,7 +255,7 @@ export function ExecutionOverviewTab({
       )}
       <div className="overflow-hidden rounded-xl corner-squircle border">
         <div className="flex items-center justify-between border-b px-3 py-2">
-          <p className="text-sm font-semibold">Terminal output</p>
+          <p className="text-sm font-semibold">{translate("recipeStudio.page.terminal_output")}</p>
           <p className="text-xs text-muted-foreground">{terminalLines.length} lines</p>
         </div>
         <div

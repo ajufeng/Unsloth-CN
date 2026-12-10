@@ -68,6 +68,7 @@ import type {
 import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-trigger";
 import { HfDatasetCombobox } from "../../components/shared/hf-dataset-combobox";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 const SAMPLING_OPTIONS: Array<{ value: SeedSamplingStrategy; label: string }> =
   [
@@ -240,9 +241,9 @@ export function GithubRepoSeedForm({
     <div className="space-y-4">
       <div className="grid gap-1.5">
         <FieldLabel
-          label="GitHub repositories"
+          label={translate("recipeStudio.page.github_repositories")}
           htmlFor={repoInputId}
-          hint="Paste owner/name entries or GitHub URLs. Newlines, commas, and spaces are accepted."
+          hint={translate("recipeStudio.page.paste_owner_name_entries_or_github_urls_newlines_commas_and_")}
         />
         <div
           className={cn(
@@ -314,9 +315,9 @@ export function GithubRepoSeedForm({
       <div className="grid gap-1.5">
         <div className="flex items-start justify-between gap-2">
           <FieldLabel
-            label="GitHub token (optional)"
+            label={translate("recipeStudio.page.github_token_optional")}
             htmlFor={tokenId}
-            hint="Prefer the server GH_TOKEN / GITHUB_TOKEN env var. Use public_repo for public repos or repo for private repos."
+            hint={translate("recipeStudio.page.prefer_the_server_gh_token_github_token_env_var_use_public_r")}
           />
           {usingEnvToken && (
             <span className="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-ui-10 font-medium text-emerald-700 dark:text-emerald-300">
@@ -356,9 +357,9 @@ export function GithubRepoSeedForm({
         </legend>
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Items per repo"
+            label={translate("recipeStudio.page.items_per_repo")}
             htmlFor={limitId}
-            hint="How many issues/PRs/commits to fetch from each repo (1-5000)."
+            hint={translate("recipeStudio.page.how_many_issues_prs_commits_to_fetch_from_each_repo_1_5000")}
           />
           <Input
             id={limitId}
@@ -425,13 +426,13 @@ export function GithubRepoSeedForm({
                 onUpdate({ github_include_comments: v === true })
               }
             />
-            <span>Include issue/PR comments</span>
+            <span>{translate("recipeStudio.page.include_issue_pr_comments")}</span>
           </label>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Max comments / item"
+              label={translate("recipeStudio.page.max_comments_item")}
               htmlFor={commentsId}
-              hint="Comments are concatenated into the comments column for issues and PRs."
+              hint={translate("recipeStudio.page.comments_are_concatenated_into_the_comments_column_for_issue")}
             />
             <Input
               id={commentsId}
@@ -949,8 +950,8 @@ export function SeedDialog({
   return (
     <Tabs defaultValue="config" className="w-full min-w-0">
       <TabsList className="w-full">
-        <TabsTrigger value="config">Config</TabsTrigger>
-        <TabsTrigger value="preview">Preview</TabsTrigger>
+        <TabsTrigger value="config">{translate("recipeStudio.page.config")}</TabsTrigger>
+        <TabsTrigger value="preview">{translate("recipeStudio.page.preview")}</TabsTrigger>
       </TabsList>
 
       <TabsContent value="config" className="min-w-0 pt-3">
@@ -959,9 +960,9 @@ export function SeedDialog({
             <>
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Dataset"
+                  label={translate("recipeStudio.page.dataset")}
                   htmlFor={datasetId}
-                  hint="Hugging Face dataset repo id (org/repo)."
+                  hint={translate("recipeStudio.page.hugging_face_dataset_repo_id_org_repo")}
                 />
                 <div className="flex items-center gap-2">
                   <HfDatasetCombobox
@@ -996,9 +997,9 @@ export function SeedDialog({
 
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="HF token (optional)"
+                  label={translate("recipeStudio.page.hf_token_optional")}
                   htmlFor={tokenId}
-                  hint="Only needed for private/gated datasets."
+                  hint={translate("recipeStudio.page.only_needed_for_private_gated_datasets")}
                 />
                 <Input
                   id={tokenId}
@@ -1017,8 +1018,8 @@ export function SeedDialog({
           {mode === "local" && (
             <div className="grid gap-1.5">
               <FieldLabel
-                label="Structured file"
-                hint="Upload CSV, JSON, JSONL, or Parquet seed file."
+                label={translate("recipeStudio.page.structured_file")}
+                hint={translate("recipeStudio.page.upload_csv_json_jsonl_or_parquet_seed_file")}
               />
               <div className="flex items-center gap-2">
                 <Input
@@ -1081,8 +1082,8 @@ export function SeedDialog({
           {mode !== "unstructured" && mode !== "github_repo" && (
             <div className="space-y-2 rounded-lg corner-squircle border border-border/60 p-3">
               <FieldLabel
-                label="Drop specific seed columns"
-                hint="Dropped columns stay usable in prompts/expressions but are omitted from final dataset."
+                label={translate("recipeStudio.page.drop_specific_seed_columns")}
+                hint={translate("recipeStudio.page.dropped_columns_stay_usable_in_prompts_expressions_but_are_o")}
               />
               {previewColumns.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
@@ -1129,16 +1130,16 @@ export function SeedDialog({
           >
             <CollapsibleTrigger asChild={true}>
               <CollapsibleSectionTriggerButton
-                label="Advanced source options"
+                label={translate("recipeStudio.page.advanced_source_options")}
                 open={advancedOpen}
               />
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 space-y-3">
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Sampling strategy"
+                  label={translate("recipeStudio.page.sampling_strategy")}
                   htmlFor={samplingId}
-                  hint="Ordered keeps row order. Shuffle randomizes sampled rows."
+                  hint={translate("recipeStudio.page.ordered_keeps_row_order_shuffle_randomizes_sampled_rows")}
                 />
                 <Select
                   value={config.sampling_strategy}
@@ -1149,7 +1150,7 @@ export function SeedDialog({
                   }
                 >
                   <SelectTrigger className="nodrag w-full" id={samplingId}>
-                    <SelectValue placeholder="Select sampling" />
+                    <SelectValue placeholder={translate("recipeStudio.page.select_sampling")} />
                   </SelectTrigger>
                   <SelectContent>
                     {SAMPLING_OPTIONS.map((option) => (
@@ -1163,9 +1164,9 @@ export function SeedDialog({
 
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Selection strategy"
+                  label={translate("recipeStudio.page.selection_strategy")}
                   htmlFor={selectionId}
-                  hint="Select all, a row range, or partition block."
+                  hint={translate("recipeStudio.page.select_all_a_row_range_or_partition_block")}
                 />
                 <Select
                   value={config.selection_type}
@@ -1174,7 +1175,7 @@ export function SeedDialog({
                   }
                 >
                   <SelectTrigger className="nodrag w-full" id={selectionId}>
-                    <SelectValue placeholder="Select selection" />
+                    <SelectValue placeholder={translate("recipeStudio.page.select_selection")} />
                   </SelectTrigger>
                   <SelectContent>
                     {SELECTION_OPTIONS.map((option) => (
@@ -1190,9 +1191,9 @@ export function SeedDialog({
                 <div className="grid grid-cols-2 gap-3">
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Chunk size"
+                      label={translate("recipeStudio.page.chunk_size")}
                       htmlFor={chunkSizeId}
-                      hint="Characters per chunk."
+                      hint={translate("recipeStudio.page.characters_per_chunk")}
                     />
                     <Input
                       id={chunkSizeId}
@@ -1212,9 +1213,9 @@ export function SeedDialog({
                   </div>
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Chunk overlap"
+                      label={translate("recipeStudio.page.chunk_overlap")}
                       htmlFor={chunkOverlapId}
-                      hint="Shared chars between adjacent chunks."
+                      hint={translate("recipeStudio.page.shared_chars_between_adjacent_chunks")}
                     />
                     <Input
                       id={chunkOverlapId}
@@ -1239,8 +1240,8 @@ export function SeedDialog({
                 <div className="grid grid-cols-2 gap-3">
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Start"
-                      hint="Inclusive start row index for index_range."
+                      label={translate("recipeStudio.page.start")}
+                      hint={translate("recipeStudio.page.inclusive_start_row_index_for_index_range")}
                     />
                     <Input
                       className="nodrag"
@@ -1253,8 +1254,8 @@ export function SeedDialog({
                   </div>
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="End"
-                      hint="Inclusive end row index for index_range."
+                      label={translate("recipeStudio.page.end")}
+                      hint={translate("recipeStudio.page.inclusive_end_row_index_for_index_range")}
                     />
                     <Input
                       className="nodrag"
@@ -1271,7 +1272,7 @@ export function SeedDialog({
               {config.selection_type === "partition_block" && (
                 <div className="grid grid-cols-2 gap-3">
                   <div className="grid gap-1.5">
-                    <FieldLabel label="Index" hint="Partition index to load." />
+                    <FieldLabel label={translate("recipeStudio.page.index")} hint={translate("recipeStudio.page.partition_index_to_load")} />
                     <Input
                       className="nodrag"
                       inputMode="numeric"
@@ -1283,8 +1284,8 @@ export function SeedDialog({
                   </div>
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Partitions"
-                      hint="Total number of partitions."
+                      label={translate("recipeStudio.page.partitions")}
+                      hint={translate("recipeStudio.page.total_number_of_partitions")}
                     />
                     <Input
                       className="nodrag"

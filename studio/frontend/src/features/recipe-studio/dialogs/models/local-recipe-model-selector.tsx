@@ -37,6 +37,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { translate } from "@/i18n";
 
 const GGUF_SUFFIX_PATTERN = /-GGUF(?:$|-)/i;
 
@@ -445,7 +446,7 @@ function LocalModelResults({
   if (models.length === 0) {
     return (
       <div className="space-y-2 px-3 py-3 text-xs text-muted-foreground">
-        <p className="font-medium text-foreground">No local models found.</p>
+        <p className="font-medium text-foreground">{translate("recipeStudio.page.no_local_models_found")}</p>
         <p>
           Download a model or add a scan folder from Chat, then refresh this
           list.
@@ -624,7 +625,7 @@ export function LocalRecipeModelSelector({
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Filter local models"
+                placeholder={translate("recipeStudio.page.filter_local_models")}
                 className="h-8 flex-1"
                 autoFocus={true}
               />
@@ -633,7 +634,7 @@ export function LocalRecipeModelSelector({
                 variant="ghost"
                 size="icon-sm"
                 onClick={requestModelRefresh}
-                aria-label="Refresh local models"
+                aria-label={translate("recipeStudio.page.refresh_local_models")}
               >
                 <RefreshGlyph className="size-3.5" />
               </Button>

@@ -41,6 +41,7 @@ import {
 import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-trigger";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 type ValidatorDialogProps = {
   config: ValidatorConfig;
@@ -112,8 +113,8 @@ export function ValidatorDialog({
   return (
     <div className="space-y-4">
       <NameField
-        label="Check name"
-        hint="Name used for this check in the canvas and run results."
+        label={translate("recipeStudio.page.check_name")}
+        hint={translate("recipeStudio.page.name_used_for_this_check_in_the_canvas_and_run_results")}
         value={config.name}
         onChange={(value) => onUpdate({ name: value })}
       />
@@ -155,10 +156,10 @@ export function ValidatorDialog({
           }}
         >
           <SelectTrigger className="nodrag w-full" id={targetColumnId}>
-            <SelectValue placeholder="Select code column" />
+            <SelectValue placeholder={translate("recipeStudio.page.select_code_column")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={NONE_VALUE}>None</SelectItem>
+            <SelectItem value={NONE_VALUE}>{translate("recipeStudio.page.none")}</SelectItem>
             {targetOptions.map((item) => (
               <SelectItem key={item.name} value={item.name}>
                 {item.name}
@@ -182,9 +183,9 @@ export function ValidatorDialog({
         <div className="grid gap-3">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Check mode"
+              label={translate("recipeStudio.page.check_mode")}
               htmlFor={oxcModeId}
-              hint="Choose whether to check syntax, lint rules, or both."
+              hint={translate("recipeStudio.page.choose_whether_to_check_syntax_lint_rules_or_both")}
             />
             <div ref={oxcModeAnchorRef}>
               <Combobox
@@ -203,11 +204,11 @@ export function ValidatorDialog({
                 <ComboboxInput
                   id={oxcModeId}
                   className="nodrag w-full"
-                  placeholder="Select validation mode"
+                  placeholder={translate("recipeStudio.page.select_validation_mode")}
                   readOnly={true}
                 />
                 <ComboboxContent anchor={oxcModeAnchorRef}>
-                  <ComboboxEmpty>No modes available</ComboboxEmpty>
+                  <ComboboxEmpty>{translate("recipeStudio.page.no_modes_available")}</ComboboxEmpty>
                   <ComboboxList>
                     {(mode: string) => (
                       <ComboboxItem key={mode} value={mode}>
@@ -221,9 +222,9 @@ export function ValidatorDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Code shape"
+              label={translate("recipeStudio.page.code_shape")}
               htmlFor={oxcCodeShapeId}
-              hint="Choose whether the code should be treated like a full file or a smaller snippet."
+              hint={translate("recipeStudio.page.choose_whether_the_code_should_be_treated_like_a_full_file_o")}
             />
             <div ref={oxcCodeShapeAnchorRef}>
               <Combobox
@@ -242,11 +243,11 @@ export function ValidatorDialog({
                 <ComboboxInput
                   id={oxcCodeShapeId}
                   className="nodrag w-full"
-                  placeholder="Select code shape"
+                  placeholder={translate("recipeStudio.page.select_code_shape")}
                   readOnly={true}
                 />
                 <ComboboxContent anchor={oxcCodeShapeAnchorRef}>
-                  <ComboboxEmpty>No code-shape options</ComboboxEmpty>
+                  <ComboboxEmpty>{translate("recipeStudio.page.no_code_shape_options")}</ComboboxEmpty>
                   <ComboboxList>
                     {(shape: string) => (
                       <ComboboxItem key={shape} value={shape}>
@@ -266,16 +267,16 @@ export function ValidatorDialog({
       >
         <CollapsibleTrigger asChild={true}>
           <CollapsibleSectionTriggerButton
-            label="Advanced check settings"
+            label={translate("recipeStudio.page.advanced_check_settings")}
             open={advancedOpen}
           />
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-3">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Batch size"
+              label={translate("recipeStudio.page.batch_size")}
               htmlFor={batchSizeId}
-              hint="How many records to check at a time."
+              hint={translate("recipeStudio.page.how_many_records_to_check_at_a_time")}
             />
             <Input
               id={batchSizeId}

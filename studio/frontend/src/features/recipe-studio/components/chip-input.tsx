@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { translate } from "@/i18n";
 
 type ChipInputProps = {
   values: string[];
@@ -27,7 +28,7 @@ export function ChipInput({
   values,
   onAdd,
   onRemove,
-  placeholder = "Type and press Enter",
+  placeholder = translate("recipeStudio.page.type_and_press_enter"),
   suggestions,
 }: ChipInputProps): ReactElement {
   const [draft, setDraft] = useState("");

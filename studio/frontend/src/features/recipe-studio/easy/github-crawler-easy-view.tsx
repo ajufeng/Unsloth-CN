@@ -11,6 +11,7 @@ import { GithubRepoSeedForm } from "../dialogs/seed/seed-dialog";
 import { FieldLabel } from "../dialogs/shared/field-label";
 import type { ModelConfig, NodeConfig, SeedConfig } from "../types";
 import { PlayIcon } from "lucide-react";
+import { translate } from "@/i18n";
 
 type GithubCrawlerEasyViewProps = {
   configs: Record<string, NodeConfig>;
@@ -130,7 +131,7 @@ export function GithubCrawlerEasyView({
           <HugeiconsIcon icon={GithubIcon} className="size-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-semibold">GitHub Crawler</h2>
+          <h2 className="text-base font-semibold">{translate("recipeStudio.page.github_crawler")}</h2>
           <p className="text-xs text-muted-foreground">
             Crawl real GitHub issues and PRs and turn each thread into a{" "}
             <code>{"{User, Assistant}"}</code> training pair. Defaults use the
@@ -148,8 +149,8 @@ export function GithubCrawlerEasyView({
         <div className="grid gap-3 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Rows to generate"
-              hint="How many training pairs the LLM should produce."
+              label={translate("recipeStudio.page.rows_to_generate")}
+              hint={translate("recipeStudio.page.how_many_training_pairs_the_llm_should_produce")}
             />
             <Input
               type="text"
@@ -182,7 +183,7 @@ export function GithubCrawlerEasyView({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Model"
+              label={translate("recipeStudio.page.model")}
               hint={
                 isModelLinkedToLocal
                   ? "Choose the local model this recipe should load."
@@ -211,7 +212,7 @@ export function GithubCrawlerEasyView({
 
       {runErrors.length > 0 && (
         <div className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-          <p className="font-semibold">Cannot run:</p>
+          <p className="font-semibold">{translate("recipeStudio.page.cannot_run")}</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-4">
             {runErrors.slice(0, 4).map((err) => (
               <li key={err}>{err}</li>

@@ -12,6 +12,7 @@ import type { ReactElement } from "react";
 import type { SeedConfig } from "../../types";
 import { HfDatasetCombobox } from "../shared/hf-dataset-combobox";
 import { InlineField } from "./inline-field";
+import { translate } from "@/i18n";
 
 type InlineSeedProps = {
   config: SeedConfig;
@@ -90,7 +91,7 @@ export function InlineSeed({
   if (mode === "hf") {
     return (
       <div className="space-y-2">
-        <InlineField label="Dataset">
+        <InlineField label={translate("recipeStudio.page.dataset")}>
           <HfDatasetCombobox
             value={config.hf_repo_id}
             accessToken={config.hf_token?.trim() || undefined}

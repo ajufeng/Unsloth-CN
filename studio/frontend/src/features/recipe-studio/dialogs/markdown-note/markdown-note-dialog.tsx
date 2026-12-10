@@ -7,6 +7,7 @@ import type { ReactElement } from "react";
 import type { MarkdownNoteConfig } from "../../types";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 type MarkdownNoteDialogProps = {
   config: MarkdownNoteConfig;
@@ -29,9 +30,9 @@ export function MarkdownNoteDialog({
       <NameField value={config.name} onChange={(value) => onUpdate({ name: value })} />
       <div className="grid gap-3">
         <FieldLabel
-          label="Note style"
+          label={translate("recipeStudio.page.note_style")}
           htmlFor={colorId}
-          hint="Pick a color and opacity for this note block."
+          hint={translate("recipeStudio.page.pick_a_color_and_opacity_for_this_note_block")}
         />
         <div className="flex items-center gap-3">
           <input
@@ -43,7 +44,7 @@ export function MarkdownNoteDialog({
           />
           <div className="flex-1 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Opacity</span>
+              <span className="text-xs text-muted-foreground">{translate("recipeStudio.page.opacity")}</span>
               <span className="text-xs tabular-nums text-muted-foreground">{opacity}%</span>
             </div>
             <Slider
@@ -62,7 +63,7 @@ export function MarkdownNoteDialog({
         <FieldLabel
           label="Markdown"
           htmlFor={markdownId}
-          hint="UI-only note. Not sent to backend payload recipe."
+          hint={translate("recipeStudio.page.ui_only_note_not_sent_to_backend_payload_recipe")}
         />
         <Textarea
           id={markdownId}

@@ -19,6 +19,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { isExecutionInProgress } from "../../executions/execution-helpers";
 import type { RecipeExecutionRecord } from "../../execution-types";
 import { formatMetricValue } from "./executions-view-helpers";
+import { translate } from "@/i18n";
 
 function formatSourceResource(value: string | null | undefined): string {
   if (value === "pulls") {
@@ -92,26 +93,26 @@ function RunningDatasetEmptyState({
         {showProgress && <Progress value={source.percent ?? 0} className="mt-3 h-1" />}
         <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-5">
           <p className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">Repo</span>
+            <span className="text-muted-foreground">{translate("recipeStudio.page.repo")}</span>
             <span className="truncate font-semibold">{source.repo ?? "--"}</span>
           </p>
           <p className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">Resource</span>
+            <span className="text-muted-foreground">{translate("recipeStudio.page.resource")}</span>
             <span className="font-semibold">
               {formatSourceResource(source.resource)}
               {typeof source.page === "number" ? ` page ${source.page}` : ""}
             </span>
           </p>
           <p className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">Fetched</span>
+            <span className="text-muted-foreground">{translate("recipeStudio.page.fetched")}</span>
             <span className="font-semibold">{formatFetchedValue(execution)}</span>
           </p>
           <p className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">Rate remaining</span>
+            <span className="text-muted-foreground">{translate("recipeStudio.page.rate_remaining")}</span>
             <span className="font-semibold">{formatMetricValue(source.rate_remaining)}</span>
           </p>
           <p className="flex items-center justify-between gap-3">
-            <span className="text-muted-foreground">Retry wait</span>
+            <span className="text-muted-foreground">{translate("recipeStudio.page.retry_wait")}</span>
             <span className="font-semibold">
               {typeof source.retry_after_sec === "number"
                 ? `${formatMetricValue(source.retry_after_sec)}s`
@@ -178,7 +179,7 @@ export function ExecutionDataTab({
     <div className="mt-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <p className="text-sm font-semibold">Dataset sample</p>
+          <p className="text-sm font-semibold">{translate("recipeStudio.page.dataset_sample")}</p>
           {isExecutionInProgress(execution.status) && execution.dataset.length > 0 && (
             <p className="text-xs text-muted-foreground">
               Live preview: new rows appear as each batch finishes.
@@ -194,7 +195,7 @@ export function ExecutionDataTab({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Visible columns</DropdownMenuLabel>
+                <DropdownMenuLabel>{translate("recipeStudio.page.visible_columns")}</DropdownMenuLabel>
                 {datasetColumnNames.map((columnName) => (
                   <DropdownMenuCheckboxItem
                     key={columnName}
@@ -256,7 +257,7 @@ export function ExecutionDataTab({
             onOpenOverview={onOpenOverview}
           />
         ) : (
-          <p className="text-xs text-muted-foreground">No rows returned.</p>
+          <p className="text-xs text-muted-foreground">{translate("recipeStudio.page.no_rows_returned")}</p>
         )
       ) : tableColumns.length === 0 ? (
         <p className="text-xs text-muted-foreground">

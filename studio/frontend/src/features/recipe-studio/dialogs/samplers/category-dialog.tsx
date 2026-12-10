@@ -16,6 +16,7 @@ import { ChipInput } from "../../components/chip-input";
 import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-trigger";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 type CategoryDialogProps = {
   config: SamplerConfig;
@@ -93,8 +94,8 @@ export function CategoryDialog({
       <div className="space-y-3">
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Values"
-            hint="Define allowed categorical values for this column."
+            label={translate("recipeStudio.page.values")}
+            hint={translate("recipeStudio.page.define_allowed_categorical_values_for_this_column")}
           />
           <ChipInput
             values={config.values ?? []}
@@ -114,7 +115,7 @@ export function CategoryDialog({
               );
               onUpdate({ values, weights });
             }}
-            placeholder="Type a value and press Enter"
+            placeholder={translate("recipeStudio.page.type_a_value_and_press_enter")}
           />
         </div>
       </div>
@@ -124,15 +125,15 @@ export function CategoryDialog({
       >
         <CollapsibleTrigger asChild={true}>
           <CollapsibleSectionTriggerButton
-            label="Advanced list settings"
+            label={translate("recipeStudio.page.advanced_list_settings")}
             open={advancedOpen}
           />
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-2 space-y-3">
             <div className="grid gap-1.5">
               <FieldLabel
-                label="Weights (optional)"
-                hint="Set selection probability per value."
+                label={translate("recipeStudio.page.weights_optional")}
+                hint={translate("recipeStudio.page.set_selection_probability_per_value")}
               />
               {(config.values ?? []).length === 0 ? (
                 <p className="text-xs text-muted-foreground">
@@ -151,7 +152,7 @@ export function CategoryDialog({
                       <Input
                         type="number"
                         className="nodrag w-full"
-                        placeholder="Weight"
+                        placeholder={translate("recipeStudio.page.weight")}
                         value={config.weights?.[index] ?? ""}
                         onChange={(event) => {
                           const weights = [...(config.weights ?? [])];
@@ -168,8 +169,8 @@ export function CategoryDialog({
             </div>
             <div className="flex items-center justify-between gap-2">
               <FieldLabel
-                label="Conditional params (category)"
-                hint="Override category values/weights when condition matches."
+                label={translate("recipeStudio.page.conditional_params_category")}
+                hint={translate("recipeStudio.page.override_category_values_weights_when_condition_matches")}
               />
               <span className="text-xs text-muted-foreground">
                 {conditionalCount} rules
@@ -240,7 +241,7 @@ export function CategoryDialog({
                       },
                     });
                   }}
-                  placeholder="Type a conditional value and press Enter"
+                  placeholder={translate("recipeStudio.page.type_a_conditional_value_and_press_enter")}
                 />
                 <div className="grid gap-1.5">
                   <p className="text-xs font-semibold uppercase text-muted-foreground">
@@ -261,7 +262,7 @@ export function CategoryDialog({
                         <Input
                           type="number"
                           className="nodrag"
-                          placeholder="Weight"
+                          placeholder={translate("recipeStudio.page.weight")}
                           value={params.weights?.[index] ?? ""}
                           onChange={(event) => {
                             const weights = [

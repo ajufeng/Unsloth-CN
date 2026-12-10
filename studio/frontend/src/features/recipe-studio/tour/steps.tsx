@@ -2,6 +2,7 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import type { TourStep } from "@/features/tour";
+import { translate } from "@/i18n";
 
 function viewsStep(supportsEasyMode: boolean): TourStep {
   return {
@@ -26,7 +27,7 @@ const saveStep: TourStep = {
   id: "save",
   target: "recipe-save",
   title: "Save",
-  body: <>Recipes are stored on this device. Save before a long run.</>,
+  body: <>{translate("recipeStudio.page.recipes_are_stored_on_this_device_save_before_a_long_run")}</>,
 };
 
 export function buildRecipeEditorTourSteps({

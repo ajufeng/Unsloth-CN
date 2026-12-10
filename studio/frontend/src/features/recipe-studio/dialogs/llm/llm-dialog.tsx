@@ -11,6 +11,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
+import { translate } from "@/i18n";
 
 type LlmDialogProps = {
   config: LlmConfig;
@@ -45,8 +46,8 @@ export function LlmDialog({
   return (
     <Tabs defaultValue="general" className="w-full">
       <TabsList className="w-full">
-        <TabsTrigger value="general">General</TabsTrigger>
-        {config.llm_type === "judge" && <TabsTrigger value="scores">Scores</TabsTrigger>}
+        <TabsTrigger value="general">{translate("recipeStudio.page.general")}</TabsTrigger>
+        {config.llm_type === "judge" && <TabsTrigger value="scores">{translate("recipeStudio.page.scores")}</TabsTrigger>}
       </TabsList>
       <TabsContent value="general" className="pt-3">
         <LlmGeneralTab

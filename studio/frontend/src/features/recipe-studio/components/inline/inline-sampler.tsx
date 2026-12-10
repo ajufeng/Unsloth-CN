@@ -12,6 +12,7 @@ import {
 import type { ReactElement } from "react";
 import type { SamplerConfig } from "../../types";
 import { InlineField } from "./inline-field";
+import { translate } from "@/i18n";
 
 type InlineSamplerProps = {
   config: SamplerConfig;
@@ -35,10 +36,10 @@ function ConvertToField({
       }
     >
       <SelectTrigger className="nodrag h-8 w-full text-xs">
-        <SelectValue placeholder="Convert" />
+        <SelectValue placeholder={translate("recipeStudio.page.convert")} />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="none">None</SelectItem>
+        <SelectItem value="none">{translate("recipeStudio.page.none")}</SelectItem>
         <SelectItem value="int">int</SelectItem>
         <SelectItem value="float">float</SelectItem>
         <SelectItem value="str">str</SelectItem>
@@ -54,7 +55,7 @@ export function InlineSampler({
   if (config.sampler_type === "uniform") {
     return (
       <div className="grid gap-3 sm:grid-cols-3">
-        <InlineField label="Low">
+        <InlineField label={translate("recipeStudio.page.low")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             type="number"
@@ -63,7 +64,7 @@ export function InlineSampler({
             onChange={(event) => onUpdate({ low: event.target.value })}
           />
         </InlineField>
-        <InlineField label="High">
+        <InlineField label={translate("recipeStudio.page.high")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             type="number"
@@ -72,7 +73,7 @@ export function InlineSampler({
             onChange={(event) => onUpdate({ high: event.target.value })}
           />
         </InlineField>
-        <InlineField label="Convert to">
+        <InlineField label={translate("recipeStudio.page.convert_to")}>
           <ConvertToField
             value={config.convert_to}
             onValueChange={(value) =>
@@ -90,7 +91,7 @@ export function InlineSampler({
   if (config.sampler_type === "gaussian") {
     return (
       <div className="grid gap-3 sm:grid-cols-3">
-        <InlineField label="Mean">
+        <InlineField label={translate("recipeStudio.page.mean")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             type="number"
@@ -99,7 +100,7 @@ export function InlineSampler({
             onChange={(event) => onUpdate({ mean: event.target.value })}
           />
         </InlineField>
-        <InlineField label="Std dev">
+        <InlineField label={translate("recipeStudio.page.std_dev")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             type="number"
@@ -108,7 +109,7 @@ export function InlineSampler({
             onChange={(event) => onUpdate({ std: event.target.value })}
           />
         </InlineField>
-        <InlineField label="Convert to">
+        <InlineField label={translate("recipeStudio.page.convert_to")}>
           <ConvertToField
             value={config.convert_to}
             onValueChange={(value) =>
@@ -125,7 +126,7 @@ export function InlineSampler({
 
   if (config.sampler_type === "bernoulli") {
     return (
-      <InlineField label="Probability (p)">
+      <InlineField label={translate("recipeStudio.page.probability_p")}>
         <Input
           className="nodrag h-8 w-full text-xs"
           type="number"
@@ -142,7 +143,7 @@ export function InlineSampler({
 
   if (config.sampler_type === "uuid") {
     return (
-      <InlineField label="UUID format">
+      <InlineField label={translate("recipeStudio.page.uuid_format")}>
         <Input
           className="nodrag h-8 w-full text-xs"
           placeholder="uuid4"

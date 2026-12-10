@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import type { SamplerConfig } from "../../types";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type BernoulliDialogProps = {
   config: SamplerConfig;
@@ -25,9 +26,9 @@ export function BernoulliDialog({
       />
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Probability (p)"
+          label={translate("recipeStudio.page.probability_p")}
           htmlFor={pId}
-          hint="Success probability in [0, 1]."
+          hint={translate("recipeStudio.page.success_probability_in_0_1")}
         />
         <Input
           id={pId}

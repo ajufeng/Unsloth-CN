@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { ReactElement } from "react";
+import { translate } from "@/i18n";
 
 type DialogShellProps = {
   title?: string;
@@ -14,8 +15,8 @@ type DialogShellProps = {
 };
 
 export function DialogShell({
-  title = "Edit step",
-  description = "Update this step before you run the recipe.",
+  title = translate("recipeStudio.page.edit_step"),
+  description = translate("recipeStudio.page.update_this_step_before_you_run_the_recipe"),
 }: DialogShellProps): ReactElement {
   return (
     <DialogHeader>

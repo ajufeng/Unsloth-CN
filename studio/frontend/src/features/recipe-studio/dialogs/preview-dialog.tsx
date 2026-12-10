@@ -30,6 +30,7 @@ import type { RecipeExecutionKind } from "../execution-types";
 import type { RecipeRunSettings } from "../stores/recipe-executions";
 import { FieldLabel } from "./shared/field-label";
 import { RecipeDialogContent } from "./shared/recipe-dialog-content";
+import { translate } from "@/i18n";
 
 type RunDialogProps = {
   open: boolean;
@@ -337,8 +338,8 @@ function RunDialogBody({
 
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Run type"
-          hint="Start with a quick check or generate the full dataset."
+          label={translate("recipeStudio.page.run_type")}
+          hint={translate("recipeStudio.page.start_with_a_quick_check_or_generate_the_full_dataset")}
         />
         <div className="grid grid-cols-2 gap-2">
           <Button
@@ -365,9 +366,9 @@ function RunDialogBody({
       {kind === "full" && (
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Run name"
+            label={translate("recipeStudio.page.run_name")}
             htmlFor="run-name"
-            hint="Name shown in your run history."
+            hint={translate("recipeStudio.page.name_shown_in_your_run_history")}
           />
           <Input
             id="run-name"
@@ -386,7 +387,7 @@ function RunDialogBody({
       )}
 
       <div className="grid gap-1.5">
-        <FieldLabel label="Records" htmlFor="run-rows" hint={rowHint} />
+        <FieldLabel label={translate("recipeStudio.page.records")} htmlFor="run-rows" hint={rowHint} />
         <Input
           id="run-rows"
           type="text"
@@ -427,12 +428,12 @@ function RunDialogBody({
         <CollapsibleContent className="mt-3 space-y-4">
           {kind === "full" && (
             <AdvancedSettingsSection
-              title="Batching"
-              description="Use batches when you want to split a larger run into smaller pieces."
+              title={translate("recipeStudio.page.batching")}
+              description={translate("recipeStudio.page.use_batches_when_you_want_to_split_a_larger_run_into_smaller")}
             >
               <div className="flex items-start justify-between gap-3 text-sm">
                 <div className="space-y-0.5">
-                  <span className="font-medium">Enable batching</span>
+                  <span className="font-medium">{translate("recipeStudio.page.enable_batching")}</span>
                   <p className="text-xs text-muted-foreground">
                     Split a larger run into smaller chunks.
                   </p>
@@ -453,14 +454,14 @@ function RunDialogBody({
             </AdvancedSettingsSection>
           )}
           <AdvancedSettingsSection
-            title="Throughput"
-            description="Control how much work runs at the same time."
+            title={translate("recipeStudio.page.throughput")}
+            description={translate("recipeStudio.page.control_how_much_work_runs_at_the_same_time")}
           >
             <div className="grid gap-4 md:grid-cols-2">
               <DraftInputField
                 id="run-llm-parallel"
-                label="AI requests at once"
-                hint="Leave empty to use each saved model's own setting."
+                label={translate("recipeStudio.page.ai_requests_at_once")}
+                hint={translate("recipeStudio.page.leave_empty_to_use_each_saved_model_s_own_setting")}
                 inputMode="numeric"
                 value={llmParallelDraft}
                 onChange={setLlmParallelDraft}
@@ -484,12 +485,12 @@ function RunDialogBody({
                   onSettingsChange({ llmParallelRequests: next });
                   setLlmParallelDraft(String(next));
                 }}
-                placeholder="Use saved model setting"
+                placeholder={translate("recipeStudio.page.use_saved_model_setting")}
               />
               <DraftInputField
                 id="run-non-inference-workers"
-                label="CPU workers"
-                hint="Used for steps like source data, generated fields, and formulas."
+                label={translate("recipeStudio.page.cpu_workers")}
+                hint={translate("recipeStudio.page.used_for_steps_like_source_data_generated_fields_and_formula")}
                 inputMode="numeric"
                 value={workersDraft}
                 onChange={setWorkersDraft}
@@ -508,8 +509,8 @@ function RunDialogBody({
                 <>
                   <DraftInputField
                     id="run-batch-size"
-                    label="Batch size"
-                    hint="How many rows to generate in each batch."
+                    label={translate("recipeStudio.page.batch_size")}
+                    hint={translate("recipeStudio.page.how_many_rows_to_generate_in_each_batch")}
                     inputMode="numeric"
                     value={batchSizeDraft}
                     onChange={setBatchSizeDraft}
@@ -526,7 +527,7 @@ function RunDialogBody({
                   />
                   <div className="flex items-start justify-between gap-3 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-sm text-foreground">
                     <div className="space-y-0.5">
-                      <p className="font-medium">Merge batches into one file</p>
+                      <p className="font-medium">{translate("recipeStudio.page.merge_batches_into_one_file")}</p>
                       <p className="text-xs text-muted-foreground">
                         Combine every batch output into one final file.
                       </p>
@@ -544,14 +545,14 @@ function RunDialogBody({
             </div>
           </AdvancedSettingsSection>
           <AdvancedSettingsSection
-            title="Retries and recovery"
-            description="Choose how hard the run should try before it gives up."
+            title={translate("recipeStudio.page.retries_and_recovery")}
+            description={translate("recipeStudio.page.choose_how_hard_the_run_should_try_before_it_gives_up")}
           >
             <div className="grid gap-4 md:grid-cols-2">
               <DraftInputField
                 id="run-shutdown-window"
-                label="Failure check window"
-                hint="How many recent attempts to inspect before stopping early."
+                label={translate("recipeStudio.page.failure_check_window")}
+                hint={translate("recipeStudio.page.how_many_recent_attempts_to_inspect_before_stopping_early")}
                 inputMode="numeric"
                 value={windowDraft}
                 onChange={setWindowDraft}
@@ -568,8 +569,8 @@ function RunDialogBody({
               />
               <DraftInputField
                 id="run-shutdown-rate"
-                label="Stop after too many failures"
-                hint="Example: 0.5 stops when about half of recent attempts fail."
+                label={translate("recipeStudio.page.stop_after_too_many_failures")}
+                hint={translate("recipeStudio.page.example_0_5_stops_when_about_half_of_recent_attempts_fail")}
                 inputMode="decimal"
                 value={shutdownRateDraft}
                 onChange={setShutdownRateDraft}
@@ -586,8 +587,8 @@ function RunDialogBody({
               />
               <DraftInputField
                 id="run-max-restarts"
-                label="Full retries"
-                hint="How many times to retry when a model answer fails checks."
+                label={translate("recipeStudio.page.full_retries")}
+                hint={translate("recipeStudio.page.how_many_times_to_retry_when_a_model_answer_fails_checks")}
                 inputMode="numeric"
                 value={restartsDraft}
                 onChange={setRestartsDraft}
@@ -605,8 +606,8 @@ function RunDialogBody({
               />
               <DraftInputField
                 id="run-correction-steps"
-                label="Correction attempts"
-                hint="How many follow-up fixes to try before starting over."
+                label={translate("recipeStudio.page.correction_attempts")}
+                hint={translate("recipeStudio.page.how_many_follow_up_fixes_to_try_before_starting_over")}
                 inputMode="numeric"
                 value={correctionsDraft}
                 onChange={setCorrectionsDraft}
@@ -626,7 +627,7 @@ function RunDialogBody({
               />
               <div className="flex items-start justify-between gap-3 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-sm text-foreground md:col-span-2">
                 <div className="space-y-0.5">
-                  <p className="font-medium">Keep running through failures</p>
+                  <p className="font-medium">{translate("recipeStudio.page.keep_running_through_failures")}</p>
                   <p className="text-xs text-muted-foreground">
                     Useful for longer runs when you want as many rows as
                     possible.

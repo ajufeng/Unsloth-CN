@@ -13,6 +13,7 @@ import type { ReactElement } from "react";
 import type { SamplerConfig } from "../../types";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type GaussianDialogProps = {
   config: SamplerConfig;
@@ -35,9 +36,9 @@ export function GaussianDialog({
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Mean"
+            label={translate("recipeStudio.page.mean")}
             htmlFor={meanId}
-            hint="Center of the normal distribution."
+            hint={translate("recipeStudio.page.center_of_the_normal_distribution")}
           />
           <Input
             id={meanId}
@@ -49,9 +50,9 @@ export function GaussianDialog({
         </div>
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Std"
+            label={translate("recipeStudio.page.std")}
             htmlFor={stdId}
-            hint="Standard deviation. must be > 0."
+            hint={translate("recipeStudio.page.standard_deviation_must_be_0")}
           />
           <Input
             id={stdId}
@@ -64,9 +65,9 @@ export function GaussianDialog({
       </div>
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Convert to"
+          label={translate("recipeStudio.page.convert_to")}
           htmlFor={convertId}
-          hint="Optionally cast sampled values before output."
+          hint={translate("recipeStudio.page.optionally_cast_sampled_values_before_output")}
         />
         <Select
           value={config.convert_to ?? "none"}
@@ -78,10 +79,10 @@ export function GaussianDialog({
           }
         >
           <SelectTrigger className="nodrag w-full" id={convertId}>
-            <SelectValue placeholder="No conversion" />
+            <SelectValue placeholder={translate("recipeStudio.page.no_conversion")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="none">None</SelectItem>
+            <SelectItem value="none">{translate("recipeStudio.page.none")}</SelectItem>
             <SelectItem value="int">int</SelectItem>
             <SelectItem value="float">float</SelectItem>
             <SelectItem value="str">str</SelectItem>

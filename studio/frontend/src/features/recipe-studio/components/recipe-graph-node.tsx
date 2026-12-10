@@ -66,6 +66,7 @@ import {
   BaseNodeHeaderTitle,
 } from "./rf-ui/base-node";
 import { LabeledHandle } from "./rf-ui/labeled-handle";
+import { translate } from "@/i18n";
 
 type IconType = typeof CodeIcon;
 
@@ -548,7 +549,7 @@ function RecipeGraphNodeBase({
         <>
           <LabeledHandle
             id={HANDLE_IDS.dataIn}
-            title="Data input"
+            title={translate("recipeStudio.page.data_input")}
             type="target"
             position={Position.Left}
             className="absolute inset-0 pointer-events-none"
@@ -557,7 +558,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataOutLeft}
-            title="Data output"
+            title={translate("recipeStudio.page.data_output")}
             type="source"
             position={Position.Left}
             className="absolute inset-0 pointer-events-none opacity-0"
@@ -566,7 +567,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataInTop}
-            title="Data input"
+            title={translate("recipeStudio.page.data_input")}
             type="target"
             position={Position.Top}
             className="absolute inset-0 pointer-events-none"
@@ -575,7 +576,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataOutTop}
-            title="Data output"
+            title={translate("recipeStudio.page.data_output")}
             type="source"
             position={Position.Top}
             className="absolute inset-0 pointer-events-none opacity-0"
@@ -584,7 +585,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataOut}
-            title="Data output"
+            title={translate("recipeStudio.page.data_output")}
             type="source"
             position={Position.Right}
             className="absolute inset-0 pointer-events-none"
@@ -593,7 +594,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataInRight}
-            title="Data input"
+            title={translate("recipeStudio.page.data_input")}
             type="target"
             position={Position.Right}
             className="absolute inset-0 pointer-events-none opacity-0"
@@ -602,7 +603,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataOutBottom}
-            title="Data output"
+            title={translate("recipeStudio.page.data_output")}
             type="source"
             position={Position.Bottom}
             className="absolute inset-0 pointer-events-none"
@@ -611,7 +612,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.dataInBottom}
-            title="Data input"
+            title={translate("recipeStudio.page.data_input")}
             type="target"
             position={Position.Bottom}
             className="absolute inset-0 pointer-events-none opacity-0"
@@ -625,7 +626,7 @@ function RecipeGraphNodeBase({
         <>
           <LabeledHandle
             id={HANDLE_IDS.semanticIn}
-            title="Semantic input"
+            title={translate("recipeStudio.page.semantic_input")}
             type="target"
             position={Position.Left}
             className="absolute inset-0 pointer-events-none"
@@ -634,7 +635,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.semanticInTop}
-            title="Semantic input"
+            title={translate("recipeStudio.page.semantic_input")}
             type="target"
             position={Position.Top}
             className="absolute inset-0 pointer-events-none"
@@ -648,7 +649,7 @@ function RecipeGraphNodeBase({
         <>
           <LabeledHandle
             id={HANDLE_IDS.semanticOut}
-            title="Semantic output"
+            title={translate("recipeStudio.page.semantic_output")}
             type="source"
             position={Position.Right}
             className="absolute inset-0 pointer-events-none"
@@ -657,7 +658,7 @@ function RecipeGraphNodeBase({
           />
           <LabeledHandle
             id={HANDLE_IDS.semanticOutBottom}
-            title="Semantic output"
+            title={translate("recipeStudio.page.semantic_output")}
             type="source"
             position={Position.Bottom}
             className="absolute inset-0 pointer-events-none"

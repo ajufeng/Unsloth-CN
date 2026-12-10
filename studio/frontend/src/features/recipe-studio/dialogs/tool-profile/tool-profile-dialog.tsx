@@ -31,6 +31,7 @@ import {
   isProviderReadyForToolFetch,
   toApiProvider,
 } from "./helpers";
+import { translate } from "@/i18n";
 
 type ToolProfileDialogProps = {
   config: ToolProfileConfig;
@@ -170,7 +171,7 @@ function McpServerCard({
           )}
 
           <div className="grid gap-1.5">
-            <FieldLabel label="Server name" hint="Name shown in this tool access setup." />
+            <FieldLabel label={translate("recipeStudio.page.server_name")} hint={translate("recipeStudio.page.name_shown_in_this_tool_access_setup")} />
             <Input
               className="nodrag"
               value={provider.name}
@@ -194,16 +195,16 @@ function McpServerCard({
             }
           >
               <TabsList className="w-full">
-                <TabsTrigger value="stdio">Local command</TabsTrigger>
-                <TabsTrigger value="streamable_http">HTTP endpoint</TabsTrigger>
-                <TabsTrigger value="sse">SSE endpoint</TabsTrigger>
+                <TabsTrigger value="stdio">{translate("recipeStudio.page.local_command")}</TabsTrigger>
+                <TabsTrigger value="streamable_http">{translate("recipeStudio.page.http_endpoint")}</TabsTrigger>
+                <TabsTrigger value="sse">{translate("recipeStudio.page.sse_endpoint")}</TabsTrigger>
               </TabsList>
           </Tabs>
 
           {provider.provider_type === "stdio" ? (
             <div className="space-y-4">
               <div className="grid gap-1.5">
-                <FieldLabel label="Command" hint="Command used to start the tool server." />
+                <FieldLabel label={translate("recipeStudio.page.command")} hint={translate("recipeStudio.page.command_used_to_start_the_tool_server")} />
                 <Input
                   className="nodrag"
                   value={provider.command ?? ""}
@@ -216,7 +217,7 @@ function McpServerCard({
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-3">
-                  <FieldLabel label="Arguments" hint="Optional command arguments." />
+                  <FieldLabel label={translate("recipeStudio.page.arguments")} hint={translate("recipeStudio.page.optional_command_arguments")} />
                   <Button
                     type="button"
                     size="xs"
@@ -251,7 +252,7 @@ function McpServerCard({
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-3">
-                  <FieldLabel label="Environment variables" hint="Optional values passed to the tool server." />
+                  <FieldLabel label={translate("recipeStudio.page.environment_variables")} hint={translate("recipeStudio.page.optional_values_passed_to_the_tool_server")} />
                   <Button
                     type="button"
                     size="xs"
@@ -303,7 +304,7 @@ function McpServerCard({
           ) : (
             <div className="space-y-4">
               <div className="grid gap-1.5">
-                <FieldLabel label="Endpoint" hint="URL for the tool server." />
+                <FieldLabel label={translate("recipeStudio.page.endpoint")} hint={translate("recipeStudio.page.url_for_the_tool_server")} />
                 <Input
                   className="nodrag"
                   value={provider.endpoint ?? ""}
@@ -316,8 +317,8 @@ function McpServerCard({
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <FieldLabel
-                    label="API key environment variable"
-                    hint="Optional environment variable that stores the API key."
+                    label={translate("recipeStudio.page.api_key_environment_variable")}
+                    hint={translate("recipeStudio.page.optional_environment_variable_that_stores_the_api_key")}
                   />
                   <Input
                     className="nodrag"
@@ -333,8 +334,8 @@ function McpServerCard({
                 </div>
                 <div className="grid gap-1.5">
                   <FieldLabel
-                    label="API key"
-                    hint="Optional API key."
+                    label={translate("recipeStudio.page.api_key")}
+                    hint={translate("recipeStudio.page.optional_api_key")}
                   />
                   <Input
                     className="nodrag"
@@ -624,7 +625,7 @@ export function ToolProfileDialog({
 
       <TabsContent value="profile" className="space-y-4 pt-3">
         <NameField
-          label="Tool access name"
+          label={translate("recipeStudio.page.tool_access_name")}
           value={config.name}
           onChange={(value) => onUpdate({ name: value })}
         />
@@ -632,8 +633,8 @@ export function ToolProfileDialog({
         {!hasProviders ? (
           <div className="space-y-3">
             <EmptyState
-              title="Add a server to start choosing tools"
-              description="Set up a server first, then come back here to choose which tools this step can use."
+              title={translate("recipeStudio.page.add_a_server_to_start_choosing_tools")}
+              description={translate("recipeStudio.page.set_up_a_server_first_then_come_back_here_to_choose_which_to")}
             />
             <Button
               type="button"
@@ -719,8 +720,8 @@ export function ToolProfileDialog({
 
             <div className="grid gap-1.5">
               <FieldLabel
-                label="Tools this setup may use"
-                hint="Leave this empty to allow every tool from these servers."
+                label={translate("recipeStudio.page.tools_this_setup_may_use")}
+                hint={translate("recipeStudio.page.leave_this_empty_to_allow_every_tool_from_these_servers")}
               />
               <ChipInput
                 values={config.allow_tools ?? []}
@@ -739,14 +740,14 @@ export function ToolProfileDialog({
                     ),
                   })
                 }
-                placeholder="Type tool name and press Enter"
+                placeholder={translate("recipeStudio.page.type_tool_name_and_press_enter")}
               />
             </div>
 
             <Collapsible open={advancedOpen} onOpenChange={setAdvancedOpen}>
               <CollapsibleTrigger asChild={true}>
                 <CollapsibleSectionTriggerButton
-                  label="Tool-call limits"
+                  label={translate("recipeStudio.page.tool_call_limits")}
                   open={advancedOpen}
                 />
               </CollapsibleTrigger>
@@ -754,8 +755,8 @@ export function ToolProfileDialog({
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Max tool-use turns"
-                      hint="How many back-and-forth tool calls an AI step can make."
+                      label={translate("recipeStudio.page.max_tool_use_turns")}
+                      hint={translate("recipeStudio.page.how_many_back_and_forth_tool_calls_an_ai_step_can_make")}
                     />
                     <Input
                       className="nodrag"
@@ -770,8 +771,8 @@ export function ToolProfileDialog({
                   </div>
                   <div className="grid gap-1.5">
                     <FieldLabel
-                      label="Timeout (seconds)"
-                      hint="How long to wait when loading or calling tools."
+                      label={translate("recipeStudio.page.timeout_seconds")}
+                      hint={translate("recipeStudio.page.how_long_to_wait_when_loading_or_calling_tools")}
                     />
                     <Input
                       className="nodrag"
@@ -803,8 +804,8 @@ export function ToolProfileDialog({
         </div>
         <div className="flex items-center justify-between gap-3">
           <FieldLabel
-            label="Tool servers"
-            hint="These servers belong to this tool access setup and can be reused by linked AI steps."
+            label={translate("recipeStudio.page.tool_servers")}
+            hint={translate("recipeStudio.page.these_servers_belong_to_this_tool_access_setup_and_can_be_re")}
           />
           <Button type="button" size="xs" variant="outline" onClick={addProvider}>
             <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
@@ -814,8 +815,8 @@ export function ToolProfileDialog({
 
         {!hasProviders ? (
           <EmptyState
-            title="No tool servers yet"
-            description="Add one or more servers here, then go back to Access to load and choose tools."
+            title={translate("recipeStudio.page.no_tool_servers_yet")}
+            description={translate("recipeStudio.page.add_one_or_more_servers_here_then_go_back_to_access_to_load_")}
           />
         ) : (
           <div className="space-y-3">

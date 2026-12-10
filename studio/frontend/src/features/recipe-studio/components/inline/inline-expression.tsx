@@ -16,6 +16,7 @@ import { findInvalidJinjaReferences } from "../../utils/refs";
 import { getAvailableVariableEntries } from "../../utils/variables";
 import { AvailableReferencesInline } from "../shared/available-references-inline";
 import { InlineField } from "./inline-field";
+import { translate } from "@/i18n";
 
 type InlineExpressionProps = {
   config: ExpressionConfig;
@@ -38,7 +39,7 @@ export function InlineExpression({
   return (
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-[130px_1fr]">
-        <InlineField label="Output type">
+        <InlineField label={translate("recipeStudio.page.output_type")}>
           <Select
             value={config.dtype}
             onValueChange={(value) =>
@@ -57,7 +58,7 @@ export function InlineExpression({
             </SelectContent>
           </Select>
         </InlineField>
-        <InlineField label="Expression">
+        <InlineField label={translate("recipeStudio.page.expression")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             aria-invalid={invalidRefs.length > 0}

@@ -16,6 +16,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { type ReactElement } from "react";
 import type { LlmConfig, Score } from "../../types";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type LlmScoresTabProps = {
   config: LlmConfig;
@@ -100,8 +101,8 @@ export function LlmScoresTab({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <FieldLabel
-          label="Scorers"
-          hint="Rubrics used by LLM Judge to score each generated row."
+          label={translate("recipeStudio.page.scorers")}
+          hint={translate("recipeStudio.page.rubrics_used_by_llm_judge_to_score_each_generated_row")}
         />
         {scores.length > 0 && (
           <Button type="button" size="xs" variant="outline" onClick={addScore}>
@@ -113,7 +114,7 @@ export function LlmScoresTab({
       {scores.length === 0 && (
         <Empty className="rounded-xl border border-dashed border-border/70 p-5">
           <EmptyHeader>
-            <EmptyTitle className="text-sm">No scorers yet</EmptyTitle>
+            <EmptyTitle className="text-sm">{translate("recipeStudio.page.no_scorers_yet")}</EmptyTitle>
             <EmptyDescription className="text-xs">
               Add a scorer rubric before running judge generation.
             </EmptyDescription>
@@ -146,7 +147,7 @@ export function LlmScoresTab({
           </div>
           <Input
             className="nodrag h-8 text-xs"
-            placeholder="Score name"
+            placeholder={translate("recipeStudio.page.score_name")}
             value={score.name}
             onChange={(event) =>
               updateScore(index, { name: event.target.value })
@@ -154,7 +155,7 @@ export function LlmScoresTab({
           />
           <Textarea
             className="corner-squircle nodrag min-h-[calc(56px*var(--ui-space-scale,1))] text-xs"
-            placeholder="Score description"
+            placeholder={translate("recipeStudio.page.score_description")}
             value={score.description}
             onChange={(event) =>
               updateScore(index, { description: event.target.value })
@@ -168,7 +169,7 @@ export function LlmScoresTab({
               >
                 <Input
                   className="nodrag h-7 text-xs"
-                  placeholder="Value"
+                  placeholder={translate("recipeStudio.page.value")}
                   value={option.value}
                   onChange={(event) =>
                     updateOption(index, optionIndex, {
@@ -178,7 +179,7 @@ export function LlmScoresTab({
                 />
                 <Input
                   className="nodrag h-7 text-xs"
-                  placeholder="Description"
+                  placeholder={translate("recipeStudio.page.description")}
                   value={option.description}
                   onChange={(event) =>
                     updateOption(index, optionIndex, {

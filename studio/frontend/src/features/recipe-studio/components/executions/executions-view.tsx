@@ -42,6 +42,7 @@ import {
   parseAnalysisColumns,
   parseModelUsageRows,
 } from "./executions-view-helpers";
+import { translate } from "@/i18n";
 
 type ExecutionsViewProps = {
   executions: RecipeExecutionRecord[];
@@ -451,7 +452,7 @@ export function ExecutionsView({
                     Processed batch: {batchIdx ?? "--"}/{batchTotal}
                   </p>
                 )}
-                {isStale && <Badge variant="outline">Recipe changed since this run</Badge>}
+                {isStale && <Badge variant="outline">{translate("recipeStudio.page.recipe_changed_since_this_run")}</Badge>}
               </div>
             )}
 
@@ -472,10 +473,10 @@ export function ExecutionsView({
             <Tabs value={detailTab} onValueChange={setDetailTab}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <TabsList className="border border-border/60 bg-card/40">
-                  <TabsTrigger value="data">Data</TabsTrigger>
-                  <TabsTrigger value="overview">Overview</TabsTrigger>
-                  <TabsTrigger value="columns">Columns</TabsTrigger>
-                  <TabsTrigger value="raw">Raw</TabsTrigger>
+                  <TabsTrigger value="data">{translate("recipeStudio.page.data")}</TabsTrigger>
+                  <TabsTrigger value="overview">{translate("recipeStudio.page.overview")}</TabsTrigger>
+                  <TabsTrigger value="columns">{translate("recipeStudio.page.columns")}</TabsTrigger>
+                  <TabsTrigger value="raw">{translate("recipeStudio.page.raw")}</TabsTrigger>
                 </TabsList>
                 <div className="flex flex-wrap items-center gap-2">
                   {canDownload && (
@@ -485,7 +486,7 @@ export function ExecutionsView({
                       variant="outline"
                       disabled={downloadingDataset}
                       aria-label={downloadingDataset ? "Downloading dataset" : "Download dataset"}
-                      title="Download dataset as JSONL"
+                      title={translate("recipeStudio.page.download_dataset_as_jsonl")}
                       onClick={() => {
                         if (!selectedExecution) {
                           return;

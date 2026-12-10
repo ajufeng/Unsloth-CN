@@ -23,6 +23,7 @@ import {
   RECIPE_STUDIO_WARNING_BADGE_TONE,
   RECIPE_STUDIO_WARNING_ICON_TONE,
 } from "../utils/ui-tones";
+import { translate } from "@/i18n";
 
 type StatusTone = "success" | "error";
 
@@ -104,7 +105,7 @@ export function RecipeStudioHeader({
               onKeyDown={handleWorkflowNameKeyDown}
               autoFocus={true}
               className="h-7 w-full max-w-[min(22rem,50vw)]"
-              aria-label="Recipe name"
+              aria-label={translate("recipeStudio.page.recipe_name")}
             />
           ) : (
             <button
@@ -132,12 +133,12 @@ export function RecipeStudioHeader({
         <Tabs value={activeView} onValueChange={handleViewValueChange}>
           <TabsList>
             {supportsEasyMode && (
-              <TabsTrigger value="easy">Easy</TabsTrigger>
+              <TabsTrigger value="easy">{translate("recipeStudio.page.easy")}</TabsTrigger>
             )}
             <TabsTrigger value="editor">
               {supportsEasyMode ? "Advanced" : "Editor"}
             </TabsTrigger>
-            <TabsTrigger value="executions">Runs</TabsTrigger>
+            <TabsTrigger value="executions">{translate("recipeStudio.page.runs")}</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>

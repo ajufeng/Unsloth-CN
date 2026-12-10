@@ -13,6 +13,7 @@ import type { ReactElement } from "react";
 import type { SamplerConfig } from "../../types";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 const DATETIME_UNITS = [
   "second",
@@ -52,9 +53,9 @@ export function DatetimeDialog({
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Start"
+              label={translate("recipeStudio.page.start")}
               htmlFor={startId}
-              hint="Earliest datetime allowed."
+              hint={translate("recipeStudio.page.earliest_datetime_allowed")}
             />
             <Input
               id={startId}
@@ -68,9 +69,9 @@ export function DatetimeDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="End"
+              label={translate("recipeStudio.page.end")}
               htmlFor={endId}
-              hint="Latest datetime allowed."
+              hint={translate("recipeStudio.page.latest_datetime_allowed")}
             />
             <Input
               id={endId}
@@ -85,16 +86,16 @@ export function DatetimeDialog({
         </div>
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Unit"
+            label={translate("recipeStudio.page.unit")}
             htmlFor={unitId}
-            hint="Sampling granularity for generated timestamps."
+            hint={translate("recipeStudio.page.sampling_granularity_for_generated_timestamps")}
           />
           <Select
             value={config.datetime_unit ?? ""}
             onValueChange={(value) => updateField("datetime_unit", value)}
           >
             <SelectTrigger className="nodrag w-full" id={unitId}>
-              <SelectValue placeholder="Select unit" />
+              <SelectValue placeholder={translate("recipeStudio.page.select_unit")} />
             </SelectTrigger>
             <SelectContent>
               {DATETIME_UNITS.map((unit) => (

@@ -52,6 +52,7 @@ import {
   RECIPE_STUDIO_ONBOARDING_ICON_TONE,
   RECIPE_STUDIO_ONBOARDING_SURFACE_TONE,
 } from "../utils/ui-tones";
+import { translate } from "@/i18n";
 
 type SheetView =
   | "root"
@@ -434,8 +435,8 @@ export function BlockSheet({
             size="icon"
             className={RECIPE_FLOATING_ICON_BUTTON_CLASS}
             variant="ghost"
-            aria-label="Add a step"
-            title="Add a step"
+            aria-label={translate("recipeStudio.page.add_a_step")}
+            title={translate("recipeStudio.page.add_a_step")}
           >
             <HugeiconsIcon
               icon={PlusSignIcon}
@@ -459,8 +460,8 @@ export function BlockSheet({
                   variant="ghost"
                   size="icon-sm"
                   onClick={() => onViewChange("root")}
-                  aria-label="Back to step groups"
-                  title="Back to step groups"
+                  aria-label={translate("recipeStudio.page.back_to_step_groups")}
+                  title={translate("recipeStudio.page.back_to_step_groups")}
                 >
                   <ArrowLeftIcon className="size-4" />
                 </Button>
@@ -475,9 +476,9 @@ export function BlockSheet({
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search steps..."
+                placeholder={translate("recipeStudio.page.search_steps")}
                 className="corner-squircle h-9 pl-8"
-                aria-label="Search steps"
+                aria-label={translate("recipeStudio.page.search_steps_2")}
               />
             </div>
           </SheetHeader>
@@ -751,8 +752,8 @@ export function BlockSheet({
         size="icon"
         className={RECIPE_FLOATING_ICON_BUTTON_CLASS}
         onClick={onImport}
-        aria-label="Paste recipe JSON"
-        title="Paste recipe JSON"
+        aria-label={translate("recipeStudio.page.paste_recipe_json")}
+        title={translate("recipeStudio.page.paste_recipe_json")}
       >
         <HugeiconsIcon
           icon={Upload01Icon}

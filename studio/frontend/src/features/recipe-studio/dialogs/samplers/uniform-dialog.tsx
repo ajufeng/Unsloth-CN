@@ -13,6 +13,7 @@ import type { ReactElement } from "react";
 import type { SamplerConfig } from "../../types";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type UniformDialogProps = {
   config: SamplerConfig;
@@ -35,9 +36,9 @@ export function UniformDialog({
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Low"
+            label={translate("recipeStudio.page.low")}
             htmlFor={lowId}
-            hint="Minimum sampled value."
+            hint={translate("recipeStudio.page.minimum_sampled_value")}
           />
           <Input
             id={lowId}
@@ -49,9 +50,9 @@ export function UniformDialog({
         </div>
         <div className="grid gap-1.5">
           <FieldLabel
-            label="High"
+            label={translate("recipeStudio.page.high")}
             htmlFor={highId}
-            hint="Maximum sampled value."
+            hint={translate("recipeStudio.page.maximum_sampled_value")}
           />
           <Input
             id={highId}
@@ -64,9 +65,9 @@ export function UniformDialog({
       </div>
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Convert to"
+          label={translate("recipeStudio.page.convert_to")}
           htmlFor={convertId}
-          hint="Optionally cast sampled values before output."
+          hint={translate("recipeStudio.page.optionally_cast_sampled_values_before_output")}
         />
         <Select
           value={config.convert_to ?? "none"}
@@ -78,10 +79,10 @@ export function UniformDialog({
           }
         >
           <SelectTrigger className="nodrag w-full" id={convertId}>
-            <SelectValue placeholder="No conversion" />
+            <SelectValue placeholder={translate("recipeStudio.page.no_conversion")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="none">None</SelectItem>
+            <SelectItem value="none">{translate("recipeStudio.page.none")}</SelectItem>
             <SelectItem value="int">int</SelectItem>
             <SelectItem value="float">float</SelectItem>
             <SelectItem value="str">str</SelectItem>

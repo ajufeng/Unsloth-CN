@@ -35,6 +35,7 @@ import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-t
 import { AvailableVariables } from "../shared/available-variables";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 const CODE_LANG_OPTIONS = [
   "python",
@@ -190,7 +191,7 @@ export function LlmGeneralTab({
                   icon={ChevronRightStandardIcon}
                   className="mt-0.5 size-3.5 shrink-0 text-primary"
                 />
-                <span>Add a Provider connection step in AI generation → Setup.</span>
+                <span>{translate("recipeStudio.page.add_a_provider_connection_step_in_ai_generation_setup")}</span>
               </p>
             )}
             {!hasModelConfigs && (
@@ -199,7 +200,7 @@ export function LlmGeneralTab({
                   icon={ChevronRightStandardIcon}
                   className="mt-0.5 size-3.5 shrink-0 text-primary"
                 />
-                <span>Add a Model preset step, connect it, then choose it below.</span>
+                <span>{translate("recipeStudio.page.add_a_model_preset_step_connect_it_then_choose_it_below")}</span>
               </p>
             )}
           </div>
@@ -217,9 +218,9 @@ export function LlmGeneralTab({
       ) : null}
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Model preset"
+          label={translate("recipeStudio.page.model_preset")}
           htmlFor={modelAliasId}
-          hint="Choose the reusable model setup for this step."
+          hint={translate("recipeStudio.page.choose_the_reusable_model_setup_for_this_step")}
         />
         <div ref={modelAliasAnchorRef}>
           <Combobox
@@ -234,7 +235,7 @@ export function LlmGeneralTab({
             <ComboboxInput
               id={modelAliasId}
               className="nodrag w-full"
-              placeholder="Choose a model preset"
+              placeholder={translate("recipeStudio.page.choose_a_model_preset")}
               onBlur={(event) => {
                 const inputValue = event.target.value;
                 if (inputValue !== config.model_alias) {
@@ -243,7 +244,7 @@ export function LlmGeneralTab({
               }}
             />
             <ComboboxContent anchor={modelAliasAnchorRef}>
-              <ComboboxEmpty>No model configs found</ComboboxEmpty>
+              <ComboboxEmpty>{translate("recipeStudio.page.no_model_configs_found")}</ComboboxEmpty>
               <ComboboxList>
                 {(alias: string) => (
                   <ComboboxItem key={alias} value={alias}>
@@ -264,9 +265,9 @@ export function LlmGeneralTab({
       {(hasToolProfiles || Boolean(config.tool_alias?.trim())) && (
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Tool access (optional)"
+            label={translate("recipeStudio.page.tool_access_optional")}
             htmlFor={toolAliasId}
-            hint="Choose saved tool access for this step. Leave empty if this step should not use tools."
+            hint={translate("recipeStudio.page.choose_saved_tool_access_for_this_step_leave_empty_if_this_s")}
           />
           <div ref={toolAliasAnchorRef}>
             <Combobox
@@ -281,7 +282,7 @@ export function LlmGeneralTab({
               <ComboboxInput
                 id={toolAliasId}
                 className="nodrag w-full"
-                placeholder="Choose tool access"
+                placeholder={translate("recipeStudio.page.choose_tool_access")}
                 onBlur={(event) => {
                   const inputValue = event.target.value;
                   if (inputValue !== (config.tool_alias ?? "")) {
@@ -290,7 +291,7 @@ export function LlmGeneralTab({
                 }}
               />
               <ComboboxContent anchor={toolAliasAnchorRef}>
-                <ComboboxEmpty>No tool access found</ComboboxEmpty>
+                <ComboboxEmpty>{translate("recipeStudio.page.no_tool_access_found")}</ComboboxEmpty>
                 <ComboboxList>
                   {(alias: string) => (
                     <ComboboxItem key={alias} value={alias}>
@@ -306,16 +307,16 @@ export function LlmGeneralTab({
       {config.llm_type === "code" && (
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Code language"
+            label={translate("recipeStudio.page.code_language")}
             htmlFor={codeLangId}
-            hint="Choose the language this AI step should generate."
+            hint={translate("recipeStudio.page.choose_the_language_this_ai_step_should_generate")}
           />
           <Select
             value={config.code_lang ?? "python"}
             onValueChange={(value) => onUpdate({ code_lang: value })}
           >
             <SelectTrigger className="nodrag w-full" id={codeLangId}>
-              <SelectValue placeholder="Select language" />
+              <SelectValue placeholder={translate("recipeStudio.page.select_language")} />
             </SelectTrigger>
             <SelectContent>
               {CODE_LANG_OPTIONS.map((lang) => (
@@ -329,9 +330,9 @@ export function LlmGeneralTab({
       )}
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Prompt"
+          label={translate("recipeStudio.page.prompt")}
           htmlFor={promptId}
-          hint="Write the prompt for this step. Insert other fields with {{ field_name }}."
+          hint={translate("recipeStudio.page.write_the_prompt_for_this_step_insert_other_fields_with_fiel")}
         />
         <Textarea
           id={promptId}
@@ -354,9 +355,9 @@ export function LlmGeneralTab({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <FieldLabel
-              label="Use image context"
+              label={translate("recipeStudio.page.use_image_context")}
               htmlFor={imageContextToggleId}
-              hint="Attach one image field from your source data to this AI step."
+              hint={translate("recipeStudio.page.attach_one_image_field_from_your_source_data_to_this_ai_step")}
             />
             <Switch
               id={imageContextToggleId}
@@ -379,9 +380,9 @@ export function LlmGeneralTab({
           {imageContext.enabled && (
             <div className="grid gap-1.5">
               <FieldLabel
-                label="Image field"
+                label={translate("recipeStudio.page.image_field")}
                 htmlFor={imageContextColumnId}
-                hint="Choose the source-data field that contains the image."
+                hint={translate("recipeStudio.page.choose_the_source_data_field_that_contains_the_image")}
               />
               <Select
                 value={imageContext.column_name || undefined}
@@ -399,7 +400,7 @@ export function LlmGeneralTab({
                   className="nodrag w-full"
                   id={imageContextColumnId}
                 >
-                  <SelectValue placeholder="Select image column" />
+                  <SelectValue placeholder={translate("recipeStudio.page.select_image_column")} />
                 </SelectTrigger>
                 <SelectContent>
                   {imageContextColumnOptions.map((columnName) => (
@@ -416,9 +417,9 @@ export function LlmGeneralTab({
       {config.llm_type === "structured" && (
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Response format"
+            label={translate("recipeStudio.page.response_format")}
             htmlFor={outputFormatId}
-            hint="Describe the JSON shape you want back."
+            hint={translate("recipeStudio.page.describe_the_json_shape_you_want_back")}
           />
           <Textarea
             id={outputFormatId}
@@ -436,16 +437,16 @@ export function LlmGeneralTab({
       >
         <CollapsibleTrigger asChild={true}>
           <CollapsibleSectionTriggerButton
-            label="Trace and extra controls"
+            label={translate("recipeStudio.page.trace_and_extra_controls")}
             open={advancedOpen}
           />
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-3 space-y-4">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Instructions (optional)"
+              label={translate("recipeStudio.page.instructions_optional")}
               htmlFor={systemPromptId}
-              hint="Add extra guidance that should apply before the prompt."
+              hint={translate("recipeStudio.page.add_extra_guidance_that_should_apply_before_the_prompt")}
             />
             <Textarea
               id={systemPromptId}
@@ -467,9 +468,9 @@ export function LlmGeneralTab({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Save trace details"
+              label={translate("recipeStudio.page.save_trace_details")}
               htmlFor={traceModeId}
-              hint="Adds a trace field you can inspect later."
+              hint={translate("recipeStudio.page.adds_a_trace_field_you_can_inspect_later")}
             />
             <Select
               value={config.with_trace ?? "none"}
@@ -481,7 +482,7 @@ export function LlmGeneralTab({
               }
             >
               <SelectTrigger className="nodrag w-full" id={traceModeId}>
-                <SelectValue placeholder="Select trace mode" />
+                <SelectValue placeholder={translate("recipeStudio.page.select_trace_mode")} />
               </SelectTrigger>
               <SelectContent>
                 {TRACE_MODE_OPTIONS.map((traceMode) => (
@@ -494,9 +495,9 @@ export function LlmGeneralTab({
           </div>
           <div className="flex items-center justify-between gap-3">
             <FieldLabel
-              label="Save reasoning text"
+              label={translate("recipeStudio.page.save_reasoning_text")}
               htmlFor={reasoningToggleId}
-              hint="Adds a reasoning field when the model returns one."
+              hint={translate("recipeStudio.page.adds_a_reasoning_field_when_the_model_returns_one")}
             />
             <Switch
               id={reasoningToggleId}

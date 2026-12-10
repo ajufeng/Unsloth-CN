@@ -24,6 +24,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { copyToClipboard } from "@/lib/copy-to-clipboard";
 import { toastError, toastSuccess } from "@/shared/toast";
 import type { RecipeExecutionRecord } from "../../execution-types";
+import { translate } from "@/i18n";
 
 type PublishExecutionDialogProps = {
   open: boolean;
@@ -181,14 +182,14 @@ export function PublishExecutionDialog({
                 />
               </div>
               <div className="space-y-1 text-center">
-                <DialogTitle>Published</DialogTitle>
+                <DialogTitle>{translate("recipeStudio.page.published")}</DialogTitle>
                 <DialogDescription>
                   Your dataset is live on Hugging Face.
                 </DialogDescription>
               </div>
             </div>
             <div className="rounded-lg border border-border/60 bg-card/55 p-3 text-xs">
-              <p className="mb-1 text-muted-foreground">Dataset URL</p>
+              <p className="mb-1 text-muted-foreground">{translate("recipeStudio.page.dataset_url")}</p>
               <p className="break-all font-medium text-foreground">{publishedUrl}</p>
             </div>
             <DialogFooter>
@@ -210,7 +211,7 @@ export function PublishExecutionDialog({
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle>Publish to Hugging Face</DialogTitle>
+              <DialogTitle>{translate("recipeStudio.page.publish_to_hugging_face")}</DialogTitle>
               <DialogDescription>
                 Create or update a dataset repo from this completed run.
               </DialogDescription>
@@ -218,7 +219,7 @@ export function PublishExecutionDialog({
 
             <div className="space-y-4">
               <div className="rounded-lg border border-border/60 bg-card/55 p-3 text-xs">
-                <p className="font-medium text-foreground">From this run</p>
+                <p className="font-medium text-foreground">{translate("recipeStudio.page.from_this_run")}</p>
                 <div className="mt-2 grid gap-1.5 text-muted-foreground sm:grid-cols-2">
                   <p>
                     Run: <span className="text-foreground">{runLabel}</span>

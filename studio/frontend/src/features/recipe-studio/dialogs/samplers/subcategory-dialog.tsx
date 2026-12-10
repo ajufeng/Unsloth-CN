@@ -13,6 +13,7 @@ import type { SamplerConfig } from "../../types";
 import { ChipInput } from "../../components/chip-input";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type SubcategoryDialogProps = {
   config: SamplerConfig;
@@ -76,9 +77,9 @@ export function SubcategoryDialog({
       <div className="space-y-3">
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Parent category column"
+            label={translate("recipeStudio.page.parent_category_column")}
             htmlFor={parentSelectId}
-            hint="Category column this block maps from."
+            hint={translate("recipeStudio.page.category_column_this_block_maps_from")}
           />
           <Select
             value={config.subcategory_parent ?? ""}
@@ -90,7 +91,7 @@ export function SubcategoryDialog({
             }}
           >
             <SelectTrigger className="nodrag w-full" id={parentSelectId}>
-              <SelectValue placeholder="Select category column" />
+              <SelectValue placeholder={translate("recipeStudio.page.select_category_column")} />
             </SelectTrigger>
             <SelectContent>
               {categoryOptions.map((option) => (
@@ -132,7 +133,7 @@ export function SubcategoryDialog({
                     next[value] = list;
                     updateField("subcategory_mapping", next);
                   }}
-                  placeholder="Type subcategory and press Enter"
+                  placeholder={translate("recipeStudio.page.type_subcategory_and_press_enter")}
                 />
                 {(mapping[value] ?? []).length === 0 && (
                   <p className="mt-2 text-xs text-rose-500">

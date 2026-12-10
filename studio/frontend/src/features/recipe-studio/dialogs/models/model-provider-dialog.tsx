@@ -24,6 +24,7 @@ import {
 import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-trigger";
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
+import { translate } from "@/i18n";
 
 type ModelProviderDialogProps = {
   config: ModelProviderConfig;
@@ -69,13 +70,13 @@ export function ModelProviderDialog({
   return (
     <div className="space-y-4">
       <NameField
-        label="Connection name"
+        label={translate("recipeStudio.page.connection_name")}
         value={config.name}
         onChange={(value) => onUpdate({ name: value })}
       />
 
       <div className="grid gap-1.5">
-        <p className="text-sm font-semibold text-foreground">Model source</p>
+        <p className="text-sm font-semibold text-foreground">{translate("recipeStudio.page.model_source")}</p>
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -95,7 +96,7 @@ export function ModelProviderDialog({
               })
             }
           >
-            <p className="text-sm font-semibold text-foreground">Local model</p>
+            <p className="text-sm font-semibold text-foreground">{translate("recipeStudio.page.local_model")}</p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Use the model loaded in the Chat tab
             </p>
@@ -120,7 +121,7 @@ export function ModelProviderDialog({
       </div>
       {isLocal ? (
         <div className="rounded-lg border border-border/60 bg-muted/10 px-4 py-3">
-          <p className="text-sm font-semibold text-foreground">Ready to go</p>
+          <p className="text-sm font-semibold text-foreground">{translate("recipeStudio.page.ready_to_go")}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             Recipes will use whatever model is loaded in the Chat tab when you
             hit run. No endpoint or API key needed.
@@ -139,9 +140,9 @@ export function ModelProviderDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Endpoint"
+              label={translate("recipeStudio.page.endpoint")}
               htmlFor={endpointId}
-              hint="Base URL for the model service or gateway."
+              hint={translate("recipeStudio.page.base_url_for_the_model_service_or_gateway")}
             />
             <Input
               id={endpointId}
@@ -153,9 +154,9 @@ export function ModelProviderDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Provider type"
+              label={translate("recipeStudio.page.provider_type")}
               htmlFor={providerTypeId}
-              hint="SDK used for API calls. Most providers are OpenAI-compatible."
+              hint={translate("recipeStudio.page.sdk_used_for_api_calls_most_providers_are_openai_compatible")}
             />
             <Select
               value={providerType}
@@ -175,9 +176,9 @@ export function ModelProviderDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="API key (optional)"
+              label={translate("recipeStudio.page.api_key_optional")}
               htmlFor={apiKeyId}
-              hint="Paste a key here, or use an environment variable below."
+              hint={translate("recipeStudio.page.paste_a_key_here_or_use_an_environment_variable_below")}
             />
             <Input
               id={apiKeyId}
@@ -190,16 +191,16 @@ export function ModelProviderDialog({
           <Collapsible open={optionalOpen} onOpenChange={setOptionalOpen}>
             <CollapsibleTrigger asChild={true}>
               <CollapsibleSectionTriggerButton
-                label="Advanced request overrides"
+                label={translate("recipeStudio.page.advanced_request_overrides")}
                 open={optionalOpen}
               />
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-3 space-y-4">
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="API key environment variable"
+                  label={translate("recipeStudio.page.api_key_environment_variable")}
                   htmlFor={apiKeyEnvId}
-                  hint="Name of the environment variable that stores the key."
+                  hint={translate("recipeStudio.page.name_of_the_environment_variable_that_stores_the_key")}
                 />
                 <Input
                   id={apiKeyEnvId}
@@ -213,9 +214,9 @@ export function ModelProviderDialog({
               </div>
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Extra headers (JSON)"
+                  label={translate("recipeStudio.page.extra_headers_json")}
                   htmlFor={extraHeadersId}
-                  hint="Optional headers to send with every request."
+                  hint={translate("recipeStudio.page.optional_headers_to_send_with_every_request")}
                 />
                 <Textarea
                   id={extraHeadersId}
@@ -230,9 +231,9 @@ export function ModelProviderDialog({
               </div>
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Extra body (JSON)"
+                  label={translate("recipeStudio.page.extra_body_json")}
                   htmlFor={extraBodyId}
-                  hint="Optional request fields to send every time."
+                  hint={translate("recipeStudio.page.optional_request_fields_to_send_every_time")}
                 />
                 <Textarea
                   id={extraBodyId}

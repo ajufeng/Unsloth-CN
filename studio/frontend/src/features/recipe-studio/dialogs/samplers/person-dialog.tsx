@@ -13,6 +13,7 @@ import { type ReactElement, useEffect } from "react";
 import type { SamplerConfig } from "../../types";
 import { NameField } from "../shared/name-field";
 import { FieldLabel } from "../shared/field-label";
+import { translate } from "@/i18n";
 
 type PersonDialogProps = {
   config: SamplerConfig;
@@ -60,7 +61,7 @@ export function PersonDialog({
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Locale"
+              label={translate("recipeStudio.page.locale")}
               htmlFor={localeId}
               hint="Faker locale e.g. en_US."
             />
@@ -75,9 +76,9 @@ export function PersonDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Sex"
+              label={translate("recipeStudio.page.sex")}
               htmlFor={sexId}
-              hint="Optional demographic filter."
+              hint={translate("recipeStudio.page.optional_demographic_filter")}
             />
             <Select
               value={config.person_sex?.trim() ? config.person_sex : "any"}
@@ -86,20 +87,20 @@ export function PersonDialog({
               }
             >
               <SelectTrigger className="nodrag w-full" id={sexId}>
-                <SelectValue placeholder="Any" />
+                <SelectValue placeholder={translate("recipeStudio.page.any")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                <SelectItem value="Male">Male</SelectItem>
-                <SelectItem value="Female">Female</SelectItem>
+                <SelectItem value="any">{translate("recipeStudio.page.any")}</SelectItem>
+                <SelectItem value="Male">{translate("recipeStudio.page.male")}</SelectItem>
+                <SelectItem value="Female">{translate("recipeStudio.page.female")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Age range"
+              label={translate("recipeStudio.page.age_range")}
               htmlFor={ageRangeId}
-              hint="Range format: min-max, e.g. 18-70."
+              hint={translate("recipeStudio.page.range_format_min_max_e_g_18_70")}
             />
             <Input
               id={ageRangeId}
@@ -113,9 +114,9 @@ export function PersonDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="City"
+              label={translate("recipeStudio.page.city")}
               htmlFor={cityId}
-              hint="Optional city bias for faker generation."
+              hint={translate("recipeStudio.page.optional_city_bias_for_faker_generation")}
             />
             <Input
               id={cityId}

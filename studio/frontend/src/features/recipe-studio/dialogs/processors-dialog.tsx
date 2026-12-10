@@ -13,6 +13,7 @@ import { buildDefaultSchemaTransform } from "../utils/processors";
 import { AvailableVariables } from "./shared/available-variables";
 import { FieldLabel } from "./shared/field-label";
 import { RecipeDialogContent } from "./shared/recipe-dialog-content";
+import { translate } from "@/i18n";
 type ProcessorsDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -72,12 +73,12 @@ export function ProcessorsDialog({
         viewportClassName="overflow-auto"
       >
         <VisuallyHidden.Root>
-          <DialogTitle>Processors</DialogTitle>
+          <DialogTitle>{translate("recipeStudio.page.processors")}</DialogTitle>
         </VisuallyHidden.Root>
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3 corner-squircle rounded-lg border border-border/60 px-3 py-2">
             <div>
-              <p className="text-sm font-semibold">Schema transform</p>
+              <p className="text-sm font-semibold">{translate("recipeStudio.page.schema_transform")}</p>
               <p className="text-xs text-muted-foreground">
                 Transform final rows to target schema (post-batch).
               </p>
@@ -94,9 +95,9 @@ export function ProcessorsDialog({
               <AvailableVariables configId="" />
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Name"
+                  label={translate("recipeStudio.page.name")}
                   htmlFor={nameId}
-                  hint="Processor name shown in graph and payload."
+                  hint={translate("recipeStudio.page.processor_name_shown_in_graph_and_payload")}
                 />
                 <Input
                   id={nameId}
@@ -107,9 +108,9 @@ export function ProcessorsDialog({
               </div>
               <div className="grid gap-1.5">
                 <FieldLabel
-                  label="Template (JSON)"
+                  label={translate("recipeStudio.page.template_json")}
                   htmlFor={templateId}
-                  hint="Target output schema template using Jinja references."
+                  hint={translate("recipeStudio.page.target_output_schema_template_using_jinja_references")}
                 />
                 <Textarea
                   id={templateId}

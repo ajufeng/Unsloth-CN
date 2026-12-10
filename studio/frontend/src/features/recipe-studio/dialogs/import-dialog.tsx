@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { type ReactElement, useState } from "react";
 import { FieldLabel } from "./shared/field-label";
 import { RecipeDialogContent } from "./shared/recipe-dialog-content";
+import { translate } from "@/i18n";
 
 type ImportDialogProps = {
   open: boolean;
@@ -53,13 +54,13 @@ export function ImportDialog({
         viewportClassName="overflow-auto"
       >
         <DialogHeader>
-          <DialogTitle>Import recipe</DialogTitle>
+          <DialogTitle>{translate("recipeStudio.page.import_recipe")}</DialogTitle>
         </DialogHeader>
         <div className="grid gap-1.5">
           <FieldLabel
-            label="Recipe JSON"
+            label={translate("recipeStudio.page.recipe_json")}
             htmlFor={payloadId}
-            hint="Paste JSON exported from Recipe Studio."
+            hint={translate("recipeStudio.page.paste_json_exported_from_recipe_studio")}
           />
           <Textarea
             id={payloadId}

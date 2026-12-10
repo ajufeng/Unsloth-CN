@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { LocalRecipeModelSelector } from "../../dialogs/models/local-recipe-model-selector";
 import type { ModelConfig, ModelProviderConfig } from "../../types";
 import { InlineField } from "./inline-field";
+import { translate } from "@/i18n";
 
 type InlineModelPatch = Partial<ModelProviderConfig> | Partial<ModelConfig>;
 
@@ -28,7 +29,7 @@ export function InlineModel(props: InlineModelProps): ReactElement {
     }
     return (
       <div className="grid gap-3 sm:grid-cols-2">
-        <InlineField label="Endpoint">
+        <InlineField label={translate("recipeStudio.page.endpoint")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             placeholder="https://api.example.com/v1"
@@ -38,11 +39,11 @@ export function InlineModel(props: InlineModelProps): ReactElement {
             }
           />
         </InlineField>
-        <InlineField label="API key">
+        <InlineField label={translate("recipeStudio.page.api_key")}>
           <Input
             className="nodrag h-8 w-full text-xs"
             data-reload-snapshot-sensitive
-            placeholder="Optional"
+            placeholder={translate("recipeStudio.page.optional")}
             value={props.config.api_key ?? ""}
             onChange={(event) =>
               props.onUpdate({
@@ -84,7 +85,7 @@ export function InlineModel(props: InlineModelProps): ReactElement {
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <InlineField label="Provider">
+      <InlineField label={translate("recipeStudio.page.provider")}>
         <Input
           className="nodrag h-8 w-full text-xs"
           placeholder="provider alias"
@@ -92,7 +93,7 @@ export function InlineModel(props: InlineModelProps): ReactElement {
           onChange={(event) => handleProviderChange(event.target.value)}
         />
       </InlineField>
-      <InlineField label="Model">
+      <InlineField label={translate("recipeStudio.page.model")}>
         {isLinkedToLocal ? (
           <LocalRecipeModelSelector
             compact={true}
@@ -126,7 +127,7 @@ export function InlineModel(props: InlineModelProps): ReactElement {
           />
         )}
       </InlineField>
-      <InlineField label="Temperature" className="sm:col-span-2">
+      <InlineField label={translate("recipeStudio.page.temperature")} className="sm:col-span-2">
         <Input
           className="nodrag h-8 w-full text-xs"
           type="number"

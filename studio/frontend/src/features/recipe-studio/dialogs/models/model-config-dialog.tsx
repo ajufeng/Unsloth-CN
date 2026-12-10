@@ -23,6 +23,7 @@ import { CollapsibleSectionTriggerButton } from "../shared/collapsible-section-t
 import { FieldLabel } from "../shared/field-label";
 import { NameField } from "../shared/name-field";
 import { LocalRecipeModelSelector } from "./local-recipe-model-selector";
+import { translate } from "@/i18n";
 
 type ModelConfigDialogProps = {
   config: ModelConfig;
@@ -85,7 +86,7 @@ export function ModelConfigDialog({
   return (
     <div className="space-y-4">
       <NameField
-        label="Model preset name"
+        label={translate("recipeStudio.page.model_preset_name")}
         value={config.name}
         onChange={(value) => onUpdate({ name: value })}
       />
@@ -100,9 +101,9 @@ export function ModelConfigDialog({
       </div>
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Provider connection"
+          label={translate("recipeStudio.page.provider_connection")}
           htmlFor={providerId}
-          hint="Choose where this model should run."
+          hint={translate("recipeStudio.page.choose_where_this_model_should_run")}
         />
         <div ref={providerAnchorRef}>
           <Combobox
@@ -120,7 +121,7 @@ export function ModelConfigDialog({
             <ComboboxInput
               id={providerId}
               className="nodrag w-full"
-              placeholder="Choose a provider connection"
+              placeholder={translate("recipeStudio.page.choose_a_provider_connection")}
               onBlur={() => {
                 const next = providerInputRef.current;
                 if (next !== config.provider) {
@@ -129,7 +130,7 @@ export function ModelConfigDialog({
               }}
             />
             <ComboboxContent anchor={providerAnchorRef}>
-              <ComboboxEmpty>No providers found</ComboboxEmpty>
+              <ComboboxEmpty>{translate("recipeStudio.page.no_providers_found")}</ComboboxEmpty>
               <ComboboxList>
                 {(provider: string) => (
                   <ComboboxItem key={provider} value={provider}>
@@ -148,7 +149,7 @@ export function ModelConfigDialog({
       </div>
       <div className="grid gap-1.5">
         <FieldLabel
-          label="Model ID"
+          label={translate("recipeStudio.page.model_id")}
           htmlFor={modelId}
           hint={
             isLinkedToLocal
@@ -205,9 +206,9 @@ export function ModelConfigDialog({
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Temperature"
+              label={translate("recipeStudio.page.temperature")}
               htmlFor={tempId}
-              hint="Higher values make responses more varied."
+              hint={translate("recipeStudio.page.higher_values_make_responses_more_varied")}
             />
             <Input
               id={tempId}
@@ -222,7 +223,7 @@ export function ModelConfigDialog({
             <FieldLabel
               label="Top-p"
               htmlFor={topPId}
-              hint="Use this to limit how broad token selection can be."
+              hint={translate("recipeStudio.page.use_this_to_limit_how_broad_token_selection_can_be")}
             />
             <Input
               id={topPId}
@@ -235,9 +236,9 @@ export function ModelConfigDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Max tokens"
+              label={translate("recipeStudio.page.max_tokens")}
               htmlFor={maxTokensId}
-              hint="Maximum length of the model response."
+              hint={translate("recipeStudio.page.maximum_length_of_the_model_response")}
             />
             <Input
               id={maxTokensId}
@@ -250,9 +251,9 @@ export function ModelConfigDialog({
           </div>
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Timeout (seconds)"
+              label={translate("recipeStudio.page.timeout_seconds")}
               htmlFor={timeoutId}
-              hint="How long to wait before a request is treated as failed."
+              hint={translate("recipeStudio.page.how_long_to_wait_before_a_request_is_treated_as_failed")}
             />
             <Input
               id={timeoutId}
@@ -268,16 +269,16 @@ export function ModelConfigDialog({
       <Collapsible open={optionalOpen} onOpenChange={setOptionalOpen}>
         <CollapsibleTrigger asChild={true}>
           <CollapsibleSectionTriggerButton
-            label="Advanced request fields"
+            label={translate("recipeStudio.page.advanced_request_fields")}
             open={optionalOpen}
           />
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-3 space-y-4">
           <div className="grid gap-1.5">
             <FieldLabel
-              label="Advanced request fields (JSON)"
+              label={translate("recipeStudio.page.advanced_request_fields_json")}
               htmlFor={extraBodyId}
-              hint="Extra request fields to send with every call."
+              hint={translate("recipeStudio.page.extra_request_fields_to_send_with_every_call")}
             />
             <Textarea
               id={extraBodyId}

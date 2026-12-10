@@ -23,6 +23,7 @@ import {
 import type { IconSvgElement } from "@hugeicons/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Capability, CapabilityKey } from "../lib/model-capabilities";
+import { translate } from "@/i18n";
 
 // Reasoning draws the composer's thinking bulb instead (CapabilityGlyph).
 const CAPABILITY_ICON: Record<
@@ -126,7 +127,7 @@ export function AccessGlyphs({
       {isPrivate && (
         <AccessGlyph
           icon={LockKeyIcon}
-          label="Private"
+          label={translate("hub.page.private")}
           tooltip={tooltip}
           className="text-muted-foreground/70"
         />
@@ -134,7 +135,7 @@ export function AccessGlyphs({
       {gatedAccess && (
         <AccessGlyph
           icon={LockKeyIcon}
-          label="Gated"
+          label={translate("hub.page.gated")}
           tooltip={tooltip}
           className="text-amber-600 dark:text-amber-400"
         />

@@ -75,6 +75,7 @@ import {
   type ModelsCatalogState,
 } from "./catalog/models-catalog";
 import { ModelsHeader } from "./catalog/models-header";
+import { translate } from "@/i18n";
 import {
   type AllModelsView,
   HubListHeader,
@@ -2233,7 +2234,7 @@ export function ModelsPage() {
   const downloadedHeader = useMemo(() => {
     return (
       <HubListHeader
-        title="On device"
+        title={translate("hub.page.on_device")}
         count={filteredCachedRows.length + filteredLocalRows.length}
         view={allModelsView}
         onViewChange={setAllModelsView}

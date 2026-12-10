@@ -64,6 +64,7 @@ import {
   ResultCard,
   ResultSplitRow,
 } from "./models-table";
+import { translate } from "@/i18n";
 
 export function InventoryWarningRow({
   isDataset,
@@ -437,7 +438,7 @@ export function DownloadedList({
       return (
         <EmptyState
           icon={Search01Icon}
-          title="No matching models on device"
+          title={translate("hub.page.no_matching_models_on_device")}
           body="No downloaded or local model matches the selected type filter."
           action={
             onClearFilters && (

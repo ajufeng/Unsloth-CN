@@ -12,6 +12,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import type { TransportConflictInfo } from "@/features/hub/download-manager";
+import { translate } from "@/i18n";
 
 export type { TransportConflictInfo } from "@/features/hub/download-manager";
 
@@ -61,7 +62,7 @@ export function TransportConflictDialog({
     >
       <AlertDialogContent className="sm:!max-w-[calc(22rem*var(--ui-space-scale,1))]">
         <AlertDialogHeader>
-          <AlertDialogTitle>Different transport mode</AlertDialogTitle>
+          <AlertDialogTitle>{translate("hub.page.different_transport_mode")}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="!flex !flex-col gap-2 sm:!flex-col sm:!justify-stretch">

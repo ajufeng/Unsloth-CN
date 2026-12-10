@@ -13,6 +13,7 @@ import {
 } from "@/features/hub/download-manager";
 import { cn } from "@/lib/utils";
 import { useEffect, useId } from "react";
+import { translate } from "@/i18n";
 
 const OPTIONS: { value: "auto" | "http" | "xet"; label: string; hint: string }[] =
   [
@@ -52,7 +53,7 @@ export function TransportToggle() {
 
   return (
     <fieldset
-      aria-label="Download transport"
+      aria-label={translate("hub.page.download_transport")}
       className="hub-tag-soft isolate m-0 inline-flex h-[calc(26px*var(--ui-space-scale,1))] min-w-0 items-center gap-0.5 rounded-full border-0 p-0.5 text-ui-11"
     >
       {OPTIONS.map((opt) => {

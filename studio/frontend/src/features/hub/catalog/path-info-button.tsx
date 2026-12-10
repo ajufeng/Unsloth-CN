@@ -12,6 +12,7 @@ import { Copy01Icon } from "@/lib/copy-icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { MouseEvent } from "react";
 import { useCopyFeedback } from "../hooks/use-copy-feedback";
+import { translate } from "@/i18n";
 
 export function PathInfoButton({
   path,
@@ -33,7 +34,7 @@ export function PathInfoButton({
       <TooltipTrigger asChild={true}>
         <button
           type="button"
-          aria-label="Copy on-device path"
+          aria-label={translate("hub.page.copy_on_device_path")}
           onClick={handleCopy}
           className={cn(
             "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/dl:opacity-100",

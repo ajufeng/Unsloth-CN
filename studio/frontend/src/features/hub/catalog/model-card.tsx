@@ -23,6 +23,7 @@ import {
 } from "./models-catalog-rows";
 import { OwnerAvatar, useAvatarImageUrl } from "./owner-avatar";
 import { AccessGlyphs, CapabilityPill } from "./shared";
+import { translate } from "@/i18n";
 
 export const MODEL_CARD_WIDTH_PX = 224;
 export const MODEL_CARD_HEIGHT_PX = 128;
@@ -305,7 +306,7 @@ export const ModelCard = memo(function ModelCard({
             <span className="truncate">{row.owner}</span>
             {row.owner.toLowerCase() === "unsloth" && (
               <span
-                aria-label="Verified Unsloth"
+                aria-label={translate("hub.page.verified_unsloth")}
                 className="hub-verified-badge size-3.5 shrink-0 text-verified"
               />
             )}
@@ -319,14 +320,14 @@ export const ModelCard = memo(function ModelCard({
           {partial && !downloading && (
             <span
               role="img"
-              aria-label="Partial download"
+              aria-label={translate("hub.page.partial_download")}
               className="inline-block size-[calc(5px*var(--ui-space-scale,1))] rounded-full bg-status-warning"
             />
           )}
           {partial && downloading && (
             <span
               role="img"
-              aria-label="Downloading"
+              aria-label={translate("hub.page.downloading")}
               className={cn(
                 "inline-block size-[calc(5px*var(--ui-space-scale,1))] rounded-full",
                 DOWNLOADING_DOT_CLASS,
@@ -336,14 +337,14 @@ export const ModelCard = memo(function ModelCard({
           {unsupported && (
             <span
               role="img"
-              aria-label="May not be supported yet"
+              aria-label={translate("hub.page.may_not_be_supported_yet")}
               className="inline-block size-[calc(5px*var(--ui-space-scale,1))] rounded-full bg-status-danger"
             />
           )}
           {onDevice && (
             <span
               role="img"
-              aria-label="On device"
+              aria-label={translate("hub.page.on_device")}
               className="inline-block size-[calc(5px*var(--ui-space-scale,1))] rounded-full bg-status-success"
             />
           )}

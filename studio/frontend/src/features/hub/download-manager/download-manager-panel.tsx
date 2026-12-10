@@ -45,6 +45,7 @@ import { assetLabel } from "./required-assets";
 import { queuedStagedEntries, useStagedDownloadQueues } from "./staged-download-queue";
 import { isTrainingDownloadVariant } from "./training-downloads";
 import { useTrainingDownloads } from "./use-training-downloads";
+import { translate } from "@/i18n";
 
 type RowSubject = Pick<
   ManagedDownload,
@@ -143,7 +144,7 @@ function RowTitle({ job }: { job: RowSubject }) {
 
 function RowDetail({ job }: { job: RowSubject }) {
   if (isTrainingDownloadVariant(job.variant)) {
-    return <div className="text-ui-10p5 text-muted-foreground">Current files; additional model files may follow.</div>;
+    return <div className="text-ui-10p5 text-muted-foreground">{translate("hub.page.current_files_additional_model_files_may_follow")}</div>;
   }
   return job.presentation ? (
     <div className="truncate text-ui-10p5 text-muted-foreground">
@@ -157,7 +158,7 @@ function RowDetail({ job }: { job: RowSubject }) {
 }
 
 function StartingLine() {
-  return <div className="text-ui-11 text-muted-foreground">Starting…</div>;
+  return <div className="text-ui-11 text-muted-foreground">{translate("hub.page.starting")}</div>;
 }
 
 function PendingStartRow({ start }: { start: PendingStart }) {
@@ -174,10 +175,10 @@ function PendingStartRow({ start }: { start: PendingStart }) {
 
 function StatusLine({ job }: { job: ManagedDownload }) {
   if (job.state === "complete") {
-    return <span className="text-status-success">Downloaded</span>;
+    return <span className="text-status-success">{translate("hub.page.downloaded")}</span>;
   }
   if (job.state === "cancelled") {
-    return <span>Cancelled. Partial files kept.</span>;
+    return <span>{translate("hub.page.cancelled_partial_files_kept")}</span>;
   }
   if (job.state === "error") {
     return (
@@ -185,7 +186,7 @@ function StatusLine({ job }: { job: ManagedDownload }) {
     );
   }
   if (job.state === "cancelling") {
-    return <span>Cancelling…</span>;
+    return <span>{translate("hub.page.cancelling")}</span>;
   }
   if (job.error) {
     return <span className="text-status-warning">{job.error}</span>;
@@ -237,7 +238,7 @@ function DownloadRow({
             <TooltipTrigger asChild={true}>
               <button
                 type="button"
-                aria-label="Retry download"
+                aria-label={translate("hub.page.retry_download")}
                 onClick={() => void retryDownload(job)}
                 className={cn(
                   "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors",
@@ -296,7 +297,7 @@ function DownloadRow({
       ) : null}
       {!starting && job.details?.length ? (
         <details className="text-ui-11">
-          <summary>Installation details</summary>
+          <summary>{translate("hub.page.installation_details")}</summary>
           <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all">
             {job.details.join("\n")}
           </pre>
@@ -396,7 +397,7 @@ export function DownloadManagerPanel({
             </span>
             <button
               type="button"
-              aria-label="Collapse downloads"
+              aria-label={translate("hub.page.collapse_downloads")}
               onClick={() => setCollapsed(true)}
               className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--foreground)_calc(6%*var(--contrast-wash-gain,1)),transparent)] hover:text-foreground dark:hover:bg-[rgb(255_255_255_/_calc(0.06*var(--contrast-wash-gain,1)))]"
             >

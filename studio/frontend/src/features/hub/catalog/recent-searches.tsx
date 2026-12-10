@@ -3,6 +3,7 @@
 
 import { Cancel01Icon, Clock01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { translate } from "@/i18n";
 
 /** Suppresses its own mousedown so clicks do not blur the input and close the panel. */
 export function RecentSearches({
@@ -25,7 +26,7 @@ export function RecentSearches({
     <div
       className="hub-recent-panel menu-soft-surface dropdown-surface absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-lg p-1"
       style={top === undefined ? undefined : { top }}
-      aria-label="Recent searches"
+      aria-label={translate("hub.page.recent_searches")}
       onMouseDown={(event) => event.preventDefault()}
     >
       <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5 pt-1">

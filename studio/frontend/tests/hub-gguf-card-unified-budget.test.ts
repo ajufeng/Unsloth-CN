@@ -117,7 +117,10 @@ function loadCard(
       "@/components/ui/spinner": anyExport,
       "@/components/ui/tooltip": anyExport,
       "@/config/env": anyExport,
-      "@/i18n": { useT: () => (key: string) => key },
+      "@/i18n": {
+      useT: () => (key: string) => key,
+      translate: (key: string) => key,
+    },
       "@/features/chat": anyExport,
       "@/features/model-picker": anyExport,
       "@/lib/chevron-icons": anyExport,

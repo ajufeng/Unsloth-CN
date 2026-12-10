@@ -21,6 +21,7 @@ import {
 import { useHfTokenStore } from "@/features/hub/stores/hf-token-store";
 import { toast } from "@/lib/toast";
 import { useCallback, useEffect, useState } from "react";
+import { translate } from "@/i18n";
 
 /** Remove companion assets (shared encoders, VAE) no installed model still needs. Every row
  *  is opt-in and removal uses the normal delete endpoint and its shared-asset guard. */
@@ -108,7 +109,7 @@ export function FreeUpSpaceDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[calc(520px*var(--ui-space-scale,1))]">
         <DialogHeader>
-          <DialogTitle>Free up space</DialogTitle>
+          <DialogTitle>{translate("hub.page.free_up_space")}</DialogTitle>
           <DialogDescription>
             Shared model assets, such as text encoders, VAE and tokenizers, that no installed
             model needs any more. Anything still in use by a model on this device is not listed

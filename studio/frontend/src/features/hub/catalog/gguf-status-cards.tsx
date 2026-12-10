@@ -15,6 +15,7 @@ import {
   DownloadCard,
 } from "./download-card";
 import { downloadStopMode } from "./use-download-card-state";
+import { translate } from "@/i18n";
 
 export function GgufDownloadStatusCard({
   job,
@@ -44,7 +45,7 @@ export function GgufDownloadStatusCard({
             )}
           >
             {loading && <Spinner className="size-3.5 shrink-0" />}
-            {partial && <DotTag tone="warning" label="Partial" />}
+            {partial && <DotTag tone="warning" label={translate("hub.page.partial")} />}
             <span className="truncate">{message}</span>
           </span>
         </div>
@@ -95,7 +96,7 @@ export function GgufDownloadingFallbackCard({
         <div className="relative flex h-9 min-w-0 flex-1 items-center pl-3 pr-2">
           <span className="flex min-w-0 items-center gap-2 text-ui-12p5 text-muted-foreground">
             {progress.variant && <DotTag tone="gguf" label={progress.variant} />}
-            <span className="truncate">Downloading…</span>
+            <span className="truncate">{translate("hub.page.downloading_ellipsis")}</span>
           </span>
         </div>
         <CardDivider />

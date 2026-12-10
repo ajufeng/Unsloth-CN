@@ -78,6 +78,7 @@ import { DatasetDownloadSection } from "./dataset-download-section";
 import { DownloadSection } from "./download-section";
 import { LocalDatasetCard } from "./local-dataset-card";
 import { LocalOnDeviceCard } from "./local-on-device-card";
+import { translate } from "@/i18n";
 import { modelDownloadState } from "./model-download-state";
 import { ModelReadme } from "./model-readme";
 import { OwnerAvatar } from "./owner-avatar";
@@ -111,7 +112,7 @@ export function ViewRepositoryButton({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View repository"
+            aria-label={translate("hub.page.view_repository")}
             className={cn(baseClass, "hover:bg-muted hover:text-foreground")}
             onClick={(event) => {
               event.stopPropagation();
@@ -124,7 +125,7 @@ export function ViewRepositoryButton({
           </a>
         ) : (
           <span
-            aria-label="View repository unavailable offline"
+            aria-label={translate("hub.page.view_repository_unavailable_offline")}
             aria-disabled="true"
             className={cn(baseClass, "cursor-not-allowed opacity-45")}
           >
@@ -153,7 +154,7 @@ export function CopyRepoButton({ repoId }: { repoId: string }) {
       <TooltipTrigger asChild={true}>
         <button
           type="button"
-          aria-label="Copy repository ID"
+          aria-label={translate("hub.page.copy_repository_id")}
           onClick={handleCopy}
           className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
@@ -253,7 +254,7 @@ export function BaseModelSearchChip({
         strokeWidth={1.75}
         className="size-3.5 shrink-0 text-muted-foreground"
       />
-      <span className="shrink-0 text-muted-foreground">Base</span>
+      <span className="shrink-0 text-muted-foreground">{translate("hub.page.base")}</span>
       <span className="min-w-0 truncate font-medium text-foreground">
         {baseModel}
       </span>
@@ -344,7 +345,7 @@ function ModelStatusChips({
         <Tooltip>
           <TooltipTrigger asChild={true}>
             <span tabIndex={0} className="inline-flex outline-none">
-              <StatusChip tone="danger" label="May not be supported" />
+              <StatusChip tone="danger" label={translate("hub.page.may_not_be_supported")} />
             </span>
           </TooltipTrigger>
           <TooltipContent
@@ -368,7 +369,7 @@ function ModelStatusChips({
         <Tooltip>
           <TooltipTrigger asChild={true}>
             <span tabIndex={0} className="inline-flex outline-none">
-              <StatusChip tone="warning" label="Requires vLLM" />
+              <StatusChip tone="warning" label={translate("hub.page.requires_vllm")} />
             </span>
           </TooltipTrigger>
           <TooltipContent
@@ -391,7 +392,7 @@ function ModelStatusChips({
         <Tooltip>
           <TooltipTrigger asChild={true}>
             <span tabIndex={0} className="inline-flex outline-none">
-              <StatusChip tone="warning" label="GGUF-only device" />
+              <StatusChip tone="warning" label={translate("hub.page.gguf_only_device")} />
             </span>
           </TooltipTrigger>
           <TooltipContent
@@ -411,7 +412,7 @@ function ModelStatusChips({
         <Tooltip>
           <TooltipTrigger asChild={true}>
             <span tabIndex={0} className="inline-flex outline-none">
-              <StatusChip tone="warning" label="FP8 may run via dequant" />
+              <StatusChip tone="warning" label={translate("hub.page.fp8_may_run_via_dequant")} />
             </span>
           </TooltipTrigger>
           <TooltipContent
@@ -704,7 +705,7 @@ export const ModelInspector = memo(function ModelInspector({
               <span className="truncate">{model.owner}</span>
               {model.owner.toLowerCase() === "unsloth" && (
                 <span
-                  aria-label="Verified Unsloth"
+                  aria-label={translate("hub.page.verified_unsloth")}
                   className="hub-verified-badge size-[calc(18px*var(--ui-space-scale,1))] shrink-0 text-verified"
                 />
               )}
@@ -733,8 +734,8 @@ export const ModelInspector = memo(function ModelInspector({
               {taskLabel}
             </span>
           )}
-          {model.private && <AccessChip label="Private" />}
-          {gatedAccess && <AccessChip label="Gated" />}
+          {model.private && <AccessChip label={translate("hub.page.private")} />}
+          {gatedAccess && <AccessChip label={translate("hub.page.gated")} />}
           {model.capabilities.map((capability) => (
             <CapabilityPill key={capability.key} capability={capability} />
           ))}
@@ -859,16 +860,16 @@ export const ModelInspector = memo(function ModelInspector({
           </p>
         )}
         <StatGrid>
-          <StatRow label="Updated" value={updatedLabel} icon={Calendar03Icon} />
+          <StatRow label={translate("hub.page.updated")} value={updatedLabel} icon={Calendar03Icon} />
           {createdLabel && (
             <StatRow
-              label="Created"
+              label={translate("hub.page.created")}
               value={createdLabel}
               icon={CalendarAdd01Icon}
             />
           )}
           <StatRow
-            label="Downloads"
+            label={translate("hub.page.downloads")}
             tooltip={downloadsTooltip}
             value={
               model.downloads !== undefined
@@ -878,32 +879,32 @@ export const ModelInspector = memo(function ModelInspector({
             icon={Download01Icon}
           />
           <StatRow
-            label="Likes"
+            label={translate("hub.page.likes")}
             value={
               model.likes !== undefined ? formatCompact(model.likes) : "N/A"
             }
             icon={FavouriteIcon}
           />
           {!isDataset && (
-            <StatRow label="Parameters" value={paramsLabel} icon={CpuIcon} />
+            <StatRow label={translate("hub.page.parameters")} value={paramsLabel} icon={CpuIcon} />
           )}
           {libraryLabel && (
             <StatRow
-              label="Library"
+              label={translate("hub.page.library")}
               value={libraryLabel}
               icon={LibrariesIcon}
             />
           )}
           {isDataset && datasetSize?.numRows != null && (
             <StatRow
-              label="Rows"
+              label={translate("hub.page.rows")}
               value={formatCompact(datasetSize.numRows)}
               icon={Database02Icon}
             />
           )}
           {isDataset && datasetSizeBytes != null && (
             <StatRow
-              label="Size"
+              label={translate("hub.page.size")}
               value={formatBytes(datasetSizeBytes)}
               icon={PackageIcon}
             />
@@ -912,14 +913,14 @@ export const ModelInspector = memo(function ModelInspector({
             datasetSize?.numSplits != null &&
             datasetSize.numSplits > 0 && (
               <StatRow
-                label="Splits"
+                label={translate("hub.page.splits")}
                 value={String(datasetSize.numSplits)}
                 icon={LayersLogoIcon}
               />
             )}
           {languages.length > 0 && (
             <StatRow
-              label="Languages"
+              label={translate("hub.page.languages")}
               value={
                 languages.length > 3
                   ? `${languages.slice(0, 3).join(", ")} +${languages.length - 3}`
@@ -928,7 +929,7 @@ export const ModelInspector = memo(function ModelInspector({
               icon={InternetIcon}
             />
           )}
-          <StatRow label="License" value={licenseLabel} icon={LicenseIcon} />
+          <StatRow label={translate("hub.page.license")} value={licenseLabel} icon={LicenseIcon} />
         </StatGrid>
         <ModelStatusChips
           isDataset={isDataset}

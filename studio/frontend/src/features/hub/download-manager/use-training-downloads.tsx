@@ -29,6 +29,7 @@ import {
   TrainingDownloadDiscovery,
 } from "./training-downloads";
 import { startVisibilityPoll } from "./visibility-poll";
+import { translate } from "@/i18n";
 
 const VISIBLE_DISCOVERY_INTERVAL_MS = 1_500;
 
@@ -69,7 +70,7 @@ export function useTrainingDownloads(enabled: boolean): void {
                     ? `Downloading ${job.repoId.split("/").at(-1)}…`
                     : `Preparing ${job.repoId.split("/").at(-1)} download…`
               }
-              message="Preparing model files for training…"
+              message={translate("hub.page.preparing_model_files_for_training")}
               progressPercent={known ? job.fraction * 100 : null}
               progressLabel={
                 known

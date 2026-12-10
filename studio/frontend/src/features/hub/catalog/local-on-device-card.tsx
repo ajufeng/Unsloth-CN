@@ -75,6 +75,7 @@ import { PathInfoButton } from "./path-info-button";
 import { TransportConflictDialog } from "./transport-conflict-dialog";
 import { useCardDelete } from "./use-card-delete";
 import { useGgufVariantFetchState } from "./use-gguf-variant-fetch-state";
+import { translate } from "@/i18n";
 import {
   classifyGgufVariantFit,
   ggufVariantLookupTableBytes,
@@ -652,7 +653,7 @@ export function LocalOnDeviceCard({
               </Popover>
             ) : (
               <span className="flex min-w-0 items-center gap-1.5 text-ui-12 text-muted-foreground">
-                <DotTag tone="success" label="On device" />
+                <DotTag tone="success" label={translate("hub.page.on_device")} />
                 <DotTag tone={formatTone} label={formatLabel} />
                 {needsVariantSelection && (
                   <Popover
@@ -871,7 +872,7 @@ export function LocalOnDeviceCard({
         title={`Update ${repoId}?`}
         updating={false}
         onConfirm={handleConfirmUpdate}
-        description="Re-download the latest version of this model from Hugging Face. Progress shows in the Downloads panel."
+        description={translate("hub.page.re_download_the_latest_version_of_this_model_from_hugging_face_progress_shows_in_the_downloads_panel")}
       />
       <TransportConflictDialog
         conflict={updateTransportConflict}

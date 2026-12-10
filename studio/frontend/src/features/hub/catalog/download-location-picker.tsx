@@ -21,6 +21,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
 import { setDownloadDir, useDownloadDir } from "../download-manager";
 import { useScanFolders } from "../inventory/scan-folders-store";
+import { translate } from "@/i18n";
 
 const MODELS_FOLDER = "";
 const PATH_SEPARATORS = /[\\/]+/;
@@ -86,7 +87,7 @@ export function DownloadLocationPicker() {
           align="end"
           className="max-w-[calc(360px*var(--ui-space-scale,1))]"
         >
-          <DropdownMenuLabel>Download to</DropdownMenuLabel>
+          <DropdownMenuLabel>{translate("hub.page.download_to")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={dir ?? MODELS_FOLDER}
             onValueChange={(value) => setDownloadDir(value || null)}
@@ -115,8 +116,8 @@ export function DownloadLocationPicker() {
         onOpenChange={setBrowserOpen}
         onSelect={(path) => setDownloadDir(path)}
         initialPath={dir ?? undefined}
-        title="Choose download folder"
-        confirmLabel="Download here"
+        title={translate("hub.page.choose_download_folder")}
+        confirmLabel={translate("hub.page.download_here")}
         showModelHints={false}
       />
     </>

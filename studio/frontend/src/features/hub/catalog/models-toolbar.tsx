@@ -50,6 +50,7 @@ import {
 } from "./model-search-filters";
 import type { InventorySort } from "./models-table";
 import { RecentSearches } from "./recent-searches";
+import { translate } from "@/i18n";
 
 // Includes the "Fine-tune ready" pseudo-option, which opens a channel rather than filtering.
 type FormatMenuValue = ModelFormatFilter | "finetune";
@@ -311,7 +312,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
           mobile ? "gap-4 border-b border-border" : "hub-tab-toggle h-9 rounded-full",
         )}
         role="radiogroup"
-        aria-label="View"
+        aria-label={translate("hub.page.view")}
       >
         <button
           type="button"
@@ -400,7 +401,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
         {query ? (
           <button
             type="button"
-            aria-label="Clear search"
+            aria-label={translate("hub.page.clear_search")}
             // Keep focus on the input so clearing reveals recent searches.
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onQueryChange("")}
@@ -462,7 +463,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
                 <button
                   type="button"
                   onClick={onManageLocalFolders}
-                  aria-label="Model folders"
+                  aria-label={translate("hub.page.model_folders")}
                   className={cn(
                     triggerBase,
                     "field-filter relative inline-flex size-9 shrink-0 items-center justify-center rounded-full p-0 max-md:size-11 max-md:rounded-xl",
@@ -488,7 +489,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
                   type="button"
                   onClick={onFreeUpSpace}
                   data-testid="free-up-space-trigger"
-                  aria-label="Free up space"
+                  aria-label={translate("hub.page.free_up_space")}
                   className={cn(
                     triggerBase,
                     "field-filter relative inline-flex size-9 shrink-0 items-center justify-center rounded-full p-0 max-md:size-11 max-md:rounded-xl",
@@ -518,7 +519,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
                   onFormatFilterChange(value);
                 }
               }}
-              ariaLabel="Format filter"
+              ariaLabel={translate("hub.page.format_filter")}
               className={cn(
                 triggerBase,
                 "w-[calc(160px*var(--ui-space-scale,1))] max-md:h-11 max-md:min-w-0 max-md:flex-1 max-md:gap-1 max-md:px-2.5",
@@ -531,7 +532,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
               value={inventorySort}
               options={INVENTORY_SORT_OPTIONS}
               onValueChange={onInventorySortChange}
-              ariaLabel="Sort on-device models"
+              ariaLabel={translate("hub.page.sort_on_device_models")}
               className={cn(
                 triggerBase,
                 "w-[calc(160px*var(--ui-space-scale,1))] max-md:h-11 max-md:min-w-0 max-md:flex-1 max-md:gap-1 max-md:px-2.5",
@@ -558,7 +559,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
               value={sortBy}
               options={sortOptions}
               onValueChange={onSortChange}
-              ariaLabel="Sort models"
+              ariaLabel={translate("hub.page.sort_models")}
               className={cn(
                 triggerBase,
                 "w-[calc(160px*var(--ui-space-scale,1))] max-md:h-11 max-md:min-w-0 max-md:flex-1 max-md:gap-1 max-md:px-2.5",

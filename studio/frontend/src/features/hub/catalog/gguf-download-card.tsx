@@ -24,7 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { usePlatformStore } from "@/config/env";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { getCachedModelPath, revealCachedModel } from "@/features/chat";
 import {
   formatFootprintBytes,
@@ -344,7 +344,7 @@ function CompanionsPendingTag({
         <span className="inline-flex">
           <DotTag
             tone="warning"
-            label="Partial"
+            label={translate("hub.page.partial")}
             className={compact ? "max-sm:border-0 max-sm:px-0" : undefined}
             labelClassName={compact ? "max-sm:sr-only" : undefined}
           />
@@ -510,7 +510,7 @@ export function QuantOptionsMenu({
             strokeWidth={1.75}
             className="size-icon"
           />
-          <span>Copy identifier</span>
+          <span>{translate("hub.page.copy_identifier")}</span>
         </DropdownMenuItem>
         {downloaded && (
           <DropdownMenuItem
@@ -524,7 +524,7 @@ export function QuantOptionsMenu({
               strokeWidth={1.75}
               className="size-icon"
             />
-            <span>Copy path</span>
+            <span>{translate("hub.page.copy_path")}</span>
           </DropdownMenuItem>
         )}
         {canDelete && (
@@ -542,7 +542,7 @@ export function QuantOptionsMenu({
                 strokeWidth={1.75}
                 className="size-icon"
               />
-              <span>Delete</span>
+              <span>{translate("hub.page.delete")}</span>
             </DropdownMenuItem>
           </>
         )}
@@ -624,7 +624,7 @@ const GgufVariantMenuRow = memo(function GgufVariantMenuRow({
             companionBytes={item.footprint?.companionBytes ?? 0}
           />
         ) : (
-          item.downloaded && <DotTag tone="success" label="On device" />
+          item.downloaded && <DotTag tone="success" label={translate("hub.page.on_device")} />
         )}
         {!item.downloaded && item.partial && (
           <Tooltip>
@@ -1107,7 +1107,7 @@ export function GgufDownloadCard({
       <GgufDownloadStatusCard
         job={job}
         loading={true}
-        message="Loading available quantizations…"
+        message={translate("hub.page.loading_available_quantizations")}
       />
     );
   }
@@ -1119,7 +1119,7 @@ export function GgufDownloadCard({
           job={job}
           tone="muted"
           partial={true}
-          message="Partial download present. Couldn't load quantizations."
+          message={translate("hub.page.partial_download_present_couldn_t_load_quantizations")}
           actionLabel="Reload"
           onAction={() => void refresh()}
         />
@@ -1147,7 +1147,7 @@ export function GgufDownloadCard({
               onOpenChange={(o) => {
                 if (!o && !deleting) setDeleteTarget(null);
               }}
-              title="Delete quantization?"
+              title={translate("hub.page.delete_quantization")}
               deleting={deleting}
               blocked={(deleteImpact?.blocked_by.length ?? 0) > 0}
               onConfirm={() => void runDelete()}
@@ -1167,7 +1167,7 @@ export function GgufDownloadCard({
               onOpenChange={(o) => {
                 if (!o) setUpdateTarget(null);
               }}
-              title="Update quantization?"
+              title={translate("hub.page.update_quantization")}
               updating={false}
               onConfirm={handleConfirmUpdate}
               description={
@@ -1223,7 +1223,7 @@ export function GgufDownloadCard({
                     // Dot only on phones.
                     <DotTag
                       tone="success"
-                      label="On device"
+                      label={translate("hub.page.on_device")}
                       className="max-sm:border-0 max-sm:px-0"
                       labelClassName="max-sm:sr-only"
                     />
@@ -1405,7 +1405,7 @@ export function GgufDownloadCard({
           </button>
         )}
 
-        {hubPlan && <span className="px-3 text-ui-12 text-muted-foreground">Downloading…</span>}
+        {hubPlan && <span className="px-3 text-ui-12 text-muted-foreground">{translate("hub.page.downloading_ellipsis")}</span>}
         {showRunAction && onRun && selected && (
           <ModelRunActionButton
             label={`Configure and run ${repoId} ${selectedLabel ?? selected.quant}`}

@@ -23,6 +23,7 @@ import {
 } from "./download-card";
 import { useCardDelete } from "./use-card-delete";
 import { useDownloadCardState } from "./use-download-card-state";
+import { translate } from "@/i18n";
 
 export function DatasetDownloadSection({
   repoId,
@@ -106,7 +107,7 @@ export function DatasetDownloadSection({
           onOpenChange={(o) => {
             if (!o && !deleting) setDeleteOpen(false);
           }}
-          title="Delete cached dataset?"
+          title={translate("hub.page.delete_cached_dataset")}
           deleting={deleting}
           onConfirm={() => void runDelete()}
           description={
@@ -125,12 +126,12 @@ export function DatasetDownloadSection({
     >
       <div className="relative flex h-9 min-w-0 flex-1 items-center pl-3 pr-2">
         <span className="flex items-center gap-1.5 text-ui-12 text-muted-foreground">
-          {isDownloaded && <DotTag tone="success" label="On device" />}
+          {isDownloaded && <DotTag tone="success" label={translate("hub.page.on_device")} />}
           {!isDownloaded && isPartial && !downloading && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="inline-flex">
-                  <DotTag tone="warning" label="Partial" />
+                  <DotTag tone="warning" label={translate("hub.page.partial")} />
                 </span>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

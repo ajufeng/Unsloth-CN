@@ -56,6 +56,7 @@ import { FolderAddIcon, FolderExportIcon, FolderOpenIcon, FolderSearchIcon } fro
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { setDownloadDir, useDownloadDir } from "../download-manager";
+import { translate } from "@/i18n";
 
 type Pending = "add" | `remove:${number}` | `recursive:${number}` | null;
 
@@ -293,7 +294,7 @@ export function OnDeviceFoldersDialog({
           overlayClassName="bg-black/20 backdrop-blur-none"
         >
           <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4">
-            <DialogTitle className="text-ui-15">Model folders</DialogTitle>
+            <DialogTitle className="text-ui-15">{translate("hub.page.model_folders")}</DialogTitle>
             <DialogDescription className="text-ui-12 text-muted-foreground">
               Unsloth lists models from your Models folder and from any custom
               folders you add. Nothing is moved or copied.
@@ -323,7 +324,7 @@ export function OnDeviceFoldersDialog({
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <Input
                   readOnly={true}
-                  aria-label="Models folder"
+                  aria-label={translate("hub.page.models_folder")}
                   value={
                     downloadCache?.cacheHome ??
                     (downloadCacheLoaded ? "Unavailable" : "Loading...")
@@ -421,7 +422,7 @@ export function OnDeviceFoldersDialog({
                     <TooltipTrigger asChild={true}>
                       <button
                         type="button"
-                        aria-label="What can a custom folder hold?"
+                        aria-label={translate("hub.page.what_can_a_custom_folder_hold")}
                         className="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         <HugeiconsIcon
@@ -446,7 +447,7 @@ export function OnDeviceFoldersDialog({
                   <TooltipTrigger asChild={true}>
                     <button
                       type="button"
-                      aria-label="Refresh folders"
+                      aria-label={translate("hub.page.refresh_folders")}
                       onClick={() =>
                         void refreshScanFolders().catch(() => undefined)
                       }
@@ -480,12 +481,12 @@ export function OnDeviceFoldersDialog({
                       setPath(event.target.value);
                       if (inputError) setInputError(null);
                     }}
-                    aria-label="Folder path"
+                    aria-label={translate("hub.page.folder_path")}
                     aria-invalid={inputError ? true : undefined}
                     aria-describedby={
                       inputError ? "custom-folder-error" : undefined
                     }
-                    placeholder="Paste a folder path"
+                    placeholder={translate("hub.page.paste_a_folder_path")}
                     spellCheck={false}
                     autoComplete="off"
                     className="field-soft h-control min-w-0 flex-1 rounded-full px-3 font-mono text-ui-12 placeholder:font-sans"
@@ -593,8 +594,8 @@ export function OnDeviceFoldersDialog({
         onOpenChange={setDownloadBrowserOpen}
         onSelect={(selectedPath) => void saveDownloadLocation(selectedPath)}
         initialPath={downloadCache?.cacheHome}
-        title="Choose the Models folder"
-        confirmLabel="Use for new downloads"
+        title={translate("hub.page.choose_the_models_folder")}
+        confirmLabel={translate("hub.page.use_for_new_downloads")}
         showModelHints={false}
       />
     </>
@@ -666,7 +667,7 @@ function FolderRow({
               htmlFor={switchId}
               className="flex cursor-pointer items-center gap-1.5 rounded-full px-1.5 py-1 text-ui-11 text-muted-foreground"
             >
-              <span className="hidden sm:inline">Sub-folders</span>
+              <span className="hidden sm:inline">{translate("hub.page.sub_folders")}</span>
               {toggling ? (
                 <Spinner className="size-3.5" />
               ) : (

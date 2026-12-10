@@ -59,7 +59,7 @@ import { useDebouncedValue, useHfTokenValidation } from "@/hooks";
 import { useFullInstallUpgrade } from "@/hooks/use-full-install-upgrade";
 import { FullInstallDialog } from "@/features/settings";
 import { useHardwareInfo } from "@/hooks/use-hardware-info";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { ChevronDownStandardIcon } from "@/lib/chevron-icons";
 import { cn } from "@/lib/utils";
 import {
@@ -1710,7 +1710,7 @@ export function ExportPage() {
                                     size="xs"
                                     onClick={() => setFullInstallOpen(true)}
                                   >
-                                    Install Training
+                                    {translate("export.page.install_training")}
                                   </Button>
                                 </div>
                               )}

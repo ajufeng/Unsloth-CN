@@ -66,6 +66,7 @@ import { DOWNLOADING_DOT_CLASS } from "./dot-tag";
 import { inventoryPinId } from "./inventory-pin";
 import { OwnerAvatar } from "./owner-avatar";
 import { AccessGlyphs } from "./shared";
+import { translate } from "@/i18n";
 
 const COARSE_POINTER =
   typeof window !== "undefined" &&
@@ -355,9 +356,9 @@ function StatusDot({
 
 function PartialStatusDot({ downloading }: { downloading: boolean }) {
   return downloading ? (
-    <StatusDot tone="downloading" label="Downloading" />
+    <StatusDot tone="downloading" label={translate("hub.page.downloading")} />
   ) : (
-    <StatusDot tone="warning" label="Partial download" />
+    <StatusDot tone="warning" label={translate("hub.page.partial_download")} />
   );
 }
 
@@ -551,13 +552,13 @@ export const DiscoverModelRow = memo(function DiscoverModelRow({
                 />
               )}
               {unsupported && (
-                <StatusDot tone="danger" label="May not be supported yet" />
+                <StatusDot tone="danger" label={translate("hub.page.may_not_be_supported_yet")} />
               )}
               {row.isAvailableOnDevice && row.isPartialOnDevice && (
                 <PartialStatusDot downloading={downloading} />
               )}
               {row.isAvailableOnDevice && !row.isPartialOnDevice && (
-                <StatusDot tone="success" label="On device" />
+                <StatusDot tone="success" label={translate("hub.page.on_device")} />
               )}
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
@@ -576,7 +577,7 @@ export const DiscoverModelRow = memo(function DiscoverModelRow({
               <span className="truncate">{row.owner}</span>
               {row.owner.toLowerCase() === "unsloth" && (
                 <span
-                  aria-label="Verified Unsloth"
+                  aria-label={translate("hub.page.verified_unsloth")}
                   className="hub-verified-badge size-3.5 shrink-0 text-verified"
                 />
               )}
@@ -722,19 +723,19 @@ export const InventoryRow = memo(function InventoryRow({
       {showFormatDot && row.modelFormat === "adapter" && (
         <span
           role="img"
-          aria-label="Adapter"
+          aria-label={translate("hub.page.adapter")}
           className="inline-block size-[calc(5px*var(--ui-space-scale,1))] shrink-0 rounded-full bg-format-adapter"
         />
       )}
       {partialRepoId ? (
         <PartialStatusDot downloading={downloading} />
       ) : row.companionPrefetch ? (
-        <StatusDot tone="asset" label="Shared assets" />
+        <StatusDot tone="asset" label={translate("hub.page.shared_assets")} />
       ) : (
-        <StatusDot tone="success" label="On device" />
+        <StatusDot tone="success" label={translate("hub.page.on_device")} />
       )}
       {unsupported && (
-        <StatusDot tone="danger" label="May not be supported yet" />
+        <StatusDot tone="danger" label={translate("hub.page.may_not_be_supported_yet")} />
       )}
     </>
   );
@@ -745,10 +746,10 @@ export const InventoryRow = memo(function InventoryRow({
         {partialRepoId ? (
           <PartialStatusDot downloading={downloading} />
         ) : row.companionPrefetch ? (
-          <StatusDot tone="asset" label="Shared assets" />
+          <StatusDot tone="asset" label={translate("hub.page.shared_assets")} />
         ) : null}
         {unsupported && (
-          <StatusDot tone="danger" label="May not be supported yet" />
+          <StatusDot tone="danger" label={translate("hub.page.may_not_be_supported_yet")} />
         )}
       </span>
     ) : null;
@@ -758,7 +759,7 @@ export const InventoryRow = memo(function InventoryRow({
       <span className="truncate">{subLabel}</span>
       {subLabel.toLowerCase() === "unsloth" && (
         <span
-          aria-label="Verified Unsloth"
+          aria-label={translate("hub.page.verified_unsloth")}
           className="hub-verified-badge size-3.5 shrink-0 text-verified"
         />
       )}
@@ -923,7 +924,7 @@ export const InventoryRow = memo(function InventoryRow({
                 <span className="truncate">{subLabel}</span>
                 {subLabel.toLowerCase() === "unsloth" && (
                   <span
-                    aria-label="Verified Unsloth"
+                    aria-label={translate("hub.page.verified_unsloth")}
                     className="hub-verified-badge size-3 shrink-0 text-verified"
                   />
                 )}

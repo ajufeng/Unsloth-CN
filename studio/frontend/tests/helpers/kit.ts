@@ -52,7 +52,7 @@ export function englishMessage(key: string): string {
 }
 
 // Namespaces whose components now call t(): their English lives in the bundle.
-const DENORMALIZED = "(?:images|video|audio|export|modelPicker)\\.page\\.\\w+";
+const DENORMALIZED = "(?:images|video|audio|export|modelPicker|hub)\\.page\\.\\w+";
 
 export function withMessageText(source: string): string {
   const text = englishText();
@@ -82,8 +82,10 @@ export function readText(relative: string): string {
   return withMessageText(readFileSync(new URL(`../${relative}`, import.meta.url), "utf8"));
 }
 
-export function readSrcAsync(relative: string): Promise<string> {
-  return readFile(new URL(`../../src/${relative}`, import.meta.url), "utf8");
+export async function readSrcAsync(relative: string): Promise<string> {
+  return withMessageText(
+    await readFile(new URL(`../../src/${relative}`, import.meta.url), "utf8"),
+  );
 }
 
 /** Register vite/tsconfig "bundler" resolution. Call before importing such src modules. */

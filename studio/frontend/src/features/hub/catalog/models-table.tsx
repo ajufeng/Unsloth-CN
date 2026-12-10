@@ -36,6 +36,7 @@ import {
 } from "./models-catalog-rows";
 import { OwnerAvatar } from "./owner-avatar";
 import { AccessGlyphs } from "./shared";
+import { translate } from "@/i18n";
 
 export const RESULT_CARD_HEIGHT_PX = 78;
 export const RESULT_ROW_GAP_PX = 8;
@@ -130,7 +131,7 @@ export function HubListHeader({
           <button
             type="button"
             onClick={onBack}
-            aria-label="Back to feed"
+            aria-label={translate("hub.page.back_to_feed")}
             className="hub-section-chevron -ml-3 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground"
           >
             <HugeiconsIcon
@@ -157,7 +158,7 @@ export function HubListHeader({
             <TooltipTrigger asChild={true}>
               <button
                 type="button"
-                aria-label="Refresh"
+                aria-label={translate("hub.page.refresh")}
                 onClick={onRefresh}
                 className="inline-flex size-7 shrink-0 translate-y-px cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
@@ -180,19 +181,19 @@ export function HubListHeader({
           {onViewChange && (
             <div
               className="hub-tab-toggle relative inline-flex h-8 shrink-0 items-center rounded-full"
-              aria-label="Results layout"
+              aria-label={translate("hub.page.results_layout")}
             >
               <ViewToggleButton
                 pillId={viewPillId}
                 active={view === "two"}
-                label="Two columns"
+                label={translate("hub.page.two_columns")}
                 icon={LayoutTwoColumnIcon}
                 onClick={() => onViewChange("two")}
               />
               <ViewToggleButton
                 pillId={viewPillId}
                 active={view === "split"}
-                label="Split view"
+                label={translate("hub.page.split_view")}
                 icon={ViewSidebarLeftIcon}
                 onClick={() => onViewChange("split")}
               />
@@ -243,28 +244,28 @@ function TitleMarkers({
       {partial && !downloading && (
         <span
           role="img"
-          aria-label="Partial download"
+          aria-label={translate("hub.page.partial_download")}
           className={cn(STATUS_DOT_CLASS, "bg-status-warning")}
         />
       )}
       {partial && downloading && (
         <span
           role="img"
-          aria-label="Downloading"
+          aria-label={translate("hub.page.downloading")}
           className={cn(STATUS_DOT_CLASS, DOWNLOADING_DOT_CLASS)}
         />
       )}
       {unsupported && (
         <span
           role="img"
-          aria-label="May not be supported yet"
+          aria-label={translate("hub.page.may_not_be_supported_yet")}
           className={cn(STATUS_DOT_CLASS, "bg-status-danger")}
         />
       )}
       {onDevice && (
         <span
           role="img"
-          aria-label="On device"
+          aria-label={translate("hub.page.on_device")}
           className={cn(STATUS_DOT_CLASS, "bg-status-success")}
         />
       )}
@@ -278,7 +279,7 @@ function VerifiedOwner({ owner }: { owner: string }) {
       <span className="truncate">{owner}</span>
       {owner.toLowerCase() === "unsloth" && (
         <span
-          aria-label="Verified Unsloth"
+          aria-label={translate("hub.page.verified_unsloth")}
           className="hub-verified-badge size-3.5 shrink-0 text-verified"
         />
       )}

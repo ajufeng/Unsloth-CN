@@ -21,6 +21,7 @@ import {
   formatDownloadBytes,
   type PlannedDownloadEntry,
 } from "./required-assets";
+import { translate } from "@/i18n";
 
 export function RequiredAssetsDownloadDialog({
   entries,
@@ -84,7 +85,7 @@ function DownloadChoice({
   return (
     <AlertDialogContent className="sm:max-w-[calc(490px*var(--ui-space-scale,1))]">
       <AlertDialogHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 text-left sm:group-data-[size=default]/alert-dialog-content:place-items-center">
-        <AlertDialogTitle className="shrink-0">Download model</AlertDialogTitle>
+        <AlertDialogTitle className="shrink-0">{translate("hub.page.download_model")}</AlertDialogTitle>
         <AlertDialogDescription className="min-w-0 text-xs break-words sm:ml-auto sm:text-right">
           {displayName ?? "Choose which files to download."}
         </AlertDialogDescription>
@@ -108,7 +109,7 @@ function DownloadChoice({
         >
           {(checkpoints.length > 0 || checking) && (
             <div className="flex justify-between gap-4">
-              <span>Model files</span>
+              <span>{translate("hub.page.model_files")}</span>
               <span className="tabular-nums">
                 {formatDownloadBytes(downloadBytes(checkpoints))}
               </span>
@@ -163,7 +164,7 @@ function DownloadChoice({
             Required to run · Shared across compatible variants
           </p>
           <div className="flex justify-between border-t pt-4 font-medium">
-            <span>Total download</span>
+            <span>{translate("hub.page.total_download")}</span>
             <span className="tabular-nums">{total}</span>
           </div>
           <p className="text-xs text-muted-foreground">
@@ -172,7 +173,7 @@ function DownloadChoice({
         </div>
       </div>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>{translate("hub.page.cancel")}</AlertDialogCancel>
         <AlertDialogAction
           variant="dark"
           disabled={checking}

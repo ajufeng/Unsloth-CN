@@ -9,6 +9,7 @@ import { formatBytes } from "../lib/format";
 import { useHfTokenStore } from "../stores/hf-token-store";
 import { DotTag } from "./dot-tag";
 import { ModelRunActionButton } from "./download-card";
+import { translate } from "@/i18n";
 
 export function MlxPrecisionCard({
   repoId,
@@ -53,7 +54,7 @@ export function MlxPrecisionCard({
       </div>
       <div
         role="radiogroup"
-        aria-label="Precision"
+        aria-label={translate("hub.page.precision")}
         className="flex flex-col px-1.5 pb-1.5 pt-1"
       >
         {listing.variants.map((v) => (
@@ -72,10 +73,10 @@ export function MlxPrecisionCard({
           >
             <span className="font-medium text-foreground">{v.quant}</span>
             {listing.default_variant === v.quant && (
-              <span>same as the repo root</span>
+              <span>{translate("hub.page.same_as_the_repo_root")}</span>
             )}
             <span className="ml-auto flex items-center gap-2">
-              {v.downloaded && <DotTag tone="success" label="On device" />}
+              {v.downloaded && <DotTag tone="success" label={translate("hub.page.on_device")} />}
               <span className="tabular-nums">{formatBytes(v.size_bytes)}</span>
             </span>
           </button>

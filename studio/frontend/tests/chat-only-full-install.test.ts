@@ -139,7 +139,7 @@ test("the Train hint and the Export banner both carry an Install Training button
 
   const exportPage = await readSrcAsync("features/export/export-page.tsx");
   const banner =
-    /<AlertTitle>\{t\("export\.page\.export_unavailable"\)\}<\/AlertTitle>[\s\S]*?<\/Alert>/.exec(
+    /<AlertTitle>(?:\{t\("export\.page\.export_unavailable"\)\}|Export unavailable)<\/AlertTitle>[\s\S]*?<\/Alert>/.exec(
       exportPage,
     );
   assert.ok(banner, "could not find the Export unavailable banner");

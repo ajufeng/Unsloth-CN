@@ -45,6 +45,7 @@ import {
   isRepoDownloadProgress,
   useDownloadCardState,
 } from "./use-download-card-state";
+import { translate } from "@/i18n";
 
 function formatModelLabel(modelFormat?: ModelInventoryFormat | null): string {
   if (modelFormat === "adapter") return "Adapter";
@@ -253,7 +254,7 @@ export function SafetensorsDownloadCard({
             onOpenChange={(o) => {
               if (!o && !deleting) setDeleteRepoOpen(false);
             }}
-            title="Delete cached model?"
+            title={translate("hub.page.delete_cached_model")}
             deleting={deleting}
             blocked={(deleteImpact?.blocked_by.length ?? 0) > 0}
             onConfirm={() => void runDelete()}
@@ -276,7 +277,7 @@ export function SafetensorsDownloadCard({
           <span className="flex min-w-0 items-center gap-1.5 text-ui-12 text-muted-foreground">
             {checkpoint && (
               <select
-                aria-label="Image checkpoint"
+                aria-label={translate("hub.page.image_checkpoint")}
                 className="min-w-0 truncate rounded bg-background text-foreground"
                 value={checkpoint.filename}
                 disabled={downloading || Boolean(hubPlan) || assets.checking}
@@ -287,15 +288,15 @@ export function SafetensorsDownloadCard({
                 ))}
               </select>
             )}
-            {installed && <DotTag tone="success" label="On device" />}
+            {installed && <DotTag tone="success" label={translate("hub.page.on_device")} />}
             {!installed && downloading && (
-              <DotTag tone="downloading" label="Downloading" />
+              <DotTag tone="downloading" label={translate("hub.page.downloading")} />
             )}
             {!installed && partial && !downloading && (
               <Tooltip>
                 <TooltipTrigger asChild={true}>
                   <span className="inline-flex">
-                    <DotTag tone="warning" label="Partial" />
+                    <DotTag tone="warning" label={translate("hub.page.partial")} />
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -349,7 +350,7 @@ export function SafetensorsDownloadCard({
             className={repoPeerActive ? "opacity-70" : undefined}
           />
         )}
-        {hubPlan && <span className="px-3 text-ui-12 text-muted-foreground">Downloading…</span>}
+        {hubPlan && <span className="px-3 text-ui-12 text-muted-foreground">{translate("hub.page.downloading_ellipsis")}</span>}
         {showRunAction && run && (
           <ModelRunActionButton
             label={`Configure and run ${checkpoint?.filename ?? repoId}`}

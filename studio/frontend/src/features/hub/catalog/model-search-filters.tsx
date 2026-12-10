@@ -49,6 +49,7 @@ import {
   type DatasetModality,
 } from "../lib/dataset-filters";
 import { CAPABILITY_FILTER_OPTIONS } from "../lib/view-models";
+import { translate } from "@/i18n";
 
 /** On Device's own capability picks, kept apart from Discover's. */
 export interface OnDeviceFilters {
@@ -657,7 +658,7 @@ export function ModelSearchFiltersControl({
       <Tooltip>
         <TooltipTrigger asChild={true}>
           <PopoverTrigger asChild={true}>
-            <button type="button" className={className} aria-label="Filters">
+            <button type="button" className={className} aria-label={translate("hub.page.filters")}>
               <HugeiconsIcon
                 icon={FilterMailIcon}
                 strokeWidth={1.75}
@@ -773,7 +774,7 @@ export function ModelSearchFiltersControl({
           {/* The Hub search's own scope, so it stays on ModelScope too; datasets take none. */}
           {modelSections && (
             <SegmentedRow
-              label="Uploader"
+              label={translate("hub.page.uploader")}
               about="Unsloth lists Unsloth's own uploads. All uploaders searches every account on the Hub; a search starts there."
               value={unslothOnly ? "unsloth" : "all"}
               options={[
@@ -788,7 +789,7 @@ export function ModelSearchFiltersControl({
             />
           )}
           <SwitchField
-            label="Datasets only"
+            label={translate("hub.page.datasets_only")}
             about="Lists datasets instead of models."
             checked={datasets}
             onCheckedChange={onDatasetsChange}

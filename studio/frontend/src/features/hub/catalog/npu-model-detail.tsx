@@ -34,6 +34,7 @@ import { ModelReadme } from "./model-readme";
 import { NpuModelActions } from "./npu-catalog-list";
 import { OwnerAvatar } from "./owner-avatar";
 import { CapabilityPill } from "./shared";
+import { translate } from "@/i18n";
 
 export function NpuModelDetail({
   model,
@@ -122,13 +123,13 @@ export function NpuModelDetail({
 
       <div className="pb-5 pt-5">
         <StatGrid>
-          <StatRow label="Checkpoint" value={model.checkpoint} icon={ChipIcon} />
+          <StatRow label={translate("hub.page.checkpoint")} value={model.checkpoint} icon={ChipIcon} />
           {sizeLabel && (
-            <StatRow label="Size" value={sizeLabel} icon={PackageIcon} />
+            <StatRow label={translate("hub.page.size")} value={sizeLabel} icon={PackageIcon} />
           )}
           {contextLabel && (
             <StatRow
-              label="Max context"
+              label={translate("hub.page.max_context")}
               value={contextLabel}
               icon={ArrowExpand01Icon}
             />
@@ -136,12 +137,12 @@ export function NpuModelDetail({
           {metadata && (
             <>
               <StatRow
-                label="Downloads"
+                label={translate("hub.page.downloads")}
                 value={formatCompact(metadata.downloads)}
                 icon={Download01Icon}
               />
               <StatRow
-                label="Likes"
+                label={translate("hub.page.likes")}
                 value={formatCompact(metadata.likes)}
                 icon={FavouriteIcon}
               />

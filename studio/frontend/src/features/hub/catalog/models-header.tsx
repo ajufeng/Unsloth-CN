@@ -19,6 +19,7 @@ import { HfTokenIndicator } from "../components/hf-token-indicator";
 import { PageHeading } from "../components/page-heading";
 import { DownloadLocationPicker } from "./download-location-picker";
 import { TransportToggle } from "./transport-toggle";
+import { translate } from "@/i18n";
 
 function StatPill({
   icon,
@@ -106,12 +107,12 @@ export function ModelsHeader({
         {isDataset ? null : <DownloadLocationPicker />}
         <StatPill
           icon={PackageIcon}
-          label="Cache"
+          label={translate("hub.page.cache")}
           value={String(cachedCount)}
         />
         <StatPill
           icon={Database02Icon}
-          label="Local"
+          label={translate("hub.page.local")}
           value={String(localCount)}
         />
         <StatPill

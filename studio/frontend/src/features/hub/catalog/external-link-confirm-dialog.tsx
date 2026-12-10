@@ -21,6 +21,7 @@ import {
   rememberLinkHost,
   rememberableLinkHost,
 } from "../stores/external-link-trust";
+import { translate } from "@/i18n";
 
 function hostOf(url: string): string {
   try {
@@ -60,7 +61,7 @@ export function ExternalLinkConfirmDialog() {
                 className="size-4.5 text-muted-foreground"
               />
             </span>
-            <AlertDialogTitle>Open external link</AlertDialogTitle>
+            <AlertDialogTitle>{translate("hub.page.open_external_link")}</AlertDialogTitle>
           </div>
           <AlertDialogDescription>
             You are about to leave Unsloth and open this page in your browser.
@@ -91,7 +92,7 @@ export function ExternalLinkConfirmDialog() {
           </label>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{translate("hub.page.cancel")}</AlertDialogCancel>
           <AlertDialogAction
             onClick={() => {
               if (pendingUrl) {

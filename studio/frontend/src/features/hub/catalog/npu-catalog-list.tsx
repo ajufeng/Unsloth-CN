@@ -23,6 +23,7 @@ import {
 import { toast } from "@/lib/toast";
 import { type ReactNode, useState } from "react";
 import { DeleteConfirmDialog } from "./download-card";
+import { translate } from "@/i18n";
 
 export function NpuCatalogList({
   scrollHeader,
@@ -235,7 +236,7 @@ export function NpuModelActions({
         open={confirming}
         onOpenChange={setConfirming}
         title={`Delete ${npuDisplayName(model)}?`}
-        description="This removes the model's NPU files from this device."
+        description={translate("hub.page.this_removes_the_model_s_npu_files_from_this_device")}
         deleting={deleting}
         onConfirm={() => void remove()}
       />

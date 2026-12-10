@@ -40,6 +40,7 @@ import {
   downloadActionLabel,
 } from "./use-download-card-state";
 import { PlayIcon } from "lucide-react";
+import { translate } from "@/i18n";
 
 export function DownloadCard({
   job,
@@ -116,7 +117,7 @@ export function ModelRunActionButton({
       ) : (
         <>
           <PlayIcon strokeWidth={2} className="[&_path]:fill-current" />
-          <span className="hub-run-action-label">Run</span>
+          <span className="hub-run-action-label">{translate("hub.page.run")}</span>
         </>
       )}
     </button>
@@ -308,7 +309,7 @@ export function DeleteConfirmDialog({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={deleting}>{translate("hub.page.cancel")}</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={deleting || blocked}
@@ -348,7 +349,7 @@ export function UpdateConfirmDialog({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={updating}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={updating}>{translate("hub.page.cancel")}</AlertDialogCancel>
           <AlertDialogAction
             variant="default"
             disabled={updating}

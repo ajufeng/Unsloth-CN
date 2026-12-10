@@ -28,6 +28,7 @@ import { useMessage, useMessageTiming } from "@assistant-ui/react";
 import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type FC, type ReactNode, useEffect, useState } from "react";
+import { translate } from "@/i18n";
 
 type ResponseDetailsMetadata = {
   modelId?: string;
@@ -454,10 +455,10 @@ const MessageResponseDetailsSheetContent: FC<{
             ) : null}
           </div>
 
-          <DetailSection title="Response">
-            <DetailRow label="Model" value={modelLabel} />
+          <DetailSection title={translate("assistantUi.page.response")}>
+            <DetailRow label={translate("assistantUi.page.model")} value={modelLabel} />
             <DetailRow
-              label="Requested"
+              label={translate("assistantUi.page.requested")}
               value={
                 responseDetails?.modelId &&
                 responseDetails.modelId !== responseDetails.responseModelId
@@ -465,65 +466,65 @@ const MessageResponseDetailsSheetContent: FC<{
                   : null
               }
             />
-            <DetailRow label="Provider" value={providerLabel} />
-            <DetailRow label="Message ID" value={message.id} mono={true} />
-            <DetailRow label="Created" value={formatDate(message.createdAt)} />
+            <DetailRow label={translate("assistantUi.page.provider")} value={providerLabel} />
+            <DetailRow label={translate("assistantUi.page.message_id")} value={message.id} mono={true} />
+            <DetailRow label={translate("assistantUi.page.created")} value={formatDate(message.createdAt)} />
             <DetailRow
-              label="Started"
+              label={translate("assistantUi.page.started")}
               value={formatDate(responseDetails?.startedAt)}
             />
             <DetailRow
-              label="Finished"
+              label={translate("assistantUi.page.finished")}
               value={formatDate(responseDetails?.finishedAt)}
             />
           </DetailSection>
 
-          <DetailSection title="Tokens">
-            <DetailRow label="Prompt" value={formatNumber(promptTokens)} mono />
+          <DetailSection title={translate("assistantUi.page.tokens")}>
+            <DetailRow label={translate("assistantUi.page.prompt")} value={formatNumber(promptTokens)} mono />
             <DetailRow
               label="Output"
               value={formatNumber(completionTokens)}
               mono
             />
-            <DetailRow label="Total" value={formatNumber(totalTokens)} mono />
+            <DetailRow label={translate("assistantUi.page.total")} value={formatNumber(totalTokens)} mono />
             <DetailRow
-              label="Cache hits"
+              label={translate("assistantUi.page.cache_hits")}
               value={formatNumber(
                 usage?.cachedTokens ?? asNumber(serverTimings?.cache_n),
               )}
               mono
             />
             <DetailRow
-              label="Cache writes"
+              label={translate("assistantUi.page.cache_writes")}
               value={formatNumber(usage?.cacheWriteTokens)}
               mono
             />
           </DetailSection>
 
-          <DetailSection title="Timing">
-            <DetailRow label="Total" value={formatMs(totalTime)} mono />
+          <DetailSection title={translate("assistantUi.page.timing")}>
+            <DetailRow label={translate("assistantUi.page.total")} value={formatMs(totalTime)} mono />
             <DetailRow
-              label="First token"
+              label={translate("assistantUi.page.first_token")}
               value={formatMs(timing?.firstTokenTime)}
               mono
             />
             <DetailRow
-              label="Prompt eval"
+              label={translate("assistantUi.page.prompt_eval")}
               value={withApprox(approx, formatMs(asNumber(serverTimings?.prompt_ms)))}
               mono
             />
             <DetailRow
-              label="Prompt speed"
+              label={translate("assistantUi.page.prompt_speed")}
               value={formatRate(promptSpeed)}
               mono
             />
             <DetailRow
-              label="Generation"
+              label={translate("assistantUi.page.generation")}
               value={formatMs(asNumber(serverTimings?.predicted_ms))}
               mono
             />
             <DetailRow
-              label="Speed"
+              label={translate("assistantUi.page.speed")}
               value={formatRate(
                 asNumber(serverTimings?.predicted_per_second) ??
                   timing?.tokensPerSecond,
@@ -531,25 +532,25 @@ const MessageResponseDetailsSheetContent: FC<{
               mono
             />
             <DetailRow
-              label="Chunks"
+              label={translate("assistantUi.page.chunks")}
               value={formatNumber(timing?.totalChunks)}
               mono
             />
             <DetailRow
-              label="Tool calls"
+              label={translate("assistantUi.page.tool_calls")}
               value={formatNumber(timing?.toolCallCount)}
               mono
             />
           </DetailSection>
 
-          <DetailSection title="Tools">
+          <DetailSection title={translate("assistantUi.page.tools")}>
             <DetailRow
-              label="Enabled"
+              label={translate("assistantUi.page.enabled")}
               value={enabledTools(responseDetails?.tools, toolCalls)}
             />
-            <DetailRow label="Called" value={calledTools(toolCalls, mcpProvenance)} />
+            <DetailRow label={translate("assistantUi.page.called")} value={calledTools(toolCalls, mcpProvenance)} />
             <DetailRow
-              label="Confirmation"
+              label={translate("assistantUi.page.confirmation")}
               value={
                 responseDetails?.tools?.confirmToolCalls === true
                   ? "On"
@@ -559,7 +560,7 @@ const MessageResponseDetailsSheetContent: FC<{
               }
             />
             <DetailRow
-              label="Bypass"
+              label={translate("assistantUi.page.bypass")}
               value={
                 responseDetails?.tools?.bypassPermissions === true
                   ? "On"
@@ -568,8 +569,8 @@ const MessageResponseDetailsSheetContent: FC<{
                     : null
               }
             />
-            <DetailRow label="Session" value={responseDetails?.sessionId} mono />
-            <DetailRow label="Run ID" value={responseDetails?.cancelId} mono />
+            <DetailRow label={translate("assistantUi.page.session")} value={responseDetails?.sessionId} mono />
+            <DetailRow label={translate("assistantUi.page.run_id")} value={responseDetails?.cancelId} mono />
           </DetailSection>
         </div>
       </SheetContent>

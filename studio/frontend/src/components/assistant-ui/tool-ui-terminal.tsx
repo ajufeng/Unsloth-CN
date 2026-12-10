@@ -26,6 +26,7 @@ import {
   useToolAwaitingApproval,
   useToolOutput,
 } from "@/features/chat";
+import { translate } from "@/i18n";
 
 const TerminalToolUIImpl: ToolCallMessagePartComponent = ({
   toolCallId,
@@ -77,7 +78,7 @@ const TerminalToolUIImpl: ToolCallMessagePartComponent = ({
       <ToolFallbackContent>
         {command && (
           <ToolCodeCell
-            label="command"
+            label={translate("assistantUi.page.command")}
             code={command}
             language="bash"
             downloadName="command.sh"
@@ -102,7 +103,7 @@ const TerminalToolUIImpl: ToolCallMessagePartComponent = ({
           ) : displayOutput ? (
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-muted-foreground">output</span>
+                <span className="text-xs font-medium text-muted-foreground">{translate("assistantUi.page.output")}</span>
                 <CopyBtn text={displayOutput} />
               </div>
               <ToolResultOutput text={displayOutput} />

@@ -41,6 +41,7 @@ import {
 } from "./citation-utils";
 import { KnowledgeBasePassages } from "./knowledge-base-passages";
 import { ScrollPane } from "./scroll-pane";
+import { translate } from "@/i18n";
 
 export function CitationBadge({
   citation,
@@ -157,7 +158,7 @@ const KnowledgeBaseToolUIImpl: ToolCallMessagePartComponent = ({
               {query ? (
                 <>Searching documents for &ldquo;{query}&rdquo;&hellip;</>
               ) : (
-                <>Searching documents&hellip;</>
+                <>{translate("assistantUi.page.searching_documents_hellip")}</>
               )}
             </span>
           </div>
@@ -214,7 +215,7 @@ const KnowledgeBaseToolUIImpl: ToolCallMessagePartComponent = ({
                 {resultText}
               </ScrollPane>
             ) : (
-              <div>No matching passages.</div>
+              <div>{translate("assistantUi.page.no_matching_passages")}</div>
             )}
             {query.length > QUERY_INLINE_MAX ? (
               <ScrollPane

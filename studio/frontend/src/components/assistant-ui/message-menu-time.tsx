@@ -16,6 +16,7 @@ import {
 } from "@/lib/format-message-date";
 import { messageTimestamp } from "@/lib/message-timestamp";
 import type { FC } from "react";
+import { translate } from "@/i18n";
 
 /** The menu renders only while open, so no timer. */
 export const MessageMenuTime: FC<{ onShowDetails: () => void }> = ({
@@ -34,7 +35,7 @@ export const MessageMenuTime: FC<{ onShowDetails: () => void }> = ({
       <TooltipTrigger asChild={true}>
         <ActionBarMorePrimitive.Item
           onSelect={onShowDetails}
-          aria-label="See response details"
+          aria-label={translate("assistantUi.page.see_response_details")}
           className="group/menu-time flex w-fit max-w-full cursor-pointer items-center rounded-md text-muted-foreground outline-none"
         >
           {date && (

@@ -6,6 +6,7 @@
 import { useToolOutput } from "@/features/chat";
 import { stripAnsi, tailToolOutput } from "@/lib/strip-ansi";
 import { useEffect, useMemo, useRef } from "react";
+import { translate } from "@/i18n";
 
 /** Fed by `tool_output` SSE events; mounted only while running. */
 export function ToolLiveOutput({ toolCallId }: { toolCallId: string }) {
@@ -42,7 +43,7 @@ export function ToolLiveOutputPane({ output }: { output: string }) {
 
   return (
     <div className="aui-tool-live-output mt-2 border-t border-dashed pt-2">
-      <span className="text-xs font-medium text-muted-foreground">output</span>
+      <span className="text-xs font-medium text-muted-foreground">{translate("assistantUi.page.output")}</span>
       <pre
         ref={scrollRef}
         onScroll={handleScroll}

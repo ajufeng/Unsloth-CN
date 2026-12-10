@@ -12,6 +12,7 @@ import { type FC, useEffect, useRef, useState } from "react";
 import { TooltipIconButton } from "./tooltip-icon-button";
 import { StopIcon } from "@/lib/media-control-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { translate } from "@/i18n";
 
 const BAR_COUNT = 48;
 // The peak stays inside the 40px pill.
@@ -201,7 +202,7 @@ export const ChatDictationBar: FC<{
     <fieldset
       // order-2 places the bar in the input's slot after the left "+" tools.
       className="unsloth-dictation-bar order-2 m-0 flex min-w-0 flex-1 items-center gap-0 border-0 p-0"
-      aria-label="Voice recording"
+      aria-label={translate("assistantUi.page.voice_recording")}
     >
       <div
         ref={rowRef}
@@ -254,7 +255,7 @@ export const ChatDictationBar: FC<{
         <TooltipIconButton
           type="button"
           tooltip={transcribing === "send" ? "Transcribing…" : "Send message"}
-          aria-label="Send message"
+          aria-label={translate("assistantUi.page.send_message")}
           variant="default"
           onClick={send}
           disabled={transcribing !== null || sendDisabled}

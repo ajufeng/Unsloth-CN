@@ -16,6 +16,7 @@ import { IconActionButton } from "./icon-action-button";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Streamdown } from "streamdown";
 import { codePlugin } from "./shared-code-plugin";
+import { translate } from "@/i18n";
 
 const COPY_RESET_MS = 2000;
 const SHIKI_THEME = ["github-light", "github-dark"] as [
@@ -86,7 +87,7 @@ function DownloadBtn({ code, name }: { code: string; name: string }) {
   }, [code, name]);
 
   return (
-    <IconActionButton label="Download" onClick={download}>
+    <IconActionButton label={translate("assistantUi.page.download")} onClick={download}>
       <HugeiconsIcon icon={Download01Icon} className="size-3" />
     </IconActionButton>
   );

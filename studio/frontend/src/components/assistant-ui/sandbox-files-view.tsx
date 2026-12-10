@@ -21,6 +21,7 @@ import { FileContextMenu, loadSandboxFile } from "./link-context-menu";
 import { saveSandboxFile } from "./sandbox-download";
 import { type SandboxFile, sandboxFilePath } from "./sandbox-files";
 import { revealSandbox } from "./sandbox-reveal";
+import { translate } from "@/i18n";
 
 function SandboxFileRow({
   sessionId,
@@ -130,7 +131,7 @@ function SandboxFolderLabel({
     return (
       <span
         className="text-xs font-medium text-muted-foreground"
-        title="Opening the folder needs the desktop app. In a browser, save a file with the button below."
+        title={translate("assistantUi.page.opening_the_folder_needs_the_desktop_app_in_a_browser_save_a")}
       >
         {label}
       </span>
@@ -140,7 +141,7 @@ function SandboxFolderLabel({
     <button
       type="button"
       onClick={open}
-      title="Open the folder these files were written to"
+      title={translate("assistantUi.page.open_the_folder_these_files_were_written_to")}
       className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
     >
       <HugeiconsIcon icon={FolderOpenIcon} className="size-3.5 shrink-0" />

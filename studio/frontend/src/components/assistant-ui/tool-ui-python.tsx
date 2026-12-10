@@ -30,6 +30,7 @@ import {
 } from "./tool-fallback";
 import { ToolLiveOutput } from "./tool-live-output";
 import { ToolResultOutput } from "./tool-result-output";
+import { translate } from "@/i18n";
 
 interface StructuredResult {
   text: string;
@@ -122,7 +123,7 @@ const PythonToolUIImpl: ToolCallMessagePartComponent = ({
   const scriptCell = code ? (
     <div className="mt-1 pl-5">
       <ToolCodeCell
-        label="script"
+        label={translate("assistantUi.page.script")}
         code={code}
         language="python"
         downloadName="script.py"

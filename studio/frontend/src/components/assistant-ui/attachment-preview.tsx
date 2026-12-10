@@ -48,7 +48,7 @@ import {
   useLibraryFavorite,
   useLibraryFavoritesStore,
 } from "@/features/library";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { MAX_HIGHLIGHT_CHARS } from "@/lib/markdown-plugins";
 import { urlToBlob } from "@/lib/native-files";
 import { asPng } from "@/lib/copy-to-clipboard";
@@ -510,7 +510,7 @@ const AttachmentTextDialog: FC<
   if (!ready) {
     body =
       state.status === "error" ? (
-        <p className="m-auto text-sm text-muted-foreground">This file could not be read.</p>
+        <p className="m-auto text-sm text-muted-foreground">{translate("assistantUi.page.this_file_could_not_be_read")}</p>
       ) : (
         <Spinner className="m-auto size-6" />
       );

@@ -75,6 +75,7 @@ import {
   syncToolActivityPreference,
   toolActivityOpen,
 } from "./tool-activity-open-state";
+import { translate } from "@/i18n";
 
 const ANIMATION_DURATION = 200;
 
@@ -450,7 +451,7 @@ function ToolFallbackResult({
       className={cn("aui-tool-fallback-result pt-2", className)}
       {...props}
     >
-      <p className="aui-tool-fallback-result-header font-semibold">Result:</p>
+      <p className="aui-tool-fallback-result-header font-semibold">{translate("assistantUi.page.result")}</p>
       {imageResult ? (
         <>
           {imageResult.text && (

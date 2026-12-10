@@ -38,7 +38,7 @@ import {
 } from "@/features/library";
 import { MAX_AUDIO_SIZE } from "@/lib/audio-utils";
 import { MAX_VIDEO_SIZE } from "@/lib/video-utils";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 
 function attachmentLimit(item: LibraryItem): number {
   const kind = fileKind(item);
@@ -155,19 +155,19 @@ export function LibraryAttachmentPicker({ onClose }: { onClose: () => void }) {
     >
       <DialogContent className="gap-4 sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Attach from Library</DialogTitle>
+          <DialogTitle>{translate("assistantUi.page.attach_from_library")}</DialogTitle>
           <DialogDescription>
             Choose a saved file to attach to this message.
           </DialogDescription>
         </DialogHeader>
         <Command shouldFilter={false}>
           <CommandInput
-            placeholder="Search Library files..."
+            placeholder={translate("assistantUi.page.search_library_files")}
             value={query}
             onValueChange={setQuery}
             disabled={pending}
           />
-          <CommandList aria-label="Library files">
+          <CommandList aria-label={translate("assistantUi.page.library_files")}>
             {loading || pending ? (
               <Spinner
                 className="mx-auto my-4 size-5"
@@ -175,7 +175,7 @@ export function LibraryAttachmentPicker({ onClose }: { onClose: () => void }) {
               />
             ) : null}
             {!loading && !pending ? (
-              <CommandEmpty>No files found.</CommandEmpty>
+              <CommandEmpty>{translate("assistantUi.page.no_files_found")}</CommandEmpty>
             ) : null}
             {results.map((item) => (
               <CommandItem

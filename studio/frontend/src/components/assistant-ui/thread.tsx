@@ -2136,7 +2136,7 @@ const ForkContinuationRule: FC = () => {
         <button
           type="button"
           data-slot="fork-continuation-link"
-          title="Open the chat this was forked from"
+          title={translate("assistantUi.page.open_the_chat_this_was_forked_from")}
           // Checked on click (tombstones are per tab); only a definite "no" stops it.
           onClick={async () => {
             const source = await readBackendChatThread(sourceThreadId);
@@ -2616,7 +2616,7 @@ const GeneratedImageViewportOverlay: FC<{
         type="button"
         className="pointer-events-auto absolute inset-0 bg-background/65 dark:bg-background/55"
         onClick={closeOverlay}
-        aria-label="Close generated image preview"
+        aria-label={translate("assistantUi.page.close_generated_image_preview")}
       />
       <section
         className={cn(
@@ -2632,7 +2632,7 @@ const GeneratedImageViewportOverlay: FC<{
             ? { bottom: bottomOffsetPx }
             : undefined
         }
-        aria-label="Generated image preview"
+        aria-label={translate("assistantUi.page.generated_image_preview")}
       >
         <div className="pointer-events-auto relative flex min-h-0 w-full max-w-[calc(1100px*var(--ui-space-scale,1))] flex-1 flex-col items-center justify-center gap-3 rounded-3xl bg-muted/10 p-3 ring-1 ring-border/20">
           <div className="absolute inset-x-3 top-3 z-10 flex justify-end">
@@ -2648,7 +2648,7 @@ const GeneratedImageViewportOverlay: FC<{
                     filename: overlay.filename,
                   })
                 }
-                aria-label="Download generated image"
+                aria-label={translate("assistantUi.page.download_generated_image")}
               >
                 <HugeiconsIcon icon={Download01Icon} className="size-3.5" />
               </Button>
@@ -2658,7 +2658,7 @@ const GeneratedImageViewportOverlay: FC<{
                 size="icon-sm"
                 className="size-7 rounded-full"
                 onClick={closeOverlay}
-                aria-label="Close generated image preview"
+                aria-label={translate("assistantUi.page.close_generated_image_preview")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
               </Button>
@@ -2908,7 +2908,7 @@ const ThreadScrollToBottom: FC = () => {
   const scrollToBottom = useScrollThreadToBottom();
   return (
     <TooltipIconButton
-      tooltip="Scroll to bottom"
+      tooltip={translate("assistantUi.page.scroll_to_bottom")}
       variant="outline"
       onClick={() => scrollToBottom("auto")}
       className={cn(
@@ -3175,7 +3175,7 @@ const PendingAudioChip: FC = () => {
           type="button"
           onClick={clearPendingAudio}
           className="flex size-4 items-center justify-center rounded-full hover:bg-destructive hover:text-destructive-foreground"
-          aria-label="Remove audio"
+          aria-label={translate("assistantUi.page.remove_audio")}
         >
           <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
         </button>
@@ -6955,14 +6955,14 @@ const WebSearchToggle: FC = () => {
         }
       }}
       className="composer-pill-btn"
-      data-pill-label="Search"
+      data-pill-label={translate("assistantUi.page.search")}
       data-active={toolsEnabled && !disabled ? "true" : "false"}
       aria-label={toolsEnabled ? "Disable web search" : "Enable web search"}
     >
       <PillGlyph>
         <InternetGlyph className="size-[calc(15px*var(--ui-space-scale,1))]" />
       </PillGlyph>
-      <span>Search</span>
+      <span>{translate("assistantUi.page.search")}</span>
     </button>
   );
 };
@@ -6986,7 +6986,7 @@ const CodeToolsToggle: FC = () => {
       disabled={disabled}
       onClick={() => setCodeToolsEnabled(!codeToolsEnabled)}
       className="composer-pill-btn"
-      data-pill-label="Tools"
+      data-pill-label={translate("assistantUi.page.tools")}
       data-active={codeToolsEnabled && !disabled ? "true" : "false"}
       aria-label={
         codeToolsEnabled ? "Disable tools" : "Enable tools"
@@ -6999,7 +6999,7 @@ const CodeToolsToggle: FC = () => {
           strokeWidth={2}
         />
       </PillGlyph>
-      <span>Tools</span>
+      <span>{translate("assistantUi.page.tools")}</span>
     </button>
   );
 };
@@ -7026,7 +7026,7 @@ const ImagesToggle: FC = () => {
       disabled={disabled}
       onClick={() => setImageToolsEnabled(!imageToolsEnabled)}
       className="composer-pill-btn"
-      data-pill-label="Images"
+      data-pill-label={translate("assistantUi.page.images")}
       data-active={imageToolsEnabled && !disabled ? "true" : "false"}
       aria-label={
         imageToolsEnabled
@@ -7037,7 +7037,7 @@ const ImagesToggle: FC = () => {
       <PillGlyph>
         <HugeiconsIcon icon={ImageIcon} className="size-3.5" strokeWidth={2} />
       </PillGlyph>
-      <span>Images</span>
+      <span>{translate("assistantUi.page.images")}</span>
     </button>
   );
 };
@@ -7581,7 +7581,7 @@ const ComposerToolsMenu: FC<{
             <HugeiconsIcon icon={FolderAddIcon} strokeWidth={2} />
             New project
           </DropdownMenuItem>
-          <DropdownMenuLabel>Recents</DropdownMenuLabel>
+          <DropdownMenuLabel>{translate("assistantUi.page.recents")}</DropdownMenuLabel>
           {recentProjects.length > 0 ? (
             recentProjects.map((project) => (
               <DropdownMenuItem
@@ -7629,8 +7629,8 @@ const ComposerToolsMenu: FC<{
       <DropdownMenuTrigger asChild={true}>
         <button
           type="button"
-          aria-label="Tools and attachments"
-          data-pill-label="Add files and more"
+          aria-label={translate("assistantUi.page.tools_and_attachments")}
+          data-pill-label={translate("assistantUi.page.add_files_and_more")}
           ref={plusRef}
           className="unsloth-composer-plus"
           data-tour="chat-plus-menu"
@@ -8028,14 +8028,14 @@ const ComposerRightControls: FC<{
         <AuiIf condition={({ thread }) => !thread.isRunning}>
           {queueEntry?.paused && queueDisabled ? (
             <TooltipIconButton
-              tooltip="Resume queue"
+              tooltip={translate("assistantUi.page.resume_queue")}
               side="bottom"
               type="button"
               variant="primary"
               size="icon"
               onClick={onResumeClick}
               className="aui-composer-send ml-1.5 size-9 rounded-full"
-              aria-label="Resume queue"
+              aria-label={translate("assistantUi.page.resume_queue")}
             >
               <QueueResumeIcon className="composer-resume-glyph size-4" />
             </TooltipIconButton>
@@ -8045,7 +8045,7 @@ const ComposerRightControls: FC<{
               variant="primary"
               size="icon"
               className="aui-composer-cancel ml-1.5 size-9 rounded-full"
-              aria-label="Stop queued message"
+              aria-label={translate("assistantUi.page.stop_queued_message")}
               onClick={stop}
             >
               <HugeiconsIcon icon={StopIcon} className="composer-glyph-snap size-3.5 fill-current" />
@@ -8096,7 +8096,7 @@ const ComposerRightControls: FC<{
                   variant="primary"
                   size="icon"
                   className="aui-composer-cancel size-9 rounded-full"
-                  aria-label="Stop generating"
+                  aria-label={translate("assistantUi.page.stop_generating")}
                   // Cancel only ends the reply; handlePromptQueueRunState then
                   // dispatches the next queued prompt. stop() ends the run.
                   onClick={stop}
@@ -8550,7 +8550,7 @@ const ContinueMessageBarForLastMessage: FC = () => {
         >
           <QueueResumeIcon className="size-3.5" />
           {/* Not bare text: as the last element the icon lost its margin to the message's reset. */}
-          <span>Resume</span>
+          <span>{translate("assistantUi.page.resume")}</span>
         </Button>
       )}
     </div>
@@ -8665,7 +8665,7 @@ const DiffusionCanvas: FC = () => {
     <div className="aui-diffusion-canvas my-1.5 overflow-hidden rounded-lg border border-wash-20 bg-wash-3">
       <div className="flex items-center gap-2 border-b border-wash-10 px-3 py-1.5 text-ui-11 font-medium text-foreground/80">
         <span className="inline-block size-1.5 animate-pulse rounded-full bg-primary" />
-        <span>Denoising</span>
+        <span>{translate("assistantUi.page.denoising")}</span>
         <span className="opacity-60">
           block {canvas.block + 1} - {stepLabel}
         </span>
@@ -8796,8 +8796,8 @@ const AssistantMessage: FC = () => {
               }}
             />
             <div className="mx-3 flex items-center gap-2 self-end">
-              <Button type="button" size="sm" variant="ghost" onClick={() => setEditingId(null)}>Cancel</Button>
-              <Button type="button" size="sm" onClick={handleSave}>Save</Button>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setEditingId(null)}>{translate("assistantUi.page.cancel")}</Button>
+              <Button type="button" size="sm" onClick={handleSave}>{translate("assistantUi.page.save")}</Button>
             </div>
           </div>
         ) : (
@@ -8843,7 +8843,7 @@ const AssistantMessage: FC = () => {
       <span
         className="aui-assistant-reveal-sentinel"
         tabIndex={0}
-        aria-label="Message actions"
+        aria-label={translate("assistantUi.page.message_actions")}
       />
       </MessagePrimitive.Root>
     </ResearchMessageRunIdContext.Provider>
@@ -8970,7 +8970,7 @@ const ForkMessageButton: FC = () => {
 
   return (
     <TooltipIconButton
-      tooltip="Fork from here"
+      tooltip={translate("assistantUi.page.fork_from_here")}
       disabled={forkDisabled}
       onClick={forkMessage}
     >
@@ -9092,7 +9092,7 @@ const DeleteMessageButton: FC = () => {
   }
   return (
     <TooltipIconButton
-      tooltip="Delete"
+      tooltip={translate("assistantUi.page.delete")}
       disabled={isRunning}
       onClick={() => void handleDelete()}
       className="hover:!text-destructive"
@@ -9189,7 +9189,7 @@ const CopyButton: FC = () => {
   };
 
   return (
-    <TooltipIconButton tooltip="Copy" onClick={handleCopy}>
+    <TooltipIconButton tooltip={translate("assistantUi.page.copy")} onClick={handleCopy}>
       <HugeiconsIcon
         icon={copied ? Tick02Icon : Copy01Icon}
         strokeWidth={1.75}
@@ -9210,7 +9210,7 @@ const EditAssistantMessageButton: FC = () => {
 
   return (
     <TooltipIconButton
-      tooltip="Edit response"
+      tooltip={translate("assistantUi.page.edit_response")}
       disabled={isRunning || researchActive}
       onClick={() => setEditingId(messageId)}
     >
@@ -9310,7 +9310,7 @@ const AssistantActionBar: FC = () => {
   const reloadButton = (
     <TooltipIconButton
       tooltip={reloadUnavailableReason ?? "Refresh"}
-      aria-label="Refresh"
+      aria-label={translate("assistantUi.page.refresh")}
       aria-disabled={reloadUnavailableReason ? true : undefined}
       className={reloadUnavailableReason ? "opacity-50" : undefined}
     >
@@ -9339,7 +9339,7 @@ const AssistantActionBar: FC = () => {
         {ttsEnabled && (
           <MessagePrimitive.If speaking={false}>
             <ActionBarPrimitive.Speak asChild={true}>
-              <TooltipIconButton tooltip="Read aloud" aria-label="Read aloud">
+              <TooltipIconButton tooltip={translate("assistantUi.page.read_aloud")} aria-label={translate("assistantUi.page.read_aloud")}>
                 <HugeiconsIcon icon={ReadAloudIcon} strokeWidth={1.75} className="size-icon" />
               </TooltipIconButton>
             </ActionBarPrimitive.Speak>
@@ -9349,8 +9349,8 @@ const AssistantActionBar: FC = () => {
         <MessagePrimitive.If speaking={true}>
           <ActionBarPrimitive.StopSpeaking asChild={true}>
             <TooltipIconButton
-              tooltip="Stop reading"
-              aria-label="Stop reading"
+              tooltip={translate("assistantUi.page.stop_reading")}
+              aria-label={translate("assistantUi.page.stop_reading")}
               className="text-destructive"
             >
               <HugeiconsIcon icon={VolumeMute02Icon} strokeWidth={1.75} className="size-icon" />
@@ -9367,7 +9367,7 @@ const AssistantActionBar: FC = () => {
           <ActionBarMorePrimitive.Trigger asChild={true}>
             <TooltipIconButton
               ref={moreMenuTriggerRef}
-              tooltip="More"
+              tooltip={translate("assistantUi.page.more")}
               className="data-[state=open]:bg-accent"
             >
               <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={1.75} className="size-icon" />
@@ -9572,7 +9572,7 @@ const UserMessage: FC = () => {
       <span
         className="aui-user-reveal-sentinel"
         tabIndex={0}
-        aria-label="Message actions"
+        aria-label={translate("assistantUi.page.message_actions")}
       />
     </MessagePrimitive.Root>
   );
@@ -9586,7 +9586,7 @@ const UserActionBar: FC = () => {
       <CopyButton />
       {!ownsResearchMessage && !researchActive && (
         <ActionBarPrimitive.Edit asChild={true}>
-          <TooltipIconButton tooltip="Edit" className="aui-user-action-edit">
+          <TooltipIconButton tooltip={translate("assistantUi.page.edit")} className="aui-user-action-edit">
             <HugeiconsIcon
               icon={Edit03Icon}
               strokeWidth={1.75}
@@ -9614,7 +9614,7 @@ const UserMoreMenu: FC = () => {
       <ActionBarMorePrimitive.Trigger asChild={true}>
         <TooltipIconButton
           ref={triggerRef}
-          tooltip="More"
+          tooltip={translate("assistantUi.page.more")}
           className="data-[state=open]:bg-accent"
         >
           <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={1.75} className="size-icon" />
@@ -9731,7 +9731,7 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({
       <BranchPickerPrimitive.Previous asChild={true}>
         <button
           type="button"
-          aria-label="Previous"
+          aria-label={translate("assistantUi.page.previous")}
           className="aui-branch-chevron-btn"
         >
           <HugeiconsIcon icon={BranchPrevIcon} strokeWidth={1.75} className="size-4" />
@@ -9743,7 +9743,7 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({
       <BranchPickerPrimitive.Next asChild={true}>
         <button
           type="button"
-          aria-label="Next"
+          aria-label={translate("assistantUi.page.next")}
           className="aui-branch-chevron-btn"
         >
           <HugeiconsIcon icon={BranchNextIcon} strokeWidth={1.75} className="size-4" />

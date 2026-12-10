@@ -33,6 +33,7 @@ import {
   ToolFallbackTrigger,
 } from "./tool-fallback";
 import { useSandboxImage } from "./use-sandbox-image";
+import { translate } from "@/i18n";
 
 function ImageGlyph(props: { className?: string }) {
   return <HugeiconsIcon icon={ImageIcon} {...props} />;
@@ -501,7 +502,7 @@ const ImageGenerationToolUIImpl: ToolCallMessagePartComponent = ({
                   imageDimensions ? "size-full" : "max-w-full",
                 )}
                 onClick={showPreview}
-                aria-label="Open generated image preview"
+                aria-label={translate("assistantUi.page.open_generated_image_preview")}
               >
                 <img
                   src={imagePart.image}
@@ -537,7 +538,7 @@ const ImageGenerationToolUIImpl: ToolCallMessagePartComponent = ({
                   size="icon-sm"
                   className="pointer-events-auto rounded-full bg-black/70 text-white hover:bg-black/85"
                   onClick={handleDownload}
-                  aria-label="Download generated image"
+                  aria-label={translate("assistantUi.page.download_generated_image")}
                 >
                   <HugeiconsIcon icon={Download01Icon} className="size-4" />
                 </Button>

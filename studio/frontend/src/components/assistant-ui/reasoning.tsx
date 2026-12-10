@@ -86,6 +86,7 @@ import {
 import { shallow } from "zustand/shallow";
 import { partsHaveRenderableRenderHtmlTool } from "@/components/assistant-ui/message-derived";
 import { useMessageMemo } from "@/components/assistant-ui/use-message-memo";
+import { translate } from "@/i18n";
 const ANIMATION_DURATION = 200;
 
 function selectionIntersectsElement(
@@ -215,7 +216,7 @@ function ReasoningTrigger({
         className="aui-reasoning-trigger-label-wrapper relative inline-block whitespace-nowrap leading-none"
       >
         {active ? (
-          <span>Thinking</span>
+          <span>{translate("assistantUi.page.thinking")}</span>
         ) : (
           <span>Worked for {formatWorkedFor(duration ?? 0)}</span>
         )}

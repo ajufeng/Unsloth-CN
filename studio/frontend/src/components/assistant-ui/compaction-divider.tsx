@@ -19,6 +19,7 @@ import {
   promptWasShortened,
 } from "@/features/chat";
 import { cn } from "@/lib/utils";
+import { translate } from "@/i18n";
 
 const DetailRow: FC<{ label: string; value: ReactNode }> = ({
   label,
@@ -89,11 +90,11 @@ export const CompactionDivider: FC<
           value={dropped}
         />
         {recalled > 0 && (
-          <DetailRow label="Passages recalled" value={recalled} />
+          <DetailRow label={translate("assistantUi.page.passages_recalled")} value={recalled} />
         )}
         {before !== undefined && after !== undefined && (
           <DetailRow
-            label="Prompt tokens"
+            label={translate("assistantUi.page.prompt_tokens")}
             value={`${before.toLocaleString()} → ${after.toLocaleString()}`}
           />
         )}

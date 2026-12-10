@@ -28,6 +28,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { translate } from "@/i18n";
 
 const ICON_BUTTON =
   "grid size-[calc(20px*var(--ui-space-scale,1))] shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground max-md:size-8";
@@ -137,10 +138,10 @@ export function useCustomFolders({
 
   const actions =
     folders.length === 0 ? null : (
-      <Hint label="Add a folder to scan for models">
+      <Hint label={translate("assistantUi.page.add_a_folder_to_scan_for_models")}>
         <button
           type="button"
-          aria-label="Add a custom folder"
+          aria-label={translate("assistantUi.page.add_a_custom_folder")}
           onClick={() => void browse()}
           disabled={busy}
           className={cn(ICON_BUTTON, "disabled:opacity-40")}
@@ -189,7 +190,7 @@ export function useCustomFolders({
                 />
               </Hint>
             ) : null}
-            <Hint label="Remove folder">
+            <Hint label={translate("assistantUi.page.remove_folder")}>
               <button
                 type="button"
                 onClick={() => void remove(folder)}

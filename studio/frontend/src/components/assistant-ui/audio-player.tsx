@@ -11,6 +11,7 @@ import { PauseIcon } from "@/lib/media-control-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlayIcon } from "lucide-react";
 import { type FC, useRef, useState } from "react";
+import { translate } from "@/i18n";
 
 interface AudioPlayerProps {
   src: string;
@@ -127,7 +128,7 @@ export const AudioPlayer: FC<AudioPlayerProps> = ({
         size="icon"
         className="size-7 shrink-0 text-muted-foreground"
         onClick={handleDownload}
-        title="Download audio"
+        title={translate("assistantUi.page.download_audio")}
       >
         <HugeiconsIcon icon={Download01Icon} className="size-3.5" />
       </Button>

@@ -32,6 +32,7 @@ import {
   ToolFallbackTrigger,
 } from "./tool-fallback";
 import { useToolActivityOpen } from "./use-tool-activity-open";
+import { translate } from "@/i18n";
 
 interface ParsedSource {
   title: string;
@@ -215,7 +216,7 @@ const WebSearchToolUIImpl: ToolCallMessagePartComponent = ({
               ) : query ? (
                 <>Searching for &ldquo;{query}&rdquo;&hellip;</>
               ) : (
-                <>Searching&hellip;</>
+                <>{translate("assistantUi.page.searching_hellip")}</>
               )}
             </span>
           </div>

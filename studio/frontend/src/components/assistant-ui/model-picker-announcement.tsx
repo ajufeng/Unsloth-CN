@@ -60,6 +60,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { translate } from "@/i18n";
 
 // Per account, kept across sign-ins and out of Reset preferences: only the X hides it.
 export const MODEL_PICKER_INTRO_DISMISSED_PREFIX =
@@ -210,7 +211,7 @@ export const ModelPickerAnnouncement: FC<{ className?: string }> = ({
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Dismiss"
+              aria-label={translate("assistantUi.page.dismiss")}
               className="glass-float-surface absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full text-muted-foreground bg-white shadow-[var(--composer-shadow)] dark:bg-card transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <HugeiconsIcon
@@ -242,7 +243,7 @@ export const ModelPickerAnnouncement: FC<{ className?: string }> = ({
               className="absolute top-3 right-3 z-10 max-sm:fixed max-sm:top-[calc(0.75rem+var(--studio-window-chrome-top,0px))]"
             >
               <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{translate("assistantUi.page.close")}</span>
             </Button>
           </DialogClose>
           {page === 0 ? (
@@ -541,7 +542,7 @@ const DialogHero: FC = () => {
           <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-muted-foreground/10 py-1.5 pr-3 pl-2 font-medium text-foreground text-sm">
             <LogoDot src={chosen.logo} className="size-4" />
             <span className="min-w-0 truncate">{chosen.name}</span>
-            <span className="shrink-0 text-muted-foreground">Thinking</span>
+            <span className="shrink-0 text-muted-foreground">{translate("assistantUi.page.thinking")}</span>
           </span>
           <MicIcon className="mx-1 size-4.5 shrink-0" />
           <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -584,7 +585,7 @@ const DialogHero: FC = () => {
             strokeWidth={1.75}
             className="size-3"
           />
-          <span className="flex-1">Search models to download</span>
+          <span className="flex-1">{translate("assistantUi.page.search_models_to_download")}</span>
           <HugeiconsIcon
             icon={FilterMailIcon}
             strokeWidth={1.75}
@@ -626,7 +627,7 @@ const EffortMock: FC = () => (
       <span className="font-medium text-muted-foreground tracking-wide">
         EFFORT
       </span>
-      <span className="text-foreground">Medium</span>
+      <span className="text-foreground">{translate("assistantUi.page.medium")}</span>
     </div>
     <div className="relative h-3">
       <span className="composer-effort-track absolute inset-x-0 top-[calc(1.5px*var(--ui-space-scale,1))] h-[calc(9px*var(--ui-space-scale,1))] rounded-full" />
@@ -722,7 +723,7 @@ const FoldHero: FC = () => {
             strokeWidth={1.75}
             className="size-3"
           />
-          <span className="flex-1">Search on device models</span>
+          <span className="flex-1">{translate("assistantUi.page.search_on_device_models")}</span>
           <HugeiconsIcon
             icon={FilterMailIcon}
             strokeWidth={1.75}

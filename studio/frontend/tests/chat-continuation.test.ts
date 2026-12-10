@@ -2,10 +2,13 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync as readFileRaw } from "node:fs";
 import test from "node:test";
 
-import { readSrc, registerBundlerResolver } from "./helpers/kit.ts";
+import { readSrc, registerBundlerResolver, withMessageText } from "./helpers/kit.ts";
+
+const readFileSync = ((path: Parameters<typeof readFileRaw>[0], encoding?: BufferEncoding) =>
+  withMessageText(String(readFileRaw(path, encoding)))) as typeof readFileRaw;
 
 registerBundlerResolver();
 

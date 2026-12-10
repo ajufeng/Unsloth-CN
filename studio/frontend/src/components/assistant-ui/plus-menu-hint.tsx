@@ -35,6 +35,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { translate } from "@/i18n";
 
 const SHOW_DELAY_MS = 600;
 
@@ -181,14 +182,14 @@ export const PlusMenuHint: FC<{
       side={side}
       align="start"
       sideOffset={8}
-      aria-label="More under +"
+      aria-label={translate("assistantUi.page.more_under")}
       data-plus-menu-hint=""
       onOpenAutoFocus={(event) => event.preventDefault()}
       onInteractOutside={(event) => event.preventDefault()}
       onEscapeKeyDown={finishPlusMenuHint}
       className="relative w-[calc(300px*var(--ui-space-scale,1))] gap-2.5 py-3 pr-9 pl-4"
     >
-      <p className="font-medium text-foreground text-sm">More under +</p>
+      <p className="font-medium text-foreground text-sm">{translate("assistantUi.page.more_under")}</p>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
         {FEATURES.map((feature) => (
           <li
@@ -207,7 +208,7 @@ export const PlusMenuHint: FC<{
       <button
         type="button"
         onClick={finishPlusMenuHint}
-        aria-label="Dismiss"
+        aria-label={translate("assistantUi.page.dismiss")}
         className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted-foreground/15 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <HugeiconsIcon

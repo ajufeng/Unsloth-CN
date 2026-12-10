@@ -16,6 +16,7 @@ import {
   passageDisplayText,
   passageNeedsClamp,
 } from "./citation-utils";
+import { translate } from "@/i18n";
 
 // Same ceiling as the document chips: a model-chosen top_k would otherwise mount every passage.
 const PASSAGES_SHOWN = 20;
@@ -44,7 +45,7 @@ function PassageItem({
       <div className="flex min-w-0 items-center gap-2 text-xs">
         <span
           className="shrink-0 tabular-nums"
-          title="Its number in the search result the model was given"
+          title={translate("assistantUi.page.its_number_in_the_search_result_the_model_was_given")}
         >
           #{number}
         </span>

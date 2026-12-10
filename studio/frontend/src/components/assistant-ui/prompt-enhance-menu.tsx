@@ -53,6 +53,7 @@ import {
   useState,
 } from "react";
 import { ListScrollbar } from "./composer-model-picker/list-scrollbar";
+import { translate } from "@/i18n";
 
 const ENHANCE_DRAFT_SOURCE = Symbol("prompt-enhance");
 
@@ -389,7 +390,7 @@ export function PromptEnhanceSubmenu({
             </DropdownMenuItem>
             <Input
               autoFocus={true}
-              placeholder="Name (optional)"
+              placeholder={translate("assistantUi.page.name_optional")}
               value={draft.name}
               onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             />
@@ -461,7 +462,7 @@ export function PromptEnhanceSubmenu({
                   <Textarea
                     ref={describeRef}
                     autoFocus={true}
-                    placeholder="Describe your change..."
+                    placeholder={translate("assistantUi.page.describe_your_change")}
                     value={describe}
                     onChange={(e) => setDescribe(e.target.value)}
                     onKeyDown={(e) => {
@@ -494,7 +495,7 @@ export function PromptEnhanceSubmenu({
                 </>
               ) : (
                 <Input
-                  placeholder="Describe your change..."
+                  placeholder={translate("assistantUi.page.describe_your_change")}
                   value={describe}
                   onChange={(e) => setDescribe(e.target.value)}
                   onKeyDown={(e) => {

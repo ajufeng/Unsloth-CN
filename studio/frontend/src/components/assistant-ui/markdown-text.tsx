@@ -5,7 +5,7 @@
 
 import { openImageViewer } from "@/components/image-viewer";
 import { filesOpenInBrowser, openFileInBrowser } from "@/features/browser";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import {
   ArtifactCard,
   readIncompleteInfo,
@@ -349,7 +349,7 @@ const MarkdownImage = memo(function MarkdownImage(props: ComponentProps<"img">) 
       {!failedNow && resolved ? (
         <button
           type="button"
-          title="Download image"
+          title={translate("assistantUi.page.download_image")}
           className="aui-chat-icon-btn absolute right-2 bottom-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background/90 opacity-0 backdrop-blur-sm transition-all duration-200 group-hover:opacity-100"
           onClick={async () => {
             // Reuse fetched bytes under the desktop CSP.
@@ -385,7 +385,7 @@ function SandboxVideo({ url, label }: { url: string; label: string }) {
       className="my-4 block max-w-full"
     >
       {state.status === "failed" ? (
-        <span className="text-xs text-muted-foreground">Video not available</span>
+        <span className="text-xs text-muted-foreground">{translate("assistantUi.page.video_not_available")}</span>
       ) : state.status === "loaded" ? (
         <video
           src={state.url}
@@ -400,7 +400,7 @@ function SandboxVideo({ url, label }: { url: string; label: string }) {
         <span
           role="status"
           aria-busy="true"
-          aria-label="Loading video…"
+          aria-label={translate("assistantUi.page.loading_video")}
           className="block aspect-video w-full max-w-xl rounded-lg bg-muted/20"
         />
       )}
@@ -742,7 +742,7 @@ function MermaidCopyButton({ source }: { source: string }) {
     <button
       type="button"
       className="absolute top-3.5 right-20 z-20 cursor-pointer text-muted-foreground transition-all hover:text-foreground"
-      title="Copy Mermaid source"
+      title={translate("assistantUi.page.copy_mermaid_source")}
       onClick={async () => {
         if (!(await copyToClipboard(source))) {
           return;
@@ -866,7 +866,7 @@ export function CodeBlockActions({
         <button
           type="button"
           className={ACTION_BUTTON_CLASS}
-          title="Download file"
+          title={translate("assistantUi.page.download_file")}
           disabled={disabled}
           onClick={() => {
             downloadTextFile(
@@ -880,7 +880,7 @@ export function CodeBlockActions({
         <button
           type="button"
           className={ACTION_BUTTON_CLASS}
-          title="Copy code"
+          title={translate("assistantUi.page.copy_code")}
           disabled={disabled}
           onClick={async () => {
             const text = typeof source === "function" ? source() : source;
@@ -1011,7 +1011,7 @@ function StreamdownBlockContent(props: BlockProps) {
         : null;
     if (htmlSource) {
       return (
-        <ArtifactCard code={htmlSource} title="HTML preview" source="fence" />
+        <ArtifactCard code={htmlSource} title={translate("assistantUi.page.html_preview")} source="fence" />
       );
     }
 

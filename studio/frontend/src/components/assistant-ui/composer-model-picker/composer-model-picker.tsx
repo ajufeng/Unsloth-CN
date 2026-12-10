@@ -93,6 +93,7 @@ import {
   isStandaloneGgufPath,
 } from "@/features/hub/lib/model-identity";
 import { isHuggingFaceOffline } from "@/features/hub/lib/network";
+import { translate } from "@/i18n";
 import {
   AUDIO_CATALOG,
   ConnectedModelInfoDialog,
@@ -1223,7 +1224,7 @@ function QuantStatus({
   const tags: ReactNode[] = [];
   if (onDevice && loaded) {
     tags.push(
-      <Hint key="loaded" label="Loaded">
+      <Hint key="loaded" label={translate("assistantUi.page.loaded")}>
         <span className="grid size-[calc(14px*var(--ui-space-scale,1))] shrink-0 place-items-center">
           <span className="size-[calc(6px*var(--ui-space-scale,1))] rounded-full bg-status-success" />
         </span>
@@ -1236,26 +1237,26 @@ function QuantStatus({
       <StatusTag
         key="loaded"
         tone="loaded"
-        label="Loaded"
+        label={translate("assistantUi.page.loaded")}
         lead={
           <span className="size-[calc(5px*var(--ui-space-scale,1))] rounded-full bg-current" />
         }
       />,
     );
   } else if (variant.downloaded) {
-    tags.push(<StatusTag key="downloaded" tone="green" label="Downloaded" />);
+    tags.push(<StatusTag key="downloaded" tone="green" label={translate("assistantUi.page.downloaded")} />);
   } else if (variant.partial === true) {
     tags.push(
       <StatusTag
         key="partial"
         tone="amber"
-        label="Partial"
+        label={translate("assistantUi.page.partial")}
         hint={PARTIAL_HINT.variant}
       />,
     );
   } else if (recommended) {
     tags.push(
-      <StatusTag key="recommended" tone="accent" label="Recommended" />,
+      <StatusTag key="recommended" tone="accent" label={translate("assistantUi.page.recommended")} />,
     );
   }
   if ((loaded || variant.downloaded) && variant.update_available) {
@@ -1263,7 +1264,7 @@ function QuantStatus({
       <StatusTag
         key="update"
         tone="amber"
-        label="Update"
+        label={translate("assistantUi.page.update")}
         hint={onUpdate ? UPDATE_PRESS_HINT : UPDATE_HINT}
         onPress={onUpdate}
       />,
@@ -1703,7 +1704,7 @@ function SearchField({
       {draft ? (
         <button
           type="button"
-          aria-label="Clear search"
+          aria-label={translate("assistantUi.page.clear_search")}
           // Keeps focus in the search box.
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
@@ -4820,12 +4821,12 @@ export function ComposerModelPicker({
               {row.loaded ? (
                 <LoadedDot />
               ) : isChosen && row.kind === "external" ? (
-                <LoadedDot label="In use" />
+                <LoadedDot label={translate("assistantUi.page.in_use")} />
               ) : row.kind === "hub" && row.onDevice ? (
-                <Hint label="On device">
+                <Hint label={translate("assistantUi.page.on_device")}>
                   <span
                     role="img"
-                    aria-label="On device"
+                    aria-label={translate("assistantUi.page.on_device")}
                     className="grid size-[calc(14px*var(--ui-space-scale,1))] shrink-0 place-items-center"
                   >
                     <span className="size-[calc(5px*var(--ui-space-scale,1))] rounded-full bg-status-success" />
@@ -4842,14 +4843,14 @@ export function ComposerModelPicker({
             ) : null}
             {row.partial ? (
               <AmberTag
-                label="Partial"
+                label={translate("assistantUi.page.partial")}
                 hint={
                   row.resumable ? PARTIAL_HINT.resumable : PARTIAL_HINT.restart
                 }
               />
             ) : headerUpdates.length > 0 ? (
               <AmberTag
-                label="Update"
+                label={translate("assistantUi.page.update")}
                 hint={pressHeaderUpdate ? UPDATE_PRESS_HINT : UPDATE_HINT}
                 onPress={pressHeaderUpdate}
               />
@@ -5009,7 +5010,7 @@ export function ComposerModelPicker({
                   />
                   <ModelLoadSettingsAction
                     ariaLabel={`Run settings for ${row.label}`}
-                    tooltip="Load settings"
+                    tooltip={translate("assistantUi.page.load_settings")}
                     savedFor={savedTarget}
                     onConfigure={() => openSettings(row)}
                     className={cn(ACTION_ROUND, actionClass, TOUCH_IN_MENU)}
@@ -5075,7 +5076,7 @@ export function ComposerModelPicker({
                   />
                   <ModelLoadSettingsAction
                     ariaLabel={`Settings for ${row.label}`}
-                    tooltip="Model settings"
+                    tooltip={translate("assistantUi.page.model_settings")}
                     onConfigure={() => openConnectedSettings(row)}
                     className={cn(ACTION_ROUND, actionClass, TOUCH_IN_MENU)}
                     iconClassName="composer-row-icon"
@@ -5261,7 +5262,7 @@ export function ComposerModelPicker({
         ) : null}
         <ModelLoadSettingsAction
           ariaLabel={`Run settings for ${row.label} ${variant.quant}`}
-          tooltip="Load settings"
+          tooltip={translate("assistantUi.page.load_settings")}
           savedFor={quantConfigTarget}
           onConfigure={() => openConfig(quantConfigTarget)}
           className={cn(button, reveal, TOUCH_ACTION)}
@@ -5649,7 +5650,7 @@ export function ComposerModelPicker({
             collapsed={collapsedSections.has(sectionKey(row.tab))}
             onToggle={() => toggleSection(row.tab)}
             trailing={
-              <Hint label="Connection settings">
+              <Hint label={translate("assistantUi.page.connection_settings")}>
                 <button
                   type="button"
                   tabIndex={-1}
@@ -5736,7 +5737,7 @@ export function ComposerModelPicker({
 
   const formatGroup = (value: FormatFilter, withMedia: boolean) => (
     <>
-      <DropdownMenuLabel className={MENU_LABEL}>Format</DropdownMenuLabel>
+      <DropdownMenuLabel className={MENU_LABEL}>{translate("assistantUi.page.format")}</DropdownMenuLabel>
       <DropdownMenuRadioGroup
         value={value}
         onValueChange={(next) => setFormatFilter(next as FormatFilter)}
@@ -5810,7 +5811,7 @@ export function ComposerModelPicker({
               {modelLoading || pending ? (
                 <Spinner className="size-[calc(14px*var(--ui-space-scale,1))] shrink-0" />
               ) : chosenName && chosenEjectable ? (
-                <Hint label="Eject model">
+                <Hint label={translate("assistantUi.page.eject_model")}>
                   {/* biome-ignore lint/a11y/useKeyWithClickEvents: mouse-only shortcut; keyboard and screen readers eject from the panel. */}
                   <span
                     aria-hidden={true}
@@ -5985,7 +5986,7 @@ export function ComposerModelPicker({
               <div
                 ref={setTabStrip}
                 role="tablist"
-                aria-label="Model sources"
+                aria-label={translate("assistantUi.page.model_sources")}
                 className="composer-tab-strip flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
                 onWheel={(event) => {
                   // A mouse wheel scrolls the tabs sideways; a trackpad already does.
@@ -6048,10 +6049,10 @@ export function ComposerModelPicker({
                 </Button>
               ) : null}
               {chosenName && !noThinking && !smallScreen ? (
-                <Hint label="Collapse">
+                <Hint label={translate("assistantUi.page.collapse")}>
                   <button
                     type="button"
-                    aria-label="Collapse the model list"
+                    aria-label={translate("assistantUi.page.collapse_the_model_list")}
                     aria-expanded={true}
                     onClick={() => toggleExpanded(false)}
                     className="grid size-[calc(26px*var(--ui-space-scale,1))] shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground max-md:size-9"
@@ -6087,7 +6088,7 @@ export function ComposerModelPicker({
                           ? "Search connected models"
                           : `Search ${viewedTab?.label ?? ""} models`
                 }
-                aria-label="Search models"
+                aria-label={translate("assistantUi.page.search_models")}
                 aria-controls="composer-model-picker-list"
                 aria-activedescendant={
                   highlight && active >= 0 && active < shownRows.length
@@ -6179,10 +6180,10 @@ export function ComposerModelPicker({
                 </NonModalDropdownMenu>
               ) : null}
               {source && viewed === CONNECTED_TAB ? (
-                <Hint label="Connections">
+                <Hint label={translate("assistantUi.page.connections")}>
                   <button
                     type="button"
-                    aria-label="Open connection settings"
+                    aria-label={translate("assistantUi.page.open_connection_settings")}
                     onClick={() => {
                       setOpen(false);
                       useSettingsDialogStore
@@ -6224,7 +6225,7 @@ export function ComposerModelPicker({
                   {formatGroup(formatFilter, false)}
                   <DropdownMenuSeparator />
                   <Hint
-                    label="Hides models larger than this device's memory budget. Downloaded models stay visible."
+                    label={translate("assistantUi.page.hides_models_larger_than_this_device_s_memory_budget_downloa")}
                     side="left"
                   >
                     <DropdownMenuItem
@@ -6260,7 +6261,7 @@ export function ComposerModelPicker({
                 </NonModalDropdownMenu>
               ) : null}
               {source && connectionId ? (
-                <Hint label="Connection settings">
+                <Hint label={translate("assistantUi.page.connection_settings")}>
                   <button
                     type="button"
                     aria-label={`Open ${viewedTab?.label ?? ""} connection settings`}
@@ -6283,10 +6284,10 @@ export function ComposerModelPicker({
                 viewed !== DEVICE_TAB &&
                 viewed !== RECOMMENDED_TAB &&
                 viewed !== CONNECTED_TAB ? (
-                <Hint label="Model hub">
+                <Hint label={translate("assistantUi.page.model_hub")}>
                   <button
                     type="button"
-                    aria-label="Open the Model hub"
+                    aria-label={translate("assistantUi.page.open_the_model_hub")}
                     onClick={() => {
                       setOpen(false);
                       void navigate({
@@ -6347,7 +6348,7 @@ export function ComposerModelPicker({
               )}
               <span className="truncate">{chosenName}</span>
               {!pending && chosenLoaded ? (
-                <Hint label="Loaded">
+                <Hint label={translate("assistantUi.page.loaded")}>
                   <span className="size-[calc(6px*var(--ui-space-scale,1))] shrink-0 rounded-full bg-status-success" />
                 </Hint>
               ) : null}
@@ -6394,7 +6395,7 @@ export function ComposerModelPicker({
           >
             {showThinkingSwitch ? (
               <SwitchRow
-                label="Thinking"
+                label={translate("assistantUi.page.thinking")}
                 hint={
                   reasoning.lockedOn
                     ? "Always on"
@@ -6409,7 +6410,7 @@ export function ComposerModelPicker({
             ) : null}
             {showPreserve ? (
               <SwitchRow
-                label="Preserve thinking"
+                label={translate("assistantUi.page.preserve_thinking")}
                 checked={reasoning.preserve}
                 disabled={reasoning.disabled}
                 onChange={reasoning.setPreserve}
@@ -6417,7 +6418,7 @@ export function ComposerModelPicker({
             ) : null}
             {showFastSwitch ? (
               <SwitchRow
-                label="Fast mode"
+                label={translate("assistantUi.page.fast_mode")}
                 checked={reasoning.fast}
                 onChange={reasoning.setFast}
               />
@@ -6425,7 +6426,7 @@ export function ComposerModelPicker({
             {showEffort ? (
               <div className="px-3 pt-0.5 pb-1.5">
                 <EffortSlider
-                  title="Effort"
+                  title={translate("assistantUi.page.effort")}
                   hint={
                     <>
                       Select effort
@@ -6436,12 +6437,12 @@ export function ComposerModelPicker({
                   }
                   accessory={
                     reasoning.supportsFast ? (
-                      <Hint label="Fast mode">
+                      <Hint label={translate("assistantUi.page.fast_mode")}>
                         <button
                           type="button"
                           role="switch"
                           aria-checked={reasoning.fast}
-                          aria-label="Fast mode"
+                          aria-label={translate("assistantUi.page.fast_mode")}
                           onClick={() => reasoning.setFast(!reasoning.fast)}
                           className={cn(
                             "grid size-[calc(32px*var(--ui-space-scale,1))] shrink-0 place-items-center rounded-full transition-colors hover:bg-sidebar-accent",

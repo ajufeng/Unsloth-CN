@@ -21,6 +21,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "lucide-react";
 import { type ReactElement, useEffect, useState } from "react";
+import { translate } from "@/i18n";
 
 const READ_FAILED = "Failed to read the multiple models setting";
 const SAVE_FAILED = "Failed to save the multiple models setting";
@@ -116,7 +117,7 @@ export function MultiModelPanel(): ReactElement | null {
       type="button"
       onClick={togglePanel}
       aria-expanded={panelOpen}
-      aria-label="Switching options"
+      aria-label={translate("apiMonitor.page.switching_options")}
       className="inline-flex align-middle rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
     >
       <ChevronDownIcon
@@ -132,9 +133,9 @@ export function MultiModelPanel(): ReactElement | null {
     <CompactRowsContext.Provider value={true}>
       <div className="flex flex-col">
         <SettingsRow
-          label="Load multiple models"
+          label={translate("apiMonitor.page.load_multiple_models")}
           badge={expander}
-          hint="Keep several models loaded at once. Off: loading a chat, speech, image or video model unloads the other ones."
+          hint={translate("apiMonitor.page.keep_several_models_loaded_at_once_off_loading_a_chat_speech_image_or_video_model_unloads_the_other_ones")}
           below={
             error ? (
               <span
@@ -150,7 +151,7 @@ export function MultiModelPanel(): ReactElement | null {
             checked={on}
             disabled={busy}
             onCheckedChange={(next) => void toggle(next)}
-            aria-label="Load multiple models"
+            aria-label={translate("apiMonitor.page.load_multiple_models")}
           />
         </SettingsRow>
         {on && panelOpen ? <ModelAutoSwitchSection compact={true} /> : null}

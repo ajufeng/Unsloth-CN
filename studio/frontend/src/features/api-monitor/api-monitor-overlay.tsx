@@ -54,6 +54,7 @@ import {
 } from "./panel-placement";
 import { computeStats } from "./use-api-monitor";
 import { ExpandArrowsIcon } from "@/lib/expand-icons";
+import { translate } from "@/i18n";
 
 const OPEN_POLL_MS = 1500;
 // The body scrolls, so the grip may shrink below content size (the hardware monitor's floor).
@@ -480,8 +481,8 @@ function ApiMonitorPanel({
             <button
               type="button"
               onClick={close}
-              title="Close"
-              aria-label="Close API monitor"
+              title={translate("apiMonitor.page.close")}
+              aria-label={translate("apiMonitor.page.close_api_monitor")}
               className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-nav-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" strokeWidth={1.75} />
@@ -515,18 +516,18 @@ function ApiMonitorPanel({
             {/* Soft tile, as the Hub and Train pages group readouts. */}
             <div className="grid grid-cols-4 rounded-md bg-muted/45 pt-[calc(11.5px*var(--ui-space-scale,1))] pb-[calc(8.5px*var(--ui-space-scale,1))] dark:bg-background/45">
               <StatCell
-                label="In flight"
+                label={translate("apiMonitor.page.in_flight")}
                 value={stats.active.toLocaleString()}
                 tone={stats.active > 0 ? "active" : undefined}
               />
-              <StatCell label="Requests" value={stats.total.toLocaleString()} />
+              <StatCell label={translate("apiMonitor.page.requests")} value={stats.total.toLocaleString()} />
               <StatCell
-                label="Errors"
+                label={translate("apiMonitor.page.errors")}
                 value={stats.errors.toLocaleString()}
                 tone={stats.errors > 0 ? "error" : undefined}
               />
               <StatCell
-                label="Avg time"
+                label={translate("apiMonitor.page.avg_time")}
                 value={
                   stats.avgDurationMs == null
                     ? "--"
@@ -593,7 +594,7 @@ function ApiMonitorPanel({
                       type="button"
                       data-entry-id={entry.id}
                       onClick={() => openApiPage(entry.id)}
-                      title="Inspect this request on the API page"
+                      title={translate("apiMonitor.page.inspect_this_request_on_the_api_page")}
                       className="flex h-9 w-full min-w-0 items-center gap-2.5 rounded-md px-3 text-left transition-colors hover:bg-nav-surface-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                     >
                       {cells}
@@ -624,7 +625,7 @@ function ApiMonitorPanel({
             setAutoOpen(false);
             close();
           }}
-          title="Turn it back on in Settings, under API"
+          title={translate("apiMonitor.page.turn_it_back_on_in_settings_under_api")}
           className="mt-1.5 shrink-0 w-full rounded-md py-1 text-ui-11 tracking-nav text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           Stop opening this automatically

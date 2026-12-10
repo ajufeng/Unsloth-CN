@@ -5,6 +5,7 @@ import { type CSSProperties, useLayoutEffect, useState } from "react";
 
 import { PanelResizeHandle } from "@/components/ui/panel-resize-handle";
 import { createPanelWidthStore } from "@/hooks/use-panel-width";
+import { translate } from "@/i18n";
 
 const LIST_MIN = 260;
 const DETAIL_MIN = 420;
@@ -67,7 +68,7 @@ export function useRequestLogSplit() {
         target={() => grid}
         cssVar="--api-log-list-width"
         measure={() => width}
-        label="Resize request list"
+        label={translate("apiMonitor.page.resize_request_list")}
         toggleLabel="Resize request list"
         hideTooltip={true}
         dataSlot="api-log-split-handle"

@@ -16,6 +16,7 @@ import {
   buildApiExample,
 } from "../api-sampling-example";
 import { ApiExampleBox, useApiExampleChoices } from "./api-example-box";
+import { translate } from "@/i18n";
 
 export function ApiExampleDialog({
   open,
@@ -58,7 +59,7 @@ export function ApiExampleDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="corner-squircle dialog-soft-surface gap-5 sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>API example</DialogTitle>
+          <DialogTitle>{translate("apiMonitor.page.api_example")}</DialogTitle>
           <DialogDescription>
             A request to <span className="font-mono">{model}</span> with the
             sampling it gets when a request leaves these out. Send your own

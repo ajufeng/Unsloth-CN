@@ -83,6 +83,10 @@ test("the mounted monitor reflects a mode change made in Settings", async () => 
       "@/features/settings/components/model-auto-switch-section": {},
       "@/features/settings/components/settings-row": { CompactRowsContext: { Provider: "provider" } },
       "@/lib/utils": { cn: () => "" },
+      "@/i18n": {
+        useT: () => (key: string) => key,
+        translate: (key: string) => key,
+      },
       "lucide-react": {},
     },
   );

@@ -29,6 +29,7 @@ import {
 import { toast } from "sonner";
 import { forgetModelOverride } from "../forget-model-override";
 import { useSingleLine } from "../use-single-line";
+import { translate } from "@/i18n";
 
 function plural(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? "" : "s"}`;
@@ -271,12 +272,12 @@ export function SavedModelSettingsPanel(): ReactElement {
                   size="icon-sm"
                   className="shrink-0 text-destructive hover:text-destructive"
                   aria-label={`Forget settings for ${modelId}`}
-                  title="Forget these settings"
+                  title={translate("apiMonitor.page.forget_these_settings")}
                   disabled={forgetting.has(modelId)}
                   onClick={() => void forget(modelId)}
                 >
                   {forgetting.has(modelId) ? (
-                    <Spinner label="Forgetting" />
+                    <Spinner label={translate("apiMonitor.page.forgetting")} />
                   ) : (
                     <HugeiconsIcon icon={TrashIcon} strokeWidth={1.75} />
                   )}

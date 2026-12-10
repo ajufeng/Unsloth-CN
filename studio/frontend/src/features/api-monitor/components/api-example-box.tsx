@@ -15,6 +15,7 @@ import {
   apiExampleLanguage,
   apiExampleShikiLanguage,
 } from "../api-sampling-example";
+import { translate } from "@/i18n";
 
 export interface ApiExampleChoices {
   language: ApiExampleLanguage;
@@ -63,11 +64,11 @@ export function ApiExampleBox({
     <ExampleCodeBox
       code={code}
       language={apiExampleShikiLanguage(choices.language, choices.os)}
-      label="Example request"
+      label={translate("apiMonitor.page.example_request")}
       redactFromReload={hasRealKey}
       pills={
         <ExampleToggle
-          label="Language"
+          label={translate("apiMonitor.page.language")}
           value={choices.language}
           options={API_EXAMPLE_LANGUAGES}
           onChange={choices.setLanguage}

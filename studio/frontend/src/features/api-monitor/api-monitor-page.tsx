@@ -2,7 +2,7 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import { useTimeFormat, withTimeFormat } from "@/lib/time-format";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { useAppShellReadySignal } from "@/components/app-readiness";
 import { GuidedTour, useGuidedTourController } from "@/features/tour";
 import { useRequestLogSplit } from "./request-log-split";
@@ -474,7 +474,7 @@ function Banner({
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label={translate("apiMonitor.page.dismiss")}
           className="-my-0.5 shrink-0 rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100"
         >
           <HugeiconsIcon
@@ -617,7 +617,7 @@ const RequestRow = memo(function RequestRow({
             {entryDuration(entry)}
           </span>
           {speed ? (
-            <span className="flex items-center gap-1" title="Generation speed">
+            <span className="flex items-center gap-1" title={translate("apiMonitor.page.generation_speed")}>
               <HugeiconsIcon
                 icon={SpeedMeterIcon}
                 strokeWidth={1.75}
@@ -824,7 +824,7 @@ function RequestDetail({
       </header>
 
       <MetricGroup
-        title="Timing"
+        title={translate("apiMonitor.page.timing")}
         items={[
           { label: "Started", value: formatTime(entry.started_at) },
           { label: "Total time", value: entryDuration(entry) },
@@ -843,7 +843,7 @@ function RequestDetail({
       />
 
       <MetricGroup
-        title="Tokens"
+        title={translate("apiMonitor.page.tokens")}
         items={[
           {
             label: "Input (prompt)",
@@ -878,19 +878,19 @@ function RequestDetail({
       />
 
       {entry.error ? (
-        <PayloadBlock title="Error" body={entry.error} tone="error" />
+        <PayloadBlock title={translate("apiMonitor.page.error")} body={entry.error} tone="error" />
       ) : null}
 
       <PayloadBlock
         key={`${entry.id}:prompt`}
-        title="Prompt"
+        title={translate("apiMonitor.page.prompt")}
         body={prompt}
         truncated={entry.prompt_truncated && detail?.prompt == null}
         loading={loading}
       />
       <PayloadBlock
         key={`${entry.id}:reply`}
-        title="Reply"
+        title={translate("apiMonitor.page.reply")}
         body={reply}
         truncated={entry.reply_truncated && !detailIsCurrent}
         loading={loading}
@@ -1452,7 +1452,7 @@ export function ApiMonitorPage(): ReactElement {
       <>
         <dl className={FACT_CELL}>
           {used != null && windowSize ? (
-            <Fact label="Context">
+            <Fact label={translate("apiMonitor.page.context")}>
               <ContextUsageChip
                 ringFirst={true}
                 pinOnClick={true}
@@ -1470,7 +1470,7 @@ export function ApiMonitorPage(): ReactElement {
         </dl>
         <dl className={FACT_CELL}>
           {rowStats.tokensPerSecond != null ? (
-            <Fact label="Speed" icon={SpeedMeterIcon}>
+            <Fact label={translate("apiMonitor.page.speed")} icon={SpeedMeterIcon}>
               <span className="tabular-nums">
                 {rowStats.tokensPerSecond.toFixed(1)} tok/s
               </span>
@@ -1479,7 +1479,7 @@ export function ApiMonitorPage(): ReactElement {
         </dl>
         <dl className={FACT_CELL}>
           {rowStats.avgDurationMs != null ? (
-            <Fact label="Total time, average per request" icon={Clock01Icon}>
+            <Fact label={translate("apiMonitor.page.total_time_average_per_request")} icon={Clock01Icon}>
               <span className="tabular-nums">
                 {formatDuration(rowStats.avgDurationMs)}
               </span>
@@ -1487,7 +1487,7 @@ export function ApiMonitorPage(): ReactElement {
           ) : null}
         </dl>
         <dl className={FACT_CELL}>
-          <Fact label="Requests" icon={ArrowDataTransferVerticalIcon}>
+          <Fact label={translate("apiMonitor.page.requests")} icon={ArrowDataTransferVerticalIcon}>
             <span className="tabular-nums">{formatCount(rowStats.total)}</span>
             {rowStats.errors > 0 ? (
               <span className="tabular-nums text-red-600 dark:text-red-400">
@@ -1569,13 +1569,13 @@ export function ApiMonitorPage(): ReactElement {
               each request live.
             </p>
           </div>
-          <ToolbarTooltip label="API settings">
+          <ToolbarTooltip label={translate("apiMonitor.page.api_settings")}>
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={openApiSettings}
-              aria-label="API settings"
+              aria-label={translate("apiMonitor.page.api_settings")}
               className="size-8 rounded-full text-muted-foreground hover:bg-[color-mix(in_oklab,var(--foreground)_calc(10%*var(--contrast-wash-gain,1)),transparent)] hover:text-foreground dark:hover:bg-[color-mix(in_oklab,var(--foreground)_calc(14%*var(--contrast-wash-gain,1)),transparent)]"
             >
               <HugeiconsIcon
@@ -1616,7 +1616,7 @@ export function ApiMonitorPage(): ReactElement {
                   </span>
                   <CopyButton
                     value={baseUrl}
-                    label="Copy API base URL"
+                    label={translate("apiMonitor.page.copy_api_base_url")}
                     revealOnHover={true}
                   />
                 </div>
@@ -1758,22 +1758,22 @@ export function ApiMonitorPage(): ReactElement {
         ) : null}
 
         <section
-          aria-label="Traffic summary"
+          aria-label={translate("apiMonitor.page.traffic_summary")}
           className="elevated-card grid grid-cols-2 gap-px overflow-hidden bg-border/60 @xl/page:grid-cols-3 @5xl/page:grid-cols-6 dark:bg-background"
         >
           <Stat
-            label="In flight"
+            label={translate("apiMonitor.page.in_flight")}
             value={formatCount(modelStats.active)}
             tone={modelStats.active > 0 ? "active" : "default"}
             hint={queued > 0 ? `${formatCount(queued)} queued` : undefined}
           />
           <Stat
-            label="Requests"
+            label={translate("apiMonitor.page.requests")}
             value={formatCount(modelStats.total)}
             hint={loggingDisabled ? "recording off" : "in the recent log"}
           />
           <Stat
-            label="Errors"
+            label={translate("apiMonitor.page.errors")}
             value={formatCount(modelStats.errors)}
             tone={modelStats.errors > 0 ? "error" : "default"}
             hint={
@@ -1783,7 +1783,7 @@ export function ApiMonitorPage(): ReactElement {
             }
           />
           <Stat
-            label="Avg latency"
+            label={translate("apiMonitor.page.avg_latency")}
             value={formatDuration(modelStats.avgDurationMs)}
             hint={
               modelStats.maxDurationMs != null
@@ -1792,16 +1792,16 @@ export function ApiMonitorPage(): ReactElement {
             }
           />
           <Stat
-            label="Generation speed"
+            label={translate("apiMonitor.page.generation_speed")}
             value={
               modelStats.tokensPerSecond == null
                 ? "–"
                 : `${modelStats.tokensPerSecond.toFixed(1)} tok/s`
             }
-            hint="while decoding"
+            hint={translate("apiMonitor.page.while_decoding")}
           />
           <Stat
-            label="Tokens"
+            label={translate("apiMonitor.page.tokens")}
             value={formatCount(modelStats.totalTokens)}
             hint={`${formatCount(modelStats.inputTokens)} in · ${formatCount(modelStats.outputTokens)} out`}
           />
@@ -1826,14 +1826,14 @@ export function ApiMonitorPage(): ReactElement {
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search requests"
-                aria-label="Search API requests"
-                title="Matches the model, endpoint, prompt, reply or error"
+                placeholder={translate("apiMonitor.page.search_requests")}
+                aria-label={translate("apiMonitor.page.search_api_requests")}
+                title={translate("apiMonitor.page.matches_the_model_endpoint_prompt_reply_or_error")}
                 className="pl-8"
               />
             </div>
             <nav
-              aria-label="Filter by status"
+              aria-label={translate("apiMonitor.page.filter_by_status")}
               className="-my-2 flex max-w-full gap-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]!"
             >
               {STATUS_FILTERS.map((option) => {
@@ -1873,13 +1873,13 @@ export function ApiMonitorPage(): ReactElement {
                 onValueChange={setModelFilter}
               >
                 <SelectTrigger
-                  aria-label="Filter by model"
+                  aria-label={translate("apiMonitor.page.filter_by_model")}
                   className="h-9 max-w-64 rounded-full"
                 >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL_MODELS}>All models</SelectItem>
+                  <SelectItem value={ALL_MODELS}>{translate("apiMonitor.page.all_models")}</SelectItem>
                   {loggedModels.map((model) => (
                     <SelectItem key={model} value={model}>
                       {npuName(model) ?? model}
@@ -1923,14 +1923,14 @@ export function ApiMonitorPage(): ReactElement {
                   )}
                 </Button>
               </ToolbarTooltip>
-              <ToolbarTooltip label="Refresh">
+              <ToolbarTooltip label={translate("apiMonitor.page.refresh")}>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
                   onClick={refresh}
                   disabled={refreshing}
-                  aria-label="Refresh"
+                  aria-label={translate("apiMonitor.page.refresh")}
                   className="rounded-full"
                 >
                   <HugeiconsIcon
@@ -1940,7 +1940,7 @@ export function ApiMonitorPage(): ReactElement {
                   />
                 </Button>
               </ToolbarTooltip>
-              <ToolbarTooltip label="Clear log">
+              <ToolbarTooltip label={translate("apiMonitor.page.clear_log")}>
                 <Button
                   type="button"
                   variant="ghost"
@@ -1950,7 +1950,7 @@ export function ApiMonitorPage(): ReactElement {
                     setSelectedId(null);
                     void clear();
                   }}
-                  aria-label="Clear log"
+                  aria-label={translate("apiMonitor.page.clear_log")}
                   className="rounded-full text-red-500/80 hover:text-red-500 dark:text-red-400/80 dark:hover:text-red-400"
                 >
                   <HugeiconsIcon

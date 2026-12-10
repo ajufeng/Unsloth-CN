@@ -18,6 +18,7 @@ import { MODAL_SURFACE, useSurfaceRef } from "@/lib/surface-registry";
 import { cn } from "@/lib/utils";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { translate } from "@/i18n";
 
 const DialogPortalContainerContext = createContext<HTMLElement | null>(null);
 
@@ -155,7 +156,7 @@ function DialogContent({
                 size="icon-sm"
               >
                 <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{translate("ui.page.close")}</span>
               </Button>
             </DialogPrimitive.Close>
           )}
@@ -195,7 +196,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">{translate("ui.page.close")}</Button>
         </DialogPrimitive.Close>
       )}
     </div>

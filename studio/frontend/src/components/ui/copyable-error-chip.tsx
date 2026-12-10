@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { Copy01Icon } from "@/lib/copy-icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useRef, useState } from "react";
+import { translate } from "@/i18n";
 
 interface CopyableErrorChipProps {
   message: string;
@@ -62,7 +63,7 @@ export function CopyableErrorChip({
         className="w-[min(36rem,calc(100vw-1rem))] gap-2"
       >
         <div className="flex items-start justify-between gap-2">
-          <span className="text-xs font-medium text-destructive">Error</span>
+          <span className="text-xs font-medium text-destructive">{translate("ui.page.error")}</span>
           <button
             type="button"
             onClick={handleCopy}

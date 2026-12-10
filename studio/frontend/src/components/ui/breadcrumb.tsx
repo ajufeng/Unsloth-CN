@@ -8,6 +8,7 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
+import { translate } from "@/i18n";
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -108,7 +109,7 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={2} />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{translate("ui.page.more")}</span>
     </span>
   );
 }

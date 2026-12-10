@@ -12,13 +12,14 @@ import {
   type PickToastPhase,
   type PickToastProgress,
 } from "@/lib/diffusion-pick-toast";
+import { translate } from "@/i18n";
 
 function describePick(phase: PickToastPhase, progress: PickToastProgress | null, modelName?: string) {
   if (phase === "downloading") {
     return (
       <ModelLoadDescription
-        title={modelName ? `Downloading ${modelName}…` : "Downloading model…"}
-        message="The model loads once its files are downloaded."
+        title={modelName ? translate("diffusionPick.page.downloading_name", { name: modelName }) : translate("diffusionPick.page.downloading_model")}
+        message={translate("diffusionPick.page.the_model_loads_once_its_files_are_downloaded")}
         progressPercent={
           progress ? (progress.downloadedBytes / progress.totalBytes) * 100 : null
         }
@@ -33,31 +34,31 @@ function describePick(phase: PickToastPhase, progress: PickToastProgress | null,
   if (phase === "queued") {
     return (
       <ModelLoadDescription
-        title={modelName ? `Download queued: ${modelName}` : "Download queued"}
-        message="It starts once the current download finishes."
+        title={modelName ? translate("diffusionPick.page.download_queued_name", { name: modelName }) : translate("diffusionPick.page.download_queued")}
+        message={translate("diffusionPick.page.it_starts_once_the_current_download_finishes")}
       />
     );
   }
   if (phase === "waiting") {
     return (
       <ModelLoadDescription
-        title={modelName ? `Downloaded ${modelName}` : "Model downloaded"}
-        message="It loads once the other downloads finish."
+        title={modelName ? translate("diffusionPick.page.downloaded_name", { name: modelName }) : translate("diffusionPick.page.model_downloaded")}
+        message={translate("diffusionPick.page.it_loads_once_the_other_downloads_finish")}
       />
     );
   }
   if (phase === "ready") {
     return (
       <ModelLoadDescription
-        title={modelName ? `Downloaded ${modelName}` : "Model downloaded"}
-        message="It loads when you return to this page."
+        title={modelName ? translate("diffusionPick.page.downloaded_name", { name: modelName }) : translate("diffusionPick.page.model_downloaded")}
+        message={translate("diffusionPick.page.it_loads_when_you_return_to_this_page")}
       />
     );
   }
   return (
     <ModelLoadDescription
-      title={modelName ? `Preparing ${modelName} download…` : "Preparing download…"}
-      message="Checking which files this model needs."
+      title={modelName ? translate("diffusionPick.page.preparing_name_download", { name: modelName }) : translate("diffusionPick.page.preparing_download")}
+      message={translate("diffusionPick.page.checking_which_files_this_model_needs")}
     />
   );
 }

@@ -384,7 +384,7 @@ export const ResultCard = memo(function ResultCard({
       key: "updated",
       node: (
         <span className="shrink-0">
-          <span className="hidden @[26rem]:inline">Updated </span>
+          <span className="hidden @[26rem]:inline">{translate("hub.page.updated")} </span>
           {formatRelativeLong(row.result.updatedAt)}
         </span>
       ),

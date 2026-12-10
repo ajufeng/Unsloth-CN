@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import { prefersReducedMotion } from "@/features/settings/stores/appearance-custom-store"
 import { setTheme } from "@/features/settings/stores/theme-store"
 import { isWebKitGTK } from "./theme-view-transition"
+import { translate } from "@/i18n";
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
   duration?: number
@@ -113,7 +114,7 @@ export const AnimatedThemeToggler = ({
       {...props}
     >
       {isDark ? <HugeiconsIcon icon={Sun03Icon} strokeWidth={2} /> : <HugeiconsIcon icon={Moon02Icon} strokeWidth={2} />}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{translate("ui.page.toggle_theme")}</span>
     </button>
   )
 }

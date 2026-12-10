@@ -52,6 +52,7 @@ import { embeddedSummary } from "./source-folder-copy";
 import { type RagUploadItem, useRagDocuments } from "./use-rag-documents";
 import { useSourceDrop } from "./use-source-drop";
 import { useUploadQueue } from "./use-upload-queue";
+import { translate } from "@/i18n";
 
 type View =
   | { kind: "list" }
@@ -331,21 +332,21 @@ export function KnowledgeBaseManager({
           ) : showForm ? (
             <div className="flex flex-col gap-4">
               <div className="grid gap-2">
-                <Label htmlFor="kb-name">Name</Label>
+                <Label htmlFor="kb-name">{translate("rag.page.name")}</Label>
                 <Input
                   id="kb-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Product docs"
+                  placeholder={translate("rag.page.e_g_product_docs")}
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="kb-description">Description</Label>
+                <Label htmlFor="kb-description">{translate("rag.page.description")}</Label>
                 <Textarea
                   id="kb-description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Optional. What this knowledge base contains."
+                  placeholder={translate("rag.page.optional_what_this_knowledge_base_contains")}
                   rows={3}
                 />
               </div>
@@ -396,7 +397,7 @@ export function KnowledgeBaseManager({
                       <button
                         type="button"
                         onClick={() => openDocuments(kb)}
-                        title="Open to add or remove documents"
+                        title={translate("rag.page.open_to_add_or_remove_documents")}
                         className="-my-1 -ml-2 flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                       >
                         <span className="block min-w-0 flex-1">
@@ -422,7 +423,7 @@ export function KnowledgeBaseManager({
                           variant="ghost"
                           size="icon"
                           onClick={() => startEdit(kb)}
-                          aria-label="Rename knowledge base"
+                          aria-label={translate("rag.page.rename_knowledge_base")}
                         >
                           <HugeiconsIcon icon={Edit03Icon} className="size-3.5" />
                         </Button>
@@ -431,7 +432,7 @@ export function KnowledgeBaseManager({
                           variant="ghost"
                           size="icon"
                           onClick={() => setConfirmingDelete(kb)}
-                          aria-label="Delete knowledge base"
+                          aria-label={translate("rag.page.delete_knowledge_base")}
                         >
                           <HugeiconsIcon icon={TrashIcon} className="size-3.5" />
                         </Button>
@@ -452,7 +453,7 @@ export function KnowledgeBaseManager({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete knowledge base</AlertDialogTitle>
+            <AlertDialogTitle>{translate("rag.page.delete_knowledge_base")}</AlertDialogTitle>
             <AlertDialogDescription>
               Delete{" "}
               <span className="font-medium text-foreground">
@@ -462,7 +463,7 @@ export function KnowledgeBaseManager({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("rag.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

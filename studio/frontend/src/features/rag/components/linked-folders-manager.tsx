@@ -43,6 +43,7 @@ import type {
   LinkedFolderSkipReason,
 } from "../types/rag";
 import { useLinkedFolders } from "./use-linked-folders";
+import { translate } from "@/i18n";
 
 export const FOLDER_CARD_CLASS =
   "overflow-hidden rounded-xl border border-border bg-background dark:border-transparent dark:bg-[rgb(255_255_255_/_calc(0.06*var(--contrast-wash-gain,1)))]";
@@ -172,8 +173,8 @@ export function LinkedFoldersManager({
     <Dialog open={serverPickerOpen} onOpenChange={setServerPickerOpen}>
       <DialogContent className="flex flex-col gap-4">
         <DialogHeader>
-          <DialogTitle>Link a server folder</DialogTitle>
-          <DialogDescription>Choose a source folder available on this server.</DialogDescription>
+          <DialogTitle>{translate("rag.page.link_a_server_folder")}</DialogTitle>
+          <DialogDescription>{translate("rag.page.choose_a_source_folder_available_on_this_server")}</DialogDescription>
         </DialogHeader>
         <ul className="flex max-h-72 flex-col gap-1 overflow-y-auto">
           {manager.serverFolders.map((folder) => (
@@ -271,7 +272,7 @@ export function LinkedFoldersManager({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Unlink folder and remove indexed documents?</AlertDialogTitle>
+          <AlertDialogTitle>{translate("rag.page.unlink_folder_and_remove_indexed_documents")}</AlertDialogTitle>
           <AlertDialogDescription>
             This will unlink &quot;{removeIndexFolder?.name}&quot; and remove all
             documents it manages from the index. The files on disk will not be
@@ -279,7 +280,7 @@ export function LinkedFoldersManager({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{translate("rag.page.cancel")}</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={() => {
@@ -303,7 +304,7 @@ export function LinkedFoldersManager({
           {manager.loading && manager.folders.length === 0 ? (
             <div className={cn(rowClass, "text-ui-13 text-muted-foreground")}>
               <Spinner className="size-4 shrink-0" />
-              <span>Loading folders…</span>
+              <span>{translate("rag.page.loading_folders")}</span>
             </div>
           ) : (
             manager.folders.map((folder) => {
@@ -371,7 +372,7 @@ export function LinkedFoldersManager({
               disabled={!canLink || manager.mutating}
               onClick={addFolder}
               // The title is the tooltip saying why it is disabled, which would otherwise be read as the name.
-              aria-label="Add folder"
+              aria-label={translate("rag.page.add_folder")}
               title={
                 canLink
                   ? manager.desktopSupported ? "Choose a local folder" : "Choose a server folder"
@@ -391,7 +392,7 @@ export function LinkedFoldersManager({
                   className="size-4 shrink-0 text-muted-foreground"
                 />
               )}
-              <span>Add folder</span>
+              <span>{translate("rag.page.add_folder")}</span>
             </button>
           ) : null}
         </div>

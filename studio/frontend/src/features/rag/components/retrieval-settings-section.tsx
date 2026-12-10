@@ -18,6 +18,7 @@ import {
 } from "@/features/chat/stores/chat-runtime-store";
 import { ChevronDownStandardIcon } from "@/lib/chevron-icons";
 import { cn } from "@/lib/utils";
+import { translate } from "@/i18n";
 
 const MODE_LABEL: Record<RagMode, string> = {
   hybrid: "Hybrid",
@@ -106,7 +107,7 @@ export function RetrievalSettingsSection() {
             icon={ChevronDownStandardIcon}
             iconClassName="size-3.5"
             className="panel-select-trigger w-full"
-            aria-label="Search mode"
+            aria-label={translate("rag.page.search_mode")}
           >
             <SelectValue />
           </SelectTrigger>
@@ -133,7 +134,7 @@ export function RetrievalSettingsSection() {
           max={20}
           step={1}
           onValueChange={([value]) => setRagTopK(value)}
-          aria-label="Number of passages to retrieve"
+          aria-label={translate("rag.page.number_of_passages_to_retrieve")}
         />
       </div>
 
@@ -159,11 +160,11 @@ export function RetrievalSettingsSection() {
             { value: "off", label: "Off" },
           ]}
           onValueChange={setRagAutoInject}
-          ariaLabel="Auto-retrieve documents"
+          ariaLabel={translate("rag.page.auto_retrieve_documents")}
           size="compact"
         />
         <SliderRow
-          label="Auto-retrieve threshold"
+          label={translate("rag.page.auto_retrieve_threshold")}
           value={ragAutoInjectMinScore}
           min={0}
           max={1}
@@ -192,7 +193,7 @@ export function RetrievalSettingsSection() {
         <Switch
           checked={ragOcrScanned}
           onCheckedChange={setRagOcrScanned}
-          aria-label="OCR scanned pages"
+          aria-label={translate("rag.page.ocr_scanned_pages")}
           className="mt-[calc(var(--text-ui-13)*0.2615)]"
         />
       </div>
@@ -214,7 +215,7 @@ export function RetrievalSettingsSection() {
         <Switch
           checked={ragCaptionFigures}
           onCheckedChange={setRagCaptionFigures}
-          aria-label="Describe figures and charts"
+          aria-label={translate("rag.page.describe_figures_and_charts")}
           className="mt-[calc(var(--text-ui-13)*0.2615)]"
         />
       </div>

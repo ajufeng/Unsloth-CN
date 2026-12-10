@@ -29,6 +29,7 @@ import {
 import type { KnowledgeBase } from "../types/rag";
 import { EmbeddingModelMenuChip, EmbeddingModelMenuList } from "./embedding-model-menu-picker";
 import { KnowledgeBaseDialog } from "./knowledge-base-dialog";
+import { translate } from "@/i18n";
 
 // Dims but stays interactive (so retrieval can be turned off) while the model cannot run it.
 export function KnowledgeBaseComposerButton({
@@ -115,13 +116,13 @@ export function KnowledgeBaseComposerButton({
           <button
             type="button"
             className="composer-pill-btn"
-            data-pill-label="Files"
+            data-pill-label={translate("rag.page.files")}
             data-active={ragDisabled ? "false" : "true"}
-            aria-label="Retrieval source"
+            aria-label={translate("rag.page.retrieval_source")}
           >
             <span
               role="button"
-              aria-label="Turn off retrieval"
+              aria-label={translate("rag.page.turn_off_retrieval")}
               tabIndex={-1}
               onPointerDown={(e) => {
                 if (e.currentTarget.closest('[data-pill-compact="true"]')) return;
@@ -141,7 +142,7 @@ export function KnowledgeBaseComposerButton({
               />
               <HugeiconsIcon icon={Cancel01Icon} className="composer-pill-x" />
             </span>
-            <span>Files</span>
+            <span>{translate("rag.page.files")}</span>
             <HugeiconsIcon icon={ChevronDownStandardIcon} strokeWidth={1.5} className="composer-pill-caret size-[calc(15px*var(--ui-space-scale,1))]" />
           </button>
         </DropdownMenuTrigger>
@@ -166,7 +167,7 @@ export function KnowledgeBaseComposerButton({
               <>
                 <DropdownMenuItem onSelect={() => setRagPanelHidden(false)} className="gap-2.5">
                   <FileGlyph strokeWidth={1.75} />
-                  <span className="truncate">Show files</span>
+                  <span className="truncate">{translate("rag.page.show_files")}</span>
                   {ragPanelFileCount > 0 ? (
                     <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 text-ui-12 font-medium tabular-nums text-muted-foreground">
                       {ragPanelFileCount}
@@ -177,7 +178,7 @@ export function KnowledgeBaseComposerButton({
               </>
             ) : null}
             <DropdownMenuLabel className="flex items-center justify-between gap-3">
-              <span className="shrink-0">Retrieve from</span>
+              <span className="shrink-0">{translate("rag.page.retrieve_from")}</span>
               {isOwner ? <EmbeddingModelMenuChip onOpen={() => setView("embedding")} /> : null}
             </DropdownMenuLabel>
             <DropdownMenuItem
@@ -188,7 +189,7 @@ export function KnowledgeBaseComposerButton({
                   : "relative"
               }
             >
-              <span className="truncate">This thread's documents</span>
+              <span className="truncate">{translate("rag.page.this_thread_s_documents")}</span>
               {ragSource.type === "thread" ? (
                 <HugeiconsIcon
                   icon={Tick02Icon}

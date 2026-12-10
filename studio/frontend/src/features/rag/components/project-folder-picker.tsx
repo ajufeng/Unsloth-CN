@@ -30,6 +30,7 @@ import {
   type StagedFolder,
   stageFolder,
 } from "./link-staged-folders";
+import { translate } from "@/i18n";
 
 export function ProjectFolderPicker({
   folders,
@@ -96,7 +97,7 @@ export function ProjectFolderPicker({
 
   return (
     <div className="min-w-0 space-y-2.5">
-      <p className="text-ui-15 font-medium text-foreground">Source folders</p>
+      <p className="text-ui-15 font-medium text-foreground">{translate("rag.page.source_folders")}</p>
       <div className={FOLDER_CARD_CLASS}>
         {folders.map((folder) => (
           <div key={folder.token} className={FOLDER_ROW_CLASS}>
@@ -132,7 +133,7 @@ export function ProjectFolderPicker({
           type="button"
           disabled={!supported || picking || disabled}
           onClick={() => void add()}
-          aria-label="Add folder"
+          aria-label={translate("rag.page.add_folder")}
           title={
             supported
               ? "Choose a local folder"
@@ -152,7 +153,7 @@ export function ProjectFolderPicker({
               className="size-4 shrink-0 text-muted-foreground"
             />
           )}
-          <span>Add folder</span>
+          <span>{translate("rag.page.add_folder")}</span>
         </button>
       </div>
       <p className="px-1 text-ui-11 text-muted-foreground">

@@ -37,6 +37,7 @@ import {
 } from "./use-rag-documents";
 import { useUploadQueue } from "./use-upload-queue";
 import { linkedFolderDocumentsSummary } from "./source-folder-copy";
+import { translate } from "@/i18n";
 
 export function ProjectSourcesPanel({ projectId }: { projectId: string }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -161,7 +162,7 @@ export function ProjectSourcesPanel({ projectId }: { projectId: string }) {
       className="text-muted-foreground"
       disabled={loading}
       onClick={pickFolder}
-      title="Upload every supported file in a folder. Linking a folder that stays in sync needs the desktop app."
+      title={translate("rag.page.upload_every_supported_file_in_a_folder_linking_a_folder_that_stays_in_sync_needs_the_desktop_app")}
     >
       <HugeiconsIcon icon={FolderAddIcon} data-icon="inline-start" />
       Add folder
@@ -235,7 +236,7 @@ export function ProjectSourcesPanel({ projectId }: { projectId: string }) {
           <div className="flex items-center justify-between gap-3">
             <p
               className="text-sm text-muted-foreground"
-              title="Files added to this project, counting each file from a source folder. A folder that is still syncing adds its files as it reaches them."
+              title={translate("rag.page.files_added_to_this_project_counting_each_file_from_a_source_folder_a_folder_that_is_still_syncing_adds_its_files_as_it_reaches_them")}
             >
               {documents.length === 1
                 ? "1 source"

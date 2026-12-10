@@ -88,6 +88,7 @@ import {
   listProjectDocuments,
   listThreadDocuments,
 } from "../api/rag-api";
+import { translate } from "@/i18n";
 import { useRagAvailabilityStore } from "../api/rag-availability";
 import { type RagDocument, isLinkedFolderManaged } from "../types/rag";
 import {
@@ -319,7 +320,7 @@ function LinkedFolderCard({
         <span className="shrink-0 text-muted-foreground tabular-nums">
           {indexing > 0 ? `${docs.length - indexing}/${docs.length}` : docs.length}
         </span>
-        <span className="sr-only">linked folder, shared with the project</span>
+        <span className="sr-only">{translate("rag.page.linked_folder_shared_with_the_project")}</span>
       </div>
     );
   }
@@ -348,7 +349,7 @@ function LinkedFolderCard({
                 <HugeiconsIcon icon={Folder02Icon} strokeWidth={1.5} className="size-6" />
               )}
               <span>{summary.label}</span>
-              <span className="sr-only">linked folder, shared with the project</span>
+              <span className="sr-only">{translate("rag.page.linked_folder_shared_with_the_project")}</span>
             </span>
           }
         />
@@ -917,8 +918,8 @@ function AttachmentTargetMenu({
         <button
           type="button"
           disabled={disabled}
-          aria-label="Choose where attached files go"
-          title="Choose where attached files go"
+          aria-label={translate("rag.page.choose_where_attached_files_go")}
+          title={translate("rag.page.choose_where_attached_files_go")}
           className="composer-pill-btn attachment-target-pill shrink-0 gap-1 !text-foreground/70 pl-3 pr-1.5"
         >
           <span className="text-ui-12">
@@ -935,7 +936,7 @@ function AttachmentTargetMenu({
         align="end"
         className="unsloth-plus-menu w-[calc(328px*var(--ui-space-scale,1))]"
       >
-        <DropdownMenuLabel>New files go to</DropdownMenuLabel>
+        <DropdownMenuLabel>{translate("rag.page.new_files_go_to")}</DropdownMenuLabel>
         {ATTACHMENT_TARGETS.map((target) => (
           <DropdownMenuItem
             key={target.value}
@@ -1444,10 +1445,10 @@ export function ThreadDocumentsBar({
       <ChatFilesPanel
         key="files"
         icon={FileSearchIcon}
-        title="Chat with files"
+        title={translate("rag.page.chat_with_files")}
         titleSuffix="(RAG)"
         count={countSuffix}
-        info="Add or drop documents, spreadsheets, slides, e-books, email or code. The model searches them as you chat and cites what it uses."
+        info={translate("rag.page.add_or_drop_documents_spreadsheets_slides_e_books_email_or_code_the_model_searches_them_as_you_chat_and_cites_what_it_uses")}
         onDropItems={queueAttach}
         dropDisabledReason={busyReason}
         onClose={() => setRagPanelHidden(true)}
@@ -1456,7 +1457,7 @@ export function ThreadDocumentsBar({
           ragToolDisabled && fileCount > 0 ? (
             <span
               className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-ui-11 text-muted-foreground"
-              title="The selected model can't search documents, so these files aren't used. Pick a model with tool support to use them."
+              title={translate("rag.page.the_selected_model_can_t_search_documents_so_these_files_aren_t_used_pick_a_model_with_tool_support_to_use_them")}
             >
               Not used
             </span>
@@ -1553,7 +1554,7 @@ export function ThreadDocumentsBar({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove from project sources</AlertDialogTitle>
+            <AlertDialogTitle>{translate("rag.page.remove_from_project_sources")}</AlertDialogTitle>
             <AlertDialogDescription>
               Remove "{removingShared?.filename}"? Every chat in this project
               loses it, and the file and its indexed content are deleted. This
@@ -1561,7 +1562,7 @@ export function ThreadDocumentsBar({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("rag.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 const doc = removingShared;

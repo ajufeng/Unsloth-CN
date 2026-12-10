@@ -38,6 +38,7 @@ import {
   stagedFromIntent,
 } from "./staged-source";
 import { resolveVisionOverrides } from "./vision-overrides";
+import { translate } from "@/i18n";
 
 export type { StagedSource };
 
@@ -298,7 +299,7 @@ export function ProjectSourceDropzone({
 
   return (
     <div className="space-y-2.5">
-      <p className="text-ui-15 font-medium text-foreground">Sources</p>
+      <p className="text-ui-15 font-medium text-foreground">{translate("rag.page.sources")}</p>
       <div
         ref={nativeDropRef}
         // preventDefault even while disabled, or the browser navigates to the file and kills uploads.
@@ -367,7 +368,7 @@ export function ProjectSourceDropzone({
         {staged.length === 0 ? (
           <button
             type="button"
-            aria-label="Add sources"
+            aria-label={translate("rag.page.add_sources")}
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
             className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl px-6 py-12 text-center transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"

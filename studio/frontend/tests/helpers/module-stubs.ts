@@ -8,6 +8,16 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import ts from "@typescript/typescript6";
 
+import { englishMessage } from "./kit.ts";
+
+/** Components now read their UI text through the i18n layer; render it as English. */
+const i18nStub = {
+  useT: () => (key: string) => englishMessage(key),
+  translate: (key: string) => englishMessage(key),
+  useLocale: () => "en",
+  getLocale: () => "en",
+};
+
 export type StubElement = {
   type: unknown;
   props: Record<string, unknown>;
@@ -45,6 +55,7 @@ export function loadWithStubs<T>(
   const loaded = { exports: {} as T };
   const requireStub = (specifier: string): unknown => {
     if (specifier in stubs) return stubs[specifier];
+    if (specifier === "@/i18n") return i18nStub;
     // Opt-in so unrelated new imports do not break tests; off by default to keep the throw.
     if (options.relativePassthrough && specifier.startsWith(".")) {
       return loadWithStubs(resolveSibling(path, specifier), stubs, options);

@@ -26,6 +26,7 @@ import {
   openRunConfigTarget,
 } from "./link-lifecycle";
 import { isKnownNonGgufModel, isRunConfigModelInput } from "./target";
+import { translate } from "@/i18n";
 
 export function SharedRunConfigLinkEditor({
   pending,
@@ -116,7 +117,7 @@ export function SharedRunConfigLinkEditor({
     >
       <DialogContent className="content-start gap-5">
         <DialogHeader>
-          <DialogTitle>Choose a GGUF model</DialogTitle>
+          <DialogTitle>{translate("modelPicker.page.choose_a_gguf_model")}</DialogTitle>
           <DialogDescription>
             This link contains settings without a model. Enter a Hugging Face
             GGUF model ID, a local GGUF path on the machine running Unsloth, or
@@ -143,7 +144,7 @@ export function SharedRunConfigLinkEditor({
             <Input
               id="shared-run-model"
               autoComplete="off"
-              placeholder="owner/model-GGUF or local GGUF path"
+              placeholder="owner/model-GGUF 或本地 GGUF 路径"
               value={modelInput}
               onChange={(event) => setModelInput(event.target.value)}
             />

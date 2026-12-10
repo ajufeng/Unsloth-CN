@@ -22,6 +22,7 @@ import { isEngineReady } from "../api/engines";
 import { useManagedEngineOfferStore } from "../hooks/managed-engine-offer";
 import { useEngines } from "../hooks/use-engines";
 import { EngineInstall } from "./inference-engines";
+import { useT } from "@/i18n";
 
 const QUANTIZATION_NAMES: Record<string, string> = {
   "compressed-tensors": "compressed-tensors",
@@ -34,6 +35,7 @@ const QUANTIZATION_NAMES: Record<string, string> = {
 
 /** Root-mounted: a Default-engine load only vLLM / SGLang can run waits here for an engine. */
 export function ManagedEngineOfferDialog() {
+  const t = useT();
   const open = useManagedEngineOfferStore((s) => s.open);
   const modelName = useManagedEngineOfferStore((s) => s.modelName);
   const offer = useManagedEngineOfferStore((s) => s.offer);
@@ -127,7 +129,7 @@ export function ManagedEngineOfferDialog() {
           </div>
         )}
         <AlertDialogFooter className="group-data-[size=sm]/alert-dialog-content:flex sm:justify-center">
-          <AlertDialogCancel variant="ghost">Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant="ghost">{t("modelPicker.page.cancel")}</AlertDialogCancel>
           {ready.map((engine) => (
             <AlertDialogAction
               variant="dark"

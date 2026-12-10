@@ -52,9 +52,9 @@ export function englishMessage(key: string): string {
 }
 
 // Namespaces whose components now call t(): their English lives in the bundle.
-const DENORMALIZED = "(?:images|video|audio|export)\\.page\\.\\w+";
+const DENORMALIZED = "(?:images|video|audio|export|modelPicker)\\.page\\.\\w+";
 
-function withMessageText(source: string): string {
+export function withMessageText(source: string): string {
   const text = englishText();
   return source.replace(
     new RegExp(`\\{?((?:t|translate)\\("(${DENORMALIZED})"\\))\\}?`, "g"),

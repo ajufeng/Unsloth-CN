@@ -23,6 +23,7 @@ import {
 } from "@/features/chat/provider-capabilities";
 import { type ReactNode, useSyncExternalStore } from "react";
 import { connectedModelMarks } from "./connected-model-meta";
+import { useT } from "@/i18n";
 
 const MODALITY_LABELS: Record<string, string> = {
   text: "Text",
@@ -75,6 +76,7 @@ export function ConnectedModelInfoDialog({
   isReasoningProvider?: boolean;
   reasoningConfig?: CustomReasoningConfig;
 }) {
+  const t = useT();
   // The catalogue can land after this renders.
   useSyncExternalStore(subscribeModelCatalog, modelCatalogVersion);
   const entry = resolveModelCatalogEntry(providerType, modelId);
@@ -120,37 +122,37 @@ export function ConnectedModelInfoDialog({
         </DialogHeader>
 
         <div className="-mt-2 divide-y divide-border/50">
-          <Field label="Model ID">
+          <Field label={t("modelPicker.page.model_id")}>
             {/* break-all, not break-words: an id has no spaces to break at. */}
             <span className="break-all font-mono">{modelId}</span>
           </Field>
-          <Field label="Connection">{providerName}</Field>
+          <Field label={t("modelPicker.page.connection")}>{providerName}</Field>
           {baseUrl ? (
-            <Field label="Endpoint">
+            <Field label={t("modelPicker.page.endpoint")}>
               <span className="break-all font-mono">{baseUrl}</span>
             </Field>
           ) : null}
-          <Field label="Accepts">{inputs}</Field>
+          <Field label={t("modelPicker.page.accepts")}>{inputs}</Field>
           {generates.length > 0 ? (
-            <Field label="Generates">{generates.join(" · ")}</Field>
+            <Field label={t("modelPicker.page.generates")}>{generates.join(" · ")}</Field>
           ) : null}
-          <Field label="Context window">
+          <Field label={t("modelPicker.page.context_window")}>
             {entry?.contextLength ? (
               <span className="tabular-nums">
                 {tokens(entry.contextLength)}
               </span>
             ) : (
-              <Unset>Not published</Unset>
+              <Unset>{t("modelPicker.page.not_published")}</Unset>
             )}
           </Field>
-          <Field label="Max output">
+          <Field label={t("modelPicker.page.max_output")}>
             {publishedMaxOutput ? (
               <span className="tabular-nums">{tokens(publishedMaxOutput)}</span>
             ) : (
-              <Unset>Follows the connection</Unset>
+              <Unset>{t("modelPicker.page.follows_the_connection")}</Unset>
             )}
           </Field>
-          <Field label="Reasoning">
+          <Field label={t("modelPicker.page.reasoning")}>
             {reasoning.supportsReasoning ? (
               <>
                 {effortLevels.length > 0

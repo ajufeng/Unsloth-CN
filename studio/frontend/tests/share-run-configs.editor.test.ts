@@ -11,6 +11,7 @@ import type * as LinkEditor from "../src/features/model-picker/sharing/link-edit
 import type * as LinkHandler from "../src/features/model-picker/sharing/link-handler.tsx";
 import type * as ShareDialog from "../src/features/model-picker/sharing/share-dialog.tsx";
 import {
+  englishMessage,
   installLocalStorageFake,
   readSrc,
   registerBundlerResolver,
@@ -105,6 +106,10 @@ function load<T>(file: string, stubs: Record<string, unknown> = {}) {
       },
     },
     "react/jsx-runtime": stubJsxRuntime(),
+    "@/i18n": {
+      useT: () => (key: string) => englishMessage(key),
+      translate: (key: string) => englishMessage(key),
+    },
     "../model-config/model-config-draft": {
       modelConfigDraftKey,
       isExtraArgsHydratedForDraft: () => false,

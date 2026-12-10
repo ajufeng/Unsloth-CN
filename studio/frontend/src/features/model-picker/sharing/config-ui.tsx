@@ -16,6 +16,7 @@ import {
 import { scheduleRunConfigImport } from "./import-config";
 import { type RunConfigImport, runConfigInbox } from "./inbox";
 import { ShareRunConfigDialog } from "./share-dialog";
+import { useT } from "@/i18n";
 
 export function SharedRunConfigActions({
   target,
@@ -38,6 +39,7 @@ export function SharedRunConfigActions({
   className: string;
   onImport: (imported: RunConfigImport) => void;
 }) {
+  const t = useT();
   const [sharing, setSharing] = useState(false);
   const pending = useSyncExternalStore(
     runConfigInbox.subscribe,
@@ -62,8 +64,8 @@ export function SharedRunConfigActions({
         size="icon-sm"
         variant="outline"
         className={className}
-        aria-label="Share"
-        title="Share"
+        aria-label={t("modelPicker.page.share")}
+        title={t("modelPicker.page.share")}
         disabled={!ready || disabled}
         onClick={() => setSharing(true)}
       >

@@ -285,6 +285,7 @@ import { MemoryEstimateRow } from "./memory-estimate-row";
 import type { ModelPickTarget } from "./model-selector/types";
 import type { ModelConfigFocus } from "../model-config/model-config-handoff";
 import { reconcileTensorSplit } from "@/hooks/gpu-tensor-split";
+import { translate } from "@/i18n";
 import {
   NumericValueInput,
   type NumericValueInputHandle,
@@ -487,7 +488,7 @@ function ChatTemplateSetting({
   return (
     <div className={ROW_CLASS}>
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className={LABEL_CLASS}>Chat Template</span>
+        <span className={LABEL_CLASS}>{translate("modelPicker.page.chat_template")}</span>
         <InfoHint>
           {readOnly
             ? "Preview the model's chat template. This backend cannot take a custom one."
@@ -637,8 +638,8 @@ function GgufContextLengthSetting({
       type="button"
       onClick={() => onChange(0)}
       className="inline-flex size-[calc(18px*var(--ui-space-scale,1))] shrink-0 items-center justify-center rounded-full text-muted-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      aria-label="Reset context to Auto"
-      title="Reset to Auto"
+      aria-label={translate("modelPicker.page.reset_context_to_auto")}
+      title={translate("modelPicker.page.reset_to_auto")}
     >
       <HugeiconsIcon icon={ArrowTurnBackwardIcon} className="size-4" strokeWidth={2} />
     </button>
@@ -646,7 +647,7 @@ function GgufContextLengthSetting({
   const label = (
     // The hint and reset float after the label, so the slider's left gap counts from its text.
     <div className="relative flex shrink-0 items-center">
-      <span className={LABEL_CLASS}>Context</span>
+      <span className={LABEL_CLASS}>{translate("modelPicker.page.context")}</span>
       <span className="absolute left-full ml-1.5 flex items-center gap-1">
         <InfoHint>
           The model&apos;s context window. Auto (a full bar) picks one that
@@ -681,7 +682,7 @@ function GgufContextLengthSetting({
           keyed.current = false;
         }}
         className={stacked ? undefined : "ml-12 mr-7 min-w-0 flex-1"}
-        aria-label="Context"
+        aria-label={translate("modelPicker.page.context")}
         thumbValueText={(v) =>
           !(isMaxPosition(v) && value === 0)
             ? `${(isMaxPosition(v) ? max : v).toLocaleString()} tokens`
@@ -704,7 +705,7 @@ function GgufContextLengthSetting({
         displayValue={isAuto ? "Auto" : undefined}
         emptyOnFocus={isAuto && autoValue == null}
         placeholder={isAuto ? "Auto" : undefined}
-        ariaLabel="Context"
+        ariaLabel={translate("modelPicker.page.context")}
         className={NUMBER_INPUT_CLASS}
         fixedWidth={true}
         size={8}
@@ -877,15 +878,15 @@ function GpuMemorySettings({
     <>
       <div className={isDiffusion ? "hidden" : ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>GPU Memory</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.gpu_memory")}</span>
           <InfoHint>
             <div className="flex flex-col gap-1.5">
               <div>
-                <span className="font-medium">Default:</span> Unsloth fits the
+                <span className="font-medium">{translate("modelPicker.page.default")}</span> Unsloth fits the
                 model and context to your GPUs.
               </div>
               <div>
-                <span className="font-medium">Manual:</span> set GPU Layers
+                <span className="font-medium">{translate("modelPicker.page.manual")}</span> set GPU Layers
                 yourself.
               </div>
             </div>
@@ -917,8 +918,8 @@ function GpuMemorySettings({
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="menu-soft-surface ring-0 border-0 rounded-lg">
-            <SelectItem value="auto">Default</SelectItem>
-            <SelectItem value="manual">Manual</SelectItem>
+            <SelectItem value="auto">{translate("modelPicker.page.default_2")}</SelectItem>
+            <SelectItem value="manual">{translate("modelPicker.page.manual_2")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -928,7 +929,7 @@ function GpuMemorySettings({
       {!isDiffusion && isManual && (
         <>
           <AdvancedGpuSlider
-            label="GPU Layers"
+            label={translate("modelPicker.page.gpu_layers")}
             inputRef={gpuLayersInputRef}
             value={Math.max(GPU_LAYERS_AUTO, Math.min(gpuLayers, gpuLayersMax))}
             min={GPU_LAYERS_AUTO}
@@ -944,7 +945,7 @@ function GpuMemorySettings({
           />
           {showMoeSlider && (
             <AdvancedGpuSlider
-              label="MoE Layers on CPU"
+              label={translate("modelPicker.page.moe_layers_on_cpu")}
               inputRef={moeLayersInputRef}
               value={Math.min(nCpuMoe, moeLayersMax)}
               min={0}
@@ -963,7 +964,7 @@ function GpuMemorySettings({
       {showGpuPicker && (
         <div className="space-y-2">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>GPUs</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.gpus")}</span>
             <InfoHint>
               Unsloth picks GPUs automatically. Checking them here limits it to
               those.
@@ -1111,16 +1112,16 @@ function MlxOffloadSettings({
     <>
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>Disk Offload</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.disk_offload")}</span>
           <InfoHint>
             <div className="flex flex-col gap-1.5">
               <div>
-                <span className="font-medium">Default:</span> Unsloth reads
+                <span className="font-medium">{translate("modelPicker.page.default")}</span> Unsloth reads
                 parts of the model from disk only when it would not otherwise
                 fit in memory.
               </div>
               <div>
-                <span className="font-medium">Manual:</span> set how much of
+                <span className="font-medium">{translate("modelPicker.page.manual")}</span> set how much of
                 each part stays on disk.
               </div>
             </div>
@@ -1147,7 +1148,7 @@ function MlxOffloadSettings({
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="menu-soft-surface ring-0 border-0 rounded-lg">
-            <SelectItem value="auto">Default</SelectItem>
+            <SelectItem value="auto">{translate("modelPicker.page.default_2")}</SelectItem>
             <SelectItem value="manual" disabled={!isManual && !decided}>
               Manual
             </SelectItem>
@@ -1199,7 +1200,7 @@ function AdvancedSettingsToggle({
         className="shrink-0"
         checked={checked}
         onCheckedChange={onCheckedChange}
-        aria-label="Show advanced settings"
+        aria-label={translate("modelPicker.page.show_advanced_settings")}
       />
     </div>
   );
@@ -1265,12 +1266,12 @@ function VisionRow({
   return (
     <div className={ROW_CLASS}>
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className={LABEL_CLASS}>Vision</span>
+        <span className={LABEL_CLASS}>{translate("modelPicker.page.vision")}</span>
         <InfoHint>{hint}</InfoHint>
       </div>
       <Switch
         className="shrink-0"
-        aria-label="Vision"
+        aria-label={translate("modelPicker.page.vision")}
         checked={!config.disableVision}
         onCheckedChange={(checked) => update({ disableVision: !checked })}
       />
@@ -1299,7 +1300,7 @@ function ReasoningBudgetRows({
     <>
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>Reasoning Budget</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.reasoning_budget")}</span>
           <InfoHint>{hint}</InfoHint>
         </div>
         {/* Blank, not -1: a literal -1 made the next digit typed read -15 and clamp back. */}
@@ -1309,7 +1310,7 @@ function ReasoningBudgetRows({
           max={2_147_483_647}
           step={1}
           value={config.reasoningBudget === -1 ? "" : config.reasoningBudget}
-          placeholder="unlimited"
+          placeholder={translate("modelPicker.page.unlimited")}
           onChange={(event) => {
             const raw = event.target.value;
             if (raw === "") {
@@ -1323,14 +1324,14 @@ function ReasoningBudgetRows({
               });
             }
           }}
-          aria-label="Reasoning Budget"
+          aria-label={translate("modelPicker.page.reasoning_budget")}
           className={NUMBER_INPUT_CLASS}
         />
       </div>
 
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS_WRAP}>Reasoning Budget Message</span>
+          <span className={LABEL_CLASS_WRAP}>{translate("modelPicker.page.reasoning_budget_message")}</span>
           <InfoHint>
             Optional text added before the end-of-thinking tag when the budget
             runs out.
@@ -1339,13 +1340,13 @@ function ReasoningBudgetRows({
         <input
           type="text"
           value={config.reasoningBudgetMessage}
-          placeholder="None"
+          placeholder={translate("modelPicker.page.none")}
           onChange={(event) => {
             if (isReasoningBudgetMessageValid(event.target.value)) {
               update({ reasoningBudgetMessage: event.target.value });
             }
           }}
-          aria-label="Reasoning Budget Message"
+          aria-label={translate("modelPicker.page.reasoning_budget_message")}
           className={TEXT_INPUT_CLASS}
         />
       </div>
@@ -1398,7 +1399,7 @@ function BatchCountRow({
         max={max}
         step={1}
         value={value ?? ""}
-        placeholder="auto"
+        placeholder={translate("modelPicker.page.auto")}
         onChange={(event) => {
           const raw = event.target.value;
           if (raw === "") {
@@ -1455,7 +1456,7 @@ function ParallelSlotsRow({
   return (
     <div className={ROW_CLASS}>
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className={LABEL_CLASS}>Parallel Slots</span>
+        <span className={LABEL_CLASS}>{translate("modelPicker.page.parallel_slots")}</span>
         <InfoHint>{hint}</InfoHint>
       </div>
       <input
@@ -1482,7 +1483,7 @@ function ParallelSlotsRow({
             });
           }
         }}
-        aria-label="Parallel decode slots"
+        aria-label={translate("modelPicker.page.parallel_decode_slots")}
         className={NUMBER_INPUT_CLASS}
       />
     </div>
@@ -1522,7 +1523,7 @@ function MlxSpeculativeRows({
     <>
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS_WRAP}>Speculative Decoding</span>
+          <span className={LABEL_CLASS_WRAP}>{translate("modelPicker.page.speculative_decoding")}</span>
           <InfoHint>
             Faster generation. Auto uses the first cached drafter (an MTP head
             or assistant, then DFlash2, DFlash, DSpark, EAGLE-3), tunes the
@@ -1566,7 +1567,7 @@ function MlxSpeculativeRows({
       {DRAFT_N_MAX_SPEC_TYPES.has(mode) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Draft Tokens</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.draft_tokens")}</span>
             <InfoHint>
               Tokens per draft: up to the drafter's depth (3 for MTP heads),
               every step drafts exactly this many, even when plain decoding would
@@ -1582,7 +1583,7 @@ function MlxSpeculativeRows({
             max={16}
             step={1}
             value={config.specDraftNMax ?? ""}
-            placeholder="auto"
+            placeholder={translate("modelPicker.page.auto")}
             onChange={(event) => {
               const parsed = Number.parseInt(event.target.value, 10);
               update(
@@ -1593,7 +1594,7 @@ function MlxSpeculativeRows({
                 }),
               );
             }}
-            aria-label="Speculative decoding draft tokens"
+            aria-label={translate("modelPicker.page.speculative_decoding_draft_tokens")}
             className={NUMBER_INPUT_CLASS}
           />
         </div>
@@ -1601,7 +1602,7 @@ function MlxSpeculativeRows({
       {DRAFTER_MODEL_SPEC_TYPES.has(mode) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Drafter</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.drafter")}</span>
             <InfoHint>
               A drafter from the local Hugging Face cache that fits this
               model. Auto uses the model's own head or the first cached drafter
@@ -1622,13 +1623,13 @@ function MlxSpeculativeRows({
               animateRadius={false}
               icon={ChevronDownStandardIcon}
               iconClassName="size-3.5"
-              aria-label="Speculative decoding drafter"
+              aria-label={translate("modelPicker.page.speculative_decoding_drafter")}
               className={SELECT_TRIGGER_CLASS}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="menu-soft-surface ring-0 border-0 rounded-lg">
-              <SelectItem value="auto">Auto</SelectItem>
+              <SelectItem value="auto">{translate("modelPicker.page.auto_2")}</SelectItem>
               {mlxDrafterChoices(drafters, mode, config.specDraftModel ?? null).map(
                 ([repo, label]) => (
                   <SelectItem key={repo} value={repo}>
@@ -1644,7 +1645,7 @@ function MlxSpeculativeRows({
       {((fastVerifyAvailable && DRAFTER_MODEL_SPEC_TYPES.has(mode)) || config.mlxFastVerify) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Fast Verify</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.fast_verify")}</span>
             <span className="shrink-0 rounded-md bg-[rgb(0_0_0_/_calc(0.04*var(--contrast-wash-gain,1)))] px-1.5 py-0.5 text-ui-10 font-medium uppercase tracking-wide text-muted-foreground dark:bg-muted">
               Exp
             </span>
@@ -1691,7 +1692,7 @@ function NpuAdvancedSettings({
     <div className="flex flex-col gap-5">
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>Power Mode</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.power_mode")}</span>
           <InfoHint>
             How hard FastFlowLM drives the NPU. Turbo answers fastest and draws
             the most power, Power saver the least. Default keeps FastFlowLM&apos;s
@@ -1708,7 +1709,7 @@ function NpuAdvancedSettings({
             animateRadius={false}
             icon={ChevronDownStandardIcon}
             iconClassName="size-3.5"
-            aria-label="NPU power mode"
+            aria-label={translate("modelPicker.page.npu_power_mode")}
             className={SELECT_TRIGGER_CLASS}
           >
             <SelectValue />
@@ -1725,7 +1726,7 @@ function NpuAdvancedSettings({
       </div>
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>Prefill Chunk Length</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.prefill_chunk_length")}</span>
           <InfoHint>
             Prompt tokens FastFlowLM reads per step. Leave blank for its
             default. Never more than the context window.
@@ -1749,7 +1750,7 @@ function NpuAdvancedSettings({
               update({ npuPrefillChunkLen: Math.max(1, Math.min(contextLength, parsed)) });
             }
           }}
-          aria-label="NPU prefill chunk length"
+          aria-label={translate("modelPicker.page.npu_prefill_chunk_length")}
           className={NUMBER_INPUT_CLASS}
         />
       </div>
@@ -1757,7 +1758,7 @@ function NpuAdvancedSettings({
       {(showImagePreResize || config.npuImgPreResize != null) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Image Pre-resize</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.image_pre_resize")}</span>
             <InfoHint>
               The height FastFlowLM scales an image to before reading it.
               Smaller answers sooner; Original size keeps every detail. Default
@@ -1778,7 +1779,7 @@ function NpuAdvancedSettings({
               animateRadius={false}
               icon={ChevronDownStandardIcon}
               iconClassName="size-3.5"
-              aria-label="NPU image pre-resize"
+              aria-label={translate("modelPicker.page.npu_image_pre_resize")}
               className={SELECT_TRIGGER_CLASS}
             >
               <SelectValue />
@@ -1841,7 +1842,7 @@ function MlxAdvancedSettings({
         <div className="space-y-1">
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>KV Cache Dtype</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.kv_cache_dtype")}</span>
           <InfoHint>
             Lower KV cache precision to save memory, at some cost to quality.
             Auto keeps full precision; 8-bit is the safest step down.
@@ -1865,7 +1866,7 @@ function MlxAdvancedSettings({
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="menu-soft-surface ring-0 border-0 rounded-lg">
-            <SelectItem value={MLX_KV_QUANT_AUTO}>Auto</SelectItem>
+            <SelectItem value={MLX_KV_QUANT_AUTO}>{translate("modelPicker.page.auto_2")}</SelectItem>
             {MLX_KV_QUANTS.map((quant) => (
               <SelectItem key={quant} value={quant}>
                 {mlxKvQuantLabel(quant)}
@@ -1885,7 +1886,7 @@ function MlxAdvancedSettings({
       {servedByMlx && (int8PrefillAvailable || config.mlxInt8Prefill) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Int8 Prefill</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.int8_prefill")}</span>
             <span className="shrink-0 rounded-md bg-[rgb(0_0_0_/_calc(0.04*var(--contrast-wash-gain,1)))] px-1.5 py-0.5 text-ui-10 font-medium uppercase tracking-wide text-muted-foreground dark:bg-muted">
               Exp
             </span>
@@ -1904,7 +1905,7 @@ function MlxAdvancedSettings({
       {servedByMlx && (anePrefillAvailable || config.mlxAnePrefill) && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Neural Engine Prefill</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.neural_engine_prefill")}</span>
             <span className="shrink-0 rounded-md bg-[rgb(0_0_0_/_calc(0.04*var(--contrast-wash-gain,1)))] px-1.5 py-0.5 text-ui-10 font-medium uppercase tracking-wide text-muted-foreground dark:bg-muted">
               Exp
             </span>
@@ -1936,27 +1937,27 @@ function MlxAdvancedSettings({
       )}
       {servedByMlx && (
         <BatchCountRow
-          label="Batch Size"
+          label={translate("modelPicker.page.batch_size")}
           hint={MLX_BATCH_HINT}
-          ariaLabel="Prompt batch size"
+          ariaLabel={translate("modelPicker.page.prompt_batch_size")}
           value={config.nBatch}
           onChange={(nBatch) => update({ nBatch })}
         />
       )}
       {servedByMlx && (
         <BatchCountRow
-          label="Micro-batch Size"
+          label={translate("modelPicker.page.micro_batch_size")}
           hint={MLX_MICRO_BATCH_HINT}
-          ariaLabel="Prompt micro-batch size"
+          ariaLabel={translate("modelPicker.page.prompt_micro_batch_size")}
           value={config.nUbatch}
           onChange={(nUbatch) => update({ nUbatch })}
         />
       )}
       {servedByMlx && (
         <BatchCountRow
-          label="Cache RAM"
+          label={translate("modelPicker.page.cache_ram")}
           hint={MLX_CACHE_RAM_HINT}
-          ariaLabel="Prompt cache size in MiB"
+          ariaLabel={translate("modelPicker.page.prompt_cache_size_in_mib")}
           value={config.cacheRam}
           onChange={(cacheRam) => update({ cacheRam })}
           min={0}
@@ -2157,7 +2158,7 @@ function EngramTableRow({
     <div className="space-y-1">
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>Engram Table</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.engram_table")}</span>
           <InfoHint>
             Precision of the model's n-gram lookup table. A higher precision
             stays closer to the original model and takes more disk; a lower
@@ -2271,11 +2272,11 @@ function GgufAdvancedSettings({
   return (
     <>
       {(!isDiffusion || showGpuPicker) && (
-      <AdvancedGroup title="Memory">
+      <AdvancedGroup title={translate("modelPicker.page.memory")}>
       {!isDiffusion && (
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS}>KV Cache Dtype</span>
+          <span className={LABEL_CLASS}>{translate("modelPicker.page.kv_cache_dtype")}</span>
           <InfoHint>
             Lower KV cache precision to save VRAM, at some cost to quality. f16
             is the default; q8_0 through iq4_nl are quantized.
@@ -2330,10 +2331,10 @@ function GgufAdvancedSettings({
       )}
 
       {!isDiffusion && (
-      <AdvancedGroup title="Speed">
+      <AdvancedGroup title={translate("modelPicker.page.speed")}>
       <div className={ROW_CLASS}>
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={LABEL_CLASS_WRAP}>Speculative Decoding</span>
+          <span className={LABEL_CLASS_WRAP}>{translate("modelPicker.page.speculative_decoding")}</span>
           <InfoHint>
             Faster generation. Auto picks the best strategy for the model and
             platform, or choose one to force it. DSpark and DFlash download a
@@ -2377,7 +2378,7 @@ function GgufAdvancedSettings({
       {showDraftTokens && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Draft Tokens</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.draft_tokens")}</span>
             <InfoHint>
               Max draft tokens per step. Leave blank for the default (2 or 3,
               depending on the strategy and device).
@@ -2389,7 +2390,7 @@ function GgufAdvancedSettings({
             max={16}
             step={1}
             value={config.specDraftNMax ?? ""}
-            placeholder="auto"
+            placeholder={translate("modelPicker.page.auto")}
             onChange={(event) => {
               const raw = event.target.value;
               if (raw === "") {
@@ -2401,7 +2402,7 @@ function GgufAdvancedSettings({
                 update({ specDraftNMax: Math.max(1, Math.min(16, parsed)) });
               }
             }}
-            aria-label="Speculative decoding draft tokens"
+            aria-label={translate("modelPicker.page.speculative_decoding_draft_tokens")}
             className={NUMBER_INPUT_CLASS}
           />
         </div>
@@ -2410,7 +2411,7 @@ function GgufAdvancedSettings({
       {showSpecDraftCacheDtype && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS_WRAP}>Spec Decoding KV Cache Dtype</span>
+            <span className={LABEL_CLASS_WRAP}>{translate("modelPicker.page.spec_decoding_kv_cache_dtype")}</span>
             <InfoHint>
               KV cache precision for the draft model's own context, separate
               from the KV Cache Dtype above. f16 is the default; quantizing it
@@ -2462,7 +2463,7 @@ function GgufAdvancedSettings({
         <div className="space-y-1">
           <div className={ROW_CLASS}>
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className={LABEL_CLASS}>Batch Size</span>
+              <span className={LABEL_CLASS}>{translate("modelPicker.page.batch_size")}</span>
               <InfoHint>
                 Logical prompt batch size (--batch-size). Leave blank for the
                 default (2048). The micro-batch below usually matters more.
@@ -2488,7 +2489,7 @@ function GgufAdvancedSettings({
                   });
                 }
               }}
-              aria-label="Prompt batch size"
+              aria-label={translate("modelPicker.page.prompt_batch_size")}
               aria-describedby={batchBelowFloor ? batchAdviceId : undefined}
               className={NUMBER_INPUT_CLASS}
             />
@@ -2508,7 +2509,7 @@ function GgufAdvancedSettings({
         <div className="space-y-1">
           <div className={ROW_CLASS}>
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className={LABEL_CLASS}>Micro-batch Size</span>
+              <span className={LABEL_CLASS}>{translate("modelPicker.page.micro_batch_size")}</span>
               <InfoHint>
                 Physical prompt micro-batch size (--ubatch-size). Leave blank
                 for the default (512, or 1120 on Gemma 4 vision models). Larger
@@ -2536,7 +2537,7 @@ function GgufAdvancedSettings({
                   });
                 }
               }}
-              aria-label="Prompt micro-batch size"
+              aria-label={translate("modelPicker.page.prompt_micro_batch_size")}
               aria-describedby={ubatchExceedsBatch ? ubatchAdviceId : undefined}
               className={NUMBER_INPUT_CLASS}
             />
@@ -2553,7 +2554,7 @@ function GgufAdvancedSettings({
       {!isDiffusion && (
         <div className={ROW_CLASS}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className={LABEL_CLASS}>Tensor Parallelism</span>
+            <span className={LABEL_CLASS}>{translate("modelPicker.page.tensor_parallelism")}</span>
             <InfoHint>
               Speeds up dense models across multiple GPUs. No effect on a single
               GPU, and MoE models don't benefit.
@@ -2561,7 +2562,7 @@ function GgufAdvancedSettings({
           </div>
           <Switch
             className="shrink-0"
-            aria-label="Tensor Parallelism"
+            aria-label={translate("modelPicker.page.tensor_parallelism")}
             checked={config.tensorParallel}
             onCheckedChange={(checked) => update({ tensorParallel: checked })}
           />
@@ -2570,7 +2571,7 @@ function GgufAdvancedSettings({
       </AdvancedGroup>
       )}
 
-      <AdvancedGroup title="Output">
+      <AdvancedGroup title={translate("modelPicker.page.output")}>
       {!isDiffusion && (
         <ReasoningBudgetRows
           config={config}
@@ -2584,12 +2585,12 @@ function GgufAdvancedSettings({
 
       {/* llama-server-only knobs; the diffusion runner launches no llama-server. */}
       {!isDiffusion && (
-        <AdvancedGroup title="Server">
+        <AdvancedGroup title={translate("modelPicker.page.server")}>
           <LoadModeRow config={config} update={update} />
 
           <div className={ROW_CLASS}>
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className={LABEL_CLASS}>Checkpoints</span>
+              <span className={LABEL_CLASS}>{translate("modelPicker.page.checkpoints")}</span>
               <InfoHint>
                 Checkpoints kept per slot (--ctx-checkpoints), which let a
                 sliding-window model rewind instead of re-processing the prompt.
@@ -2603,7 +2604,7 @@ function GgufAdvancedSettings({
               max={CTX_CHECKPOINTS_MAX}
               step={1}
               value={config.ctxCheckpoints ?? ""}
-              placeholder="auto"
+              placeholder={translate("modelPicker.page.auto")}
               onChange={(event) => {
                 const raw = event.target.value;
                 if (raw === "") {
@@ -2620,14 +2621,14 @@ function GgufAdvancedSettings({
                   });
                 }
               }}
-              aria-label="Context checkpoints per slot"
+              aria-label={translate("modelPicker.page.context_checkpoints_per_slot")}
               className={NUMBER_INPUT_CLASS}
             />
           </div>
 
           <div className={ROW_CLASS}>
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className={LABEL_CLASS}>Cache RAM</span>
+              <span className={LABEL_CLASS}>{translate("modelPicker.page.cache_ram")}</span>
               <InfoHint>
                 Host memory in MiB for caching prompt state evicted from a slot
                 (--cache-ram), so a returning conversation is not re-processed.
@@ -2641,7 +2642,7 @@ function GgufAdvancedSettings({
               max={CACHE_RAM_MAX}
               step={1}
               value={config.cacheRam ?? ""}
-              placeholder="auto"
+              placeholder={translate("modelPicker.page.auto")}
               onChange={(event) => {
                 const raw = event.target.value;
                 if (raw === "") {
@@ -2658,7 +2659,7 @@ function GgufAdvancedSettings({
                   });
                 }
               }}
-              aria-label="Host prompt cache size in MiB"
+              aria-label={translate("modelPicker.page.host_prompt_cache_size_in_mib")}
               className={NUMBER_INPUT_CLASS}
             />
           </div>
@@ -2719,7 +2720,7 @@ function LoraAdapterRow({
     <div className="space-y-2" data-lora-adapter-row="">
       <div className={`${ROW_CLASS} gap-2`}>
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className={LABEL_CLASS_WRAP}>LoRA Adapter</span>
+          <span className={LABEL_CLASS_WRAP}>{translate("modelPicker.page.lora_adapter")}</span>
           <InfoHint>{LORA_ADAPTER_HINT}</InfoHint>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
@@ -2733,7 +2734,7 @@ function LoraAdapterRow({
                 autoFocus={otherOpen}
                 placeholder={pathPlaceholder}
                 title={loraAdapterPathPlaceholder(deviceType)}
-                aria-label="LoRA adapter GGUF path"
+                aria-label={translate("modelPicker.page.lora_adapter_gguf_path")}
                 onChange={(event) => setPathDraft(event.target.value)}
                 onBlur={() => {
                   if (!pathDraft.trim()) {
@@ -2780,9 +2781,9 @@ function LoraAdapterRow({
                 icon={ChevronDownStandardIcon}
                 iconClassName="size-3.5"
                 className={SELECT_TRIGGER_CLASS}
-                aria-label="Add a LoRA adapter GGUF"
+                aria-label={translate("modelPicker.page.add_a_lora_adapter_gguf")}
               >
-                <SelectValue placeholder="Add adapter" />
+                <SelectValue placeholder={translate("modelPicker.page.add_adapter")} />
               </SelectTrigger>
               <SelectContent className="menu-soft-surface ring-0 border-0 rounded-lg">
                 {available.map((choice) => (
@@ -2790,14 +2791,14 @@ function LoraAdapterRow({
                     {choice.label}
                   </SelectItem>
                 ))}
-                <SelectItem value={OTHER_LORA_PATH}>Other path to LoRA</SelectItem>
+                <SelectItem value={OTHER_LORA_PATH}>{translate("modelPicker.page.other_path_to_lora")}</SelectItem>
               </SelectContent>
             </Select>
           )}
         </div>
       </div>
       {attached.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Attached LoRA adapters">
+        <ul className="flex flex-wrap gap-1.5" aria-label={translate("modelPicker.page.attached_lora_adapters")}>
           {attached.map((adapter) => (
             <li
               key={`${adapter.start}:${adapter.path}`}
@@ -2928,7 +2929,7 @@ function ExtraArgsRow({
   return (
     <div className="space-y-2">
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className={LABEL_CLASS}>Extra Arguments</span>
+        <span className={LABEL_CLASS}>{translate("modelPicker.page.extra_arguments")}</span>
         <InfoHint>
           <div className="flex flex-col gap-1.5">
             <div>
@@ -2950,7 +2951,7 @@ function ExtraArgsRow({
             onChange={(event) => commit(event.target.value)}
             spellCheck={false}
             placeholder="--rope-scaling yarn --yarn-orig-ctx 32768"
-            aria-label="Extra llama-server arguments"
+            aria-label={translate("modelPicker.page.extra_llama_server_arguments")}
             aria-describedby={diagnostics.length > 0 ? adviceId : undefined}
             className="block size-full resize-none bg-transparent px-3.5 py-2.5 text-left font-mono text-ui-12 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground"
           />
@@ -4695,7 +4696,7 @@ export function ModelConfigPage({
                 type="button"
                 onClick={onBack}
                 className="nav-icon-btn -my-1.5 -ml-2.75 shrink-0 text-nav-icon-idle hover:bg-panel-surface-hover hover:text-black dark:hover:text-white"
-                aria-label="Back to model list"
+                aria-label={translate("modelPicker.page.back_to_model_list")}
               >
                 <HugeiconsIcon
                   icon={ChevronLeftStandardIcon}
@@ -5022,7 +5023,7 @@ export function ModelConfigPage({
           <Checkbox
             id={alwaysLoadId}
             className="size-[calc(13px*var(--ui-space-scale,1))] rounded-full border-[color-mix(in_oklab,var(--foreground)_calc(30%*var(--contrast-edge-gain,1)),transparent)] disabled:opacity-70"
-            aria-label="Always load with these settings"
+            aria-label={translate("modelPicker.page.always_load_with_these_settings")}
             aria-describedby={saveStatusId}
             checked={selectedSet !== null && selectedSet === pinnedSet}
             disabled={
@@ -5142,7 +5143,7 @@ export function ModelConfigPage({
       >
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn on Int8 Prefill?</AlertDialogTitle>
+            <AlertDialogTitle>{translate("modelPicker.page.turn_on_int8_prefill")}</AlertDialogTitle>
             <AlertDialogDescription>
               Long prompts are read faster, but the model&apos;s answers will
               change and may be less accurate. Some models are affected more
@@ -5150,7 +5151,7 @@ export function ModelConfigPage({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("modelPicker.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -5169,7 +5170,7 @@ export function ModelConfigPage({
       >
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn on Neural Engine Prefill?</AlertDialogTitle>
+            <AlertDialogTitle>{translate("modelPicker.page.turn_on_neural_engine_prefill")}</AlertDialogTitle>
             <AlertDialogDescription>
               Long prompts are read faster, but the model&apos;s answers will
               change slightly. The first load on this Mac takes longer while it
@@ -5178,7 +5179,7 @@ export function ModelConfigPage({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("modelPicker.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -5197,7 +5198,7 @@ export function ModelConfigPage({
       >
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn on Fast Verify?</AlertDialogTitle>
+            <AlertDialogTitle>{translate("modelPicker.page.turn_on_fast_verify")}</AlertDialogTitle>
             <AlertDialogDescription>
               Speculative decoding runs faster, but the model&apos;s answers will
               change slightly from plain decoding, the same way on every run. It
@@ -5206,7 +5207,7 @@ export function ModelConfigPage({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("modelPicker.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -5238,7 +5239,7 @@ export function ModelConfigPage({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("modelPicker.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

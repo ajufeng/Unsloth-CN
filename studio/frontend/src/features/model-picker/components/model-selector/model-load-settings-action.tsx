@@ -11,13 +11,14 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useHasRememberedRunSettings } from "../../model-config/remembered-run-settings";
 import type { ModelPickTarget } from "./types";
+import { translate } from "@/i18n";
 
 export function ModelLoadSettingsAction({
   ariaLabel,
   onConfigure,
   className,
   iconClassName,
-  tooltip = "Configure run settings before loading model",
+  tooltip = translate("modelPicker.page.configure_run_settings_before_loading_model"),
   savedFor,
 }: {
   ariaLabel: string;

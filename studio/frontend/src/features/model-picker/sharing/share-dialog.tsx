@@ -28,6 +28,7 @@ import {
   type PerModelConfig,
 } from "../model-config/per-model-config";
 import { sharedExtraArgsError } from "./extra-args";
+import { translate } from "@/i18n";
 import {
   SHARED_CONFIG_FIELDS,
   SHARED_CONFIG_KEYS,
@@ -217,7 +218,7 @@ export function ShareRunConfigDialog({
     >
       <DialogContent className="grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] gap-5 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Share run settings</DialogTitle>
+          <DialogTitle>{translate("modelPicker.page.share_run_settings")}</DialogTitle>
           <DialogDescription>
             Choose what to include. Omitted settings use the recipient’s
             existing defaults. Opening a link shows the settings before running.
@@ -270,7 +271,7 @@ export function ShareRunConfigDialog({
             <div className="flex min-h-9 items-center justify-between gap-4">
               {isTauri ? (
                 <>
-                  <span className="text-ui-13 font-medium">Open in</span>
+                  <span className="text-ui-13 font-medium">{translate("modelPicker.page.open_in")}</span>
                   <span className="text-ui-13 text-muted-foreground">
                     Desktop
                   </span>
@@ -288,8 +289,8 @@ export function ShareRunConfigDialog({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="desktop">Desktop</SelectItem>
-                      <SelectItem value="browser">Web</SelectItem>
+                      <SelectItem value="desktop">{translate("modelPicker.page.desktop")}</SelectItem>
+                      <SelectItem value="browser">{translate("modelPicker.page.web")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </>
@@ -315,7 +316,7 @@ export function ShareRunConfigDialog({
                 htmlFor={`${id}-link`}
                 className="flex h-9 min-w-0 flex-1 cursor-text items-center rounded-full border border-border bg-background px-3.5 transition-colors focus-within:border-ring dark:border-transparent dark:bg-[rgb(255_255_255_/_calc(0.06*var(--contrast-wash-gain,1)))] dark:focus-within:bg-[rgb(255_255_255_/_calc(0.12*var(--contrast-wash-gain,1)))]"
               >
-                <span className="sr-only">Shareable link</span>
+                <span className="sr-only">{translate("modelPicker.page.shareable_link")}</span>
                 <Textarea
                   id={`${id}-link`}
                   readOnly={true}

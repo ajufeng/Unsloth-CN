@@ -14,6 +14,7 @@ import {
 } from "../model-config/model-config-draft";
 import { runConfigInbox } from "./inbox";
 import { isRunConfigVariantUnresolved } from "./target";
+import { useT } from "@/i18n";
 
 const SharedRunConfigActions = lazy(() =>
   import("./config-ui").then((module) => ({
@@ -80,6 +81,7 @@ export function SharedRunConfigControls({
 > & {
   isDiffusion: boolean;
 }) {
+  const t = useT();
   const { target, canImport } = props;
   const key = modelConfigDraftKey(
     target.configId ?? target.id,
@@ -102,8 +104,8 @@ export function SharedRunConfigControls({
       size="icon-sm"
       variant="outline"
       className={props.className}
-      aria-label="Share"
-      title="Share"
+      aria-label={t("modelPicker.page.share")}
+      title={t("modelPicker.page.share")}
       disabled
     >
       <HugeiconsIcon

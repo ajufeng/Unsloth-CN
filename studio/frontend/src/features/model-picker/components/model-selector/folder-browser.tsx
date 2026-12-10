@@ -19,7 +19,7 @@ import {
   browseFolders,
   createBrowseFolder,
 } from "@/features/chat";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { useScrollFades } from "@/hooks/use-scroll-fades";
 import { ChevronRightStandardIcon } from "@/lib/chevron-icons";
 import { cn } from "@/lib/utils";
@@ -96,9 +96,9 @@ export function FolderBrowser({
   onOpenChange,
   onSelect,
   initialPath,
-  title = "Select folder to detect models",
+  title = translate("modelPicker.page.select_folder_to_detect_models"),
   description,
-  confirmLabel = "Use this folder",
+  confirmLabel = translate("modelPicker.page.use_this_folder"),
   showModelHints = true,
   acceptUnbrowsable = false,
 }: FolderBrowserProps) {
@@ -328,7 +328,7 @@ export function FolderBrowser({
 
         <div className="flex h-[calc(27rem*var(--ui-space-scale,1))] min-h-0 border-t border-border">
           <nav
-            aria-label="Places"
+            aria-label={t("modelPicker.page.places")}
             className="hidden w-44 shrink-0 flex-col gap-3 overflow-y-auto border-r border-border p-2 sm:flex"
             data-testid="folder-browser-places"
           >
@@ -406,7 +406,7 @@ export function FolderBrowser({
                           type="button"
                           className="shrink-0 rounded-md px-1.5 py-0.5 hover:bg-muted hover:text-foreground"
                           disabled={loading}
-                          aria-label="Earlier folders"
+                          aria-label={t("modelPicker.page.earlier_folders")}
                           title={crumbs.hidden[crumbs.hidden.length - 1].value}
                           onClick={() =>
                             navigate(
@@ -463,7 +463,7 @@ export function FolderBrowser({
                 size="sm"
                 className="shrink-0 gap-1.5 rounded-full px-2.5 text-ui-13 text-muted-foreground"
                 disabled={!current || loading}
-                aria-label="New folder"
+                aria-label={t("modelPicker.page.new_folder")}
                 onClick={() => {
                   if (naming) nameRef.current?.focus();
                   else setNewName("");
@@ -474,7 +474,7 @@ export function FolderBrowser({
                   strokeWidth={1.75}
                   className="size-4"
                 />
-                <span className="hidden sm:inline">New folder</span>
+                <span className="hidden sm:inline">{t("modelPicker.page.new_folder")}</span>
               </Button>
             </div>
 
@@ -501,7 +501,7 @@ export function FolderBrowser({
                   ref={inputRef}
                   type="text"
                   role="combobox"
-                  aria-label="Filter folders or type a path"
+                  aria-label={t("modelPicker.page.filter_folders_or_type_a_path")}
                   aria-expanded={true}
                   aria-controls={listId}
                   aria-activedescendant={
@@ -519,7 +519,7 @@ export function FolderBrowser({
                     setError(null);
                   }}
                   onKeyDown={onInputKeyDown}
-                  placeholder="Filter, or type a path like ~/models"
+                  placeholder={t("modelPicker.page.filter_or_type_a_path_like_models")}
                   className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                   data-testid="folder-browser-input"
                 />
@@ -583,14 +583,14 @@ export function FolderBrowser({
                     <input
                       ref={nameRef}
                       type="text"
-                      aria-label="New folder name"
+                      aria-label={t("modelPicker.page.new_folder_name")}
                       autoComplete="off"
                       spellCheck={false}
                       maxLength={255}
                       value={newName}
                       disabled={creating}
                       onChange={(event) => setNewName(event.target.value)}
-                      placeholder="Folder name"
+                      placeholder={t("modelPicker.page.folder_name")}
                       className="h-7 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                       data-testid="folder-browser-new-name"
                     />
@@ -649,7 +649,7 @@ export function FolderBrowser({
                     <div
                       id={listId}
                       role="listbox"
-                      aria-label="Folders"
+                      aria-label={t("modelPicker.page.folders")}
                       tabIndex={-1}
                     >
                       {visible.map((e, index) => (

@@ -14,6 +14,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { runConfigInbox } from "./inbox";
+import { translate } from "@/i18n";
 import {
   receiveStartupRunConfigUrl,
   subscribeRunConfigSession,
@@ -54,9 +55,9 @@ export function SharedRunConfigLinkHandler({
       key={pending.id}
       fallback={
         <LazyImportFailure
-          message="Shared run settings could not load. Reload Unsloth and reopen the link to try again."
-          reloadLabel="Reload Unsloth"
-          dismissLabel="Dismiss"
+          message={translate("modelPicker.page.shared_run_settings_could_not_load_reload_un")}
+          reloadLabel={translate("modelPicker.page.reload_unsloth")}
+          dismissLabel={translate("modelPicker.page.dismiss")}
           onDismiss={() => runConfigInbox.clear(pending.id)}
           testId="shared-run-settings-unavailable"
           className="glass-card fixed bottom-4 right-4 z-50 max-w-sm rounded-lg border bg-background p-4"

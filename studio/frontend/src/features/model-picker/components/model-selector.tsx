@@ -23,7 +23,7 @@ import {
   useNpuStatus,
 } from "@/features/npu";
 import { isMobileViewport, useIsMobile } from "@/hooks/use-mobile";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { ChevronDownStandardIcon } from "@/lib/chevron-icons";
 import { getHubWebEndpoint } from "@/lib/hf-endpoint";
 import { openLink } from "@/lib/open-link";
@@ -158,7 +158,7 @@ function ModelSelectorTrigger({
   dataTour,
   onEject,
   // Task pages name what they pick ("Select image model"), so the choice reads as separate from the chat model.
-  placeholder = "Select model",
+  placeholder = translate("modelPicker.page.select_model"),
   onPointerDown,
 }: {
   currentModel?: ModelOption;
@@ -170,6 +170,7 @@ function ModelSelectorTrigger({
   placeholder?: string;
   onPointerDown?: (event: PointerEvent<HTMLButtonElement>) => void;
 }) {
+  const t = useT();
   const triggerTitle = currentModel?.name ?? placeholder;
   const subtitle = currentModel?.description;
   return (
@@ -197,7 +198,7 @@ function ModelSelectorTrigger({
             // A span keeps it out of the button's content model; pointer-events-none on touch.
             <span
               aria-hidden={true}
-              title="Eject model"
+              title={t("modelPicker.page.eject_model")}
               data-eject-hit={true}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={(event) => {

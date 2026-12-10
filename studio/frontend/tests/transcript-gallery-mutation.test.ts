@@ -43,6 +43,7 @@ test("pending transcript mutations use the current view and deletion callback", 
     let refIndex = 0;
     const scope = {
       active: true,
+      useT: () => (key: string) => key,
       currentId: "deleted",
       top: () => null,
       latest: null,
@@ -129,6 +130,7 @@ test("a failed view switch does not leave the other view's rows on screen", asyn
   const errors: string[] = [];
   const scope = {
     active: true,
+    useT: () => (key: string) => key,
     currentId: null,
     top: () => null,
     latest: null,

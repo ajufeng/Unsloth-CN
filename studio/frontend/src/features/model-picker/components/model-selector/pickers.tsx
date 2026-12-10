@@ -762,11 +762,12 @@ function CapabilityIcons({ caps }: { caps: ModelCapabilities }) {
 }
 
 function VisionBadge() {
+  const t = useT();
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild={true}>
         <span
-          aria-label="Vision"
+          aria-label={t("modelPicker.page.vision")}
           className="flex h-[calc(18px*var(--ui-space-scale,1))] shrink-0 items-center justify-center rounded-md border border-border px-1.5 text-indigo-700 dark:text-indigo-300"
         >
           <HugeiconsIcon icon={ViewIcon} className="size-3" strokeWidth={1.8} />
@@ -820,11 +821,12 @@ function FormatTag({ tone, label }: { tone: FormatTone; label: string }) {
 
 /** "Already on disk" for Hub rows, whose download arrow would read as "click to fetch". */
 function DownloadedBadge() {
+  const t = useT();
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild={true}>
         <span
-          aria-label="On device"
+          aria-label={t("modelPicker.page.on_device")}
           className="flex h-[calc(18px*var(--ui-space-scale,1))] w-[calc(14px*var(--ui-space-scale,1))] shrink-0 items-center justify-center"
         >
           <span
@@ -842,11 +844,12 @@ function DownloadedBadge() {
 
 /** Incomplete download: the row selects with isDownloaded: false so a click opens the download. */
 function PartialBadge({ resumable }: { resumable?: boolean }) {
+  const t = useT();
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild={true}>
         <span
-          aria-label="Partial download"
+          aria-label={t("modelPicker.page.partial_download")}
           className="flex h-[calc(18px*var(--ui-space-scale,1))] w-[calc(14px*var(--ui-space-scale,1))] shrink-0 items-center justify-center"
         >
           <span
@@ -1041,9 +1044,10 @@ export function GgufDownloadFootprintExplanation({
   checkpointBytes: number;
   companionBytes: number;
 }) {
+  const t = useT();
   return (
     <>
-      <span className="font-medium">Full required size</span>
+      <span className="font-medium">{t("modelPicker.page.full_required_size")}</span>
       <span className="ml-1 text-muted-foreground">
         {formatFootprintBytes(checkpointBytes)} model +{" "}
         {formatFootprintBytes(companionBytes)} required assets
@@ -1287,6 +1291,7 @@ export function ModelRow({
   memory?: ModelMemorySource;
   className?: string;
 }) {
+  const t = useT();
   const exceeds = isOverBudget(vramStatus);
   // With no GPU every load runs from RAM: `ram` keeps its warning but is not an overage to dim.
   const dimmed = exceeds && !(vramStatus === "ram" && !(gpuGb && gpuGb > 0));
@@ -1482,7 +1487,7 @@ export function ModelRow({
           {aligned && loaded && (
             <DotTag
               tone="success"
-              label="Loaded"
+              label={t("modelPicker.page.loaded")}
               className="ml-2 h-[calc(18px*var(--ui-space-scale,1))] shrink-0 gap-1 self-center rounded-md px-1.5"
               dotClassName="size-[calc(5px*var(--ui-space-scale,1))]"
             />
@@ -1541,7 +1546,7 @@ export function ModelRow({
               {loaded && (
                 <DotTag
                   tone="success"
-                  label="Loaded"
+                  label={t("modelPicker.page.loaded")}
                   className="h-[calc(18px*var(--ui-space-scale,1))] gap-1 rounded-md px-1.5"
                   dotClassName="size-[calc(5px*var(--ui-space-scale,1))]"
                 />
@@ -2749,6 +2754,7 @@ function GgufVariantExpander({
   allowPin?: boolean;
   onHasVision?: (hasVision: boolean) => void;
 }) {
+  const t = useT();
   const pinnedKeys = usePinnedModelsStore((s) => s.pinned);
   const togglePinnedQuant = usePinnedModelsStore((s) => s.togglePinned);
   const [variantsAreGguf, setVariantsAreGguf] = useState(true);
@@ -3137,7 +3143,7 @@ function GgufVariantExpander({
     return (
       <div className="flex items-center gap-2 px-5 py-2">
         <Spinner className="size-3 text-muted-foreground" />
-        <span className="text-xs text-muted-foreground">Loading variants…</span>
+        <span className="text-xs text-muted-foreground">{t("modelPicker.page.loading_variants")}</span>
       </div>
     );
   }
@@ -3904,6 +3910,7 @@ export function HubModelPicker({
   };
   cpuLoad?: boolean;
 }) {
+  const t = useT();
   const gpu = useGpuInfo();
   const inferenceGpu = useInferenceGpuInfo();
   const audioCardGb = audioCppCardGb(gpu, cpuLoad);
@@ -6979,7 +6986,7 @@ export function HubModelPicker({
         value={recommendedSort}
         options={RECOMMENDED_SORT_OPTIONS}
         onValueChange={setRecommendedSort}
-        ariaLabel="Sort Unsloth models"
+        ariaLabel={t("modelPicker.page.sort_unsloth_models")}
         align="end"
         className={sortTriggerClassName}
         contentClassName={sortMenuContentClassName}
@@ -6995,7 +7002,7 @@ export function HubModelPicker({
         value={downloadedSort}
         options={LOCAL_SORT_OPTIONS}
         onValueChange={setDownloadedSort}
-        ariaLabel="Sort downloaded models"
+        ariaLabel={t("modelPicker.page.sort_downloaded_models")}
         align="end"
         className={sortTriggerClassName}
         contentClassName={sortMenuContentClassName}
@@ -7010,7 +7017,7 @@ export function HubModelPicker({
         value={customSort}
         options={LOCAL_SORT_OPTIONS}
         onValueChange={setCustomSort}
-        ariaLabel="Sort custom models"
+        ariaLabel={t("modelPicker.page.sort_custom_models")}
         align="end"
         className={sortTriggerClassName}
         contentClassName={sortMenuContentClassName}
@@ -7400,7 +7407,7 @@ export function HubModelPicker({
           />
           <ModelLoadSettingsAction
             ariaLabel={`Settings for ${model.name}`}
-            tooltip="Model settings"
+            tooltip={t("modelPicker.page.model_settings")}
             onConfigure={() =>
               setSettingsModel({
                 model,
@@ -7942,7 +7949,7 @@ export function HubModelPicker({
                 <button
                   type="button"
                   onClick={onBrowseHub}
-                  aria-label="Search more models on the Hub"
+                  aria-label={t("modelPicker.page.search_more_models_on_the_hub")}
                   className="hub-tab-toggle-pill hub-pill-action flex h-(--picker-control-h) w-(--picker-control-w) shrink-0 items-center justify-center gap-[calc(5px*var(--ui-space-scale,1))] rounded-full border-0 text-xs text-foreground transition-colors"
                 >
                   <HugeiconsIcon
@@ -7970,7 +7977,7 @@ export function HubModelPicker({
                 value={connectedModality}
                 options={CONNECTED_MODALITY_OPTIONS}
                 onValueChange={setConnectedModality}
-                ariaLabel="Filter by modality"
+                ariaLabel={t("modelPicker.page.filter_by_modality")}
                 align="end"
                 className={sortTriggerClassName}
                 contentClassName={sortMenuContentClassName}
@@ -7980,7 +7987,7 @@ export function HubModelPicker({
                 value={connectedSort}
                 options={CONNECTED_SORT_OPTIONS}
                 onValueChange={setConnectedSort}
-                ariaLabel="Sort connected models"
+                ariaLabel={t("modelPicker.page.sort_connected_models")}
                 align="end"
                 className={sortTriggerClassName}
                 contentClassName={sortMenuContentClassName}
@@ -7998,7 +8005,7 @@ export function HubModelPicker({
                 value={formatFilter}
                 options={formatFilterOptions}
                 onValueChange={setFormatFilter}
-                ariaLabel="Filter by format"
+                ariaLabel={t("modelPicker.page.filter_by_format")}
                 align="end"
                 className={sortTriggerClassName}
                 contentClassName={sortMenuContentClassName}
@@ -8055,7 +8062,7 @@ export function HubModelPicker({
                         icon={
                           <HugeiconsIcon icon={StarIcon} className="size-3.5" />
                         }
-                        label="Favorites"
+                        label={t("modelPicker.page.favorites")}
                         collapsed={pinnedConnectedCollapsed}
                         onToggle={() =>
                           setPinnedConnectedCollapsed((value) => !value)
@@ -8195,7 +8202,7 @@ export function HubModelPicker({
                                 <button
                                   type="button"
                                   onClick={scrollToOtherModels}
-                                  aria-label="Go to other models"
+                                  aria-label={t("modelPicker.page.go_to_other_models")}
                                   className="shrink-0 rounded p-1 text-muted-foreground/80 transition-colors hover:text-foreground"
                                 >
                                   <HugeiconsIcon
@@ -8218,7 +8225,7 @@ export function HubModelPicker({
                                 <button
                                   type="button"
                                   onClick={scrollToFineTuned}
-                                  aria-label="Go to fine-tuned models"
+                                  aria-label={t("modelPicker.page.go_to_fine_tuned_models")}
                                   className="shrink-0 rounded p-1 text-muted-foreground/80 transition-colors hover:text-foreground"
                                 >
                                   <HugeiconsIcon
@@ -8240,7 +8247,7 @@ export function HubModelPicker({
                               <button
                                 type="button"
                                 onClick={scrollToCustomFolders}
-                                aria-label="Go to custom folders"
+                                aria-label={t("modelPicker.page.go_to_custom_folders")}
                                 className="shrink-0 rounded p-1 text-muted-foreground/80 transition-colors hover:text-foreground"
                               >
                                 <HugeiconsIcon
@@ -8373,7 +8380,7 @@ export function HubModelPicker({
                       <button
                         type="button"
                         onClick={() => void browseForFolder()}
-                        title="Browse folders on the server"
+                        title={t("modelPicker.page.browse_folders_on_the_server")}
                         className="flex items-center gap-1.5 text-ui-10 font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
                       >
                         <HugeiconsIcon
@@ -8411,8 +8418,8 @@ export function HubModelPicker({
                         </button>
                         <button
                           type="button"
-                          aria-label="Browse for a folder on the server"
-                          title="Browse folders on the server"
+                          aria-label={t("modelPicker.page.browse_for_a_folder_on_the_server")}
+                          title={t("modelPicker.page.browse_folders_on_the_server")}
                           onClick={() => void browseForFolder()}
                           className="shrink-0 rounded p-0.5 text-muted-foreground/80 transition-colors hover:text-foreground"
                         >
@@ -8551,8 +8558,8 @@ export function HubModelPicker({
                             type="button"
                             onClick={() => void browseForFolder()}
                             disabled={folderLoading}
-                            aria-label="Browse for folder"
-                            title="Browse folders on the server"
+                            aria-label={t("modelPicker.page.browse_for_folder")}
+                            title={t("modelPicker.page.browse_folders_on_the_server")}
                             className="flex h-6 shrink-0 items-center justify-center rounded border border-border px-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
                           >
                             <HugeiconsIcon
@@ -9116,7 +9123,7 @@ export function HubModelPicker({
                   aria-hidden={true}
                   className="size-1.5 shrink-0 rounded-full bg-format-npu"
                 />
-                <span className="text-foreground">NPU models</span>
+                <span className="text-foreground">{t("modelPicker.page.npu_models")}</span>
                 <span className="min-w-0 truncate text-muted-foreground">
                   {npuFooterHint(
                     npuCatalog,

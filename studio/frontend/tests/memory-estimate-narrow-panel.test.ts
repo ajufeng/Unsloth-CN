@@ -11,6 +11,10 @@ import type * as MemoryEstimateModule from "../src/features/model-picker/compone
 import * as chevronIcons from "../src/lib/chevron-icons.ts";
 import * as memoryFit from "../src/features/model-picker/model-config/memory-fit.ts";
 import { loadWithStubs } from "./helpers/module-stubs.ts";
+import { readFileSync as readFileRaw } from "node:fs";
+import { englishMessage, withMessageText } from "./helpers/kit.ts";
+const readFileSync = ((p: Parameters<typeof readFileRaw>[0], e?: Parameters<typeof readFileRaw>[1]) =>
+  withMessageText(String(readFileRaw(p, e)))) as typeof readFileRaw;
 
 const { glueNoteItems, resolveDraftCacheNote, resolveKvNote } = memoryFit;
 const { MemoryEstimateRow } = loadWithStubs<typeof MemoryEstimateModule>(
@@ -23,6 +27,10 @@ const { MemoryEstimateRow } = loadWithStubs<typeof MemoryEstimateModule>(
     "react/jsx-runtime": jsxRuntime,
     "@hugeicons/react": { HugeiconsIcon },
     "@/lib/chevron-icons": chevronIcons,
+    "@/i18n": {
+      useT: () => (key: string) => englishMessage(key),
+      translate: (key: string) => englishMessage(key),
+    },
     "../model-config/memory-fit": memoryFit,
     "@/components/ui/tooltip": {
       Tooltip: ({ children }: { children: React.ReactNode }) => children,

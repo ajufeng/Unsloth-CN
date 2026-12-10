@@ -40,6 +40,7 @@ import {
 } from "@/features/chat/provider-capabilities";
 import { useState, useSyncExternalStore } from "react";
 import { useModelReasoningEffortStore } from "./model-reasoning-effort";
+import { useT } from "@/i18n";
 
 /** A Select cannot carry an empty value, so absence needs a name. */
 const FOLLOW_CHAT = "__follow_chat__";
@@ -71,6 +72,7 @@ export function ConnectedModelSettingsDialog({
   /** The connection's own output cap, which lowers the model's documented one. */
   connectionMaxOutputTokens?: number | null;
 }) {
+  const t = useT();
   const remembered = useChatRuntimeStore(
     (state) => state.paramsByModel[checkpointId],
   );
@@ -181,7 +183,7 @@ export function ConnectedModelSettingsDialog({
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="connected-model-system-prompt">System prompt</Label>
+            <Label htmlFor="connected-model-system-prompt">{t("modelPicker.page.system_prompt")}</Label>
             <Textarea
               id="connected-model-system-prompt"
               value={systemPrompt}
@@ -211,13 +213,13 @@ export function ConnectedModelSettingsDialog({
 
           {efforts.length > 0 ? (
             <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="connected-model-effort">Reasoning effort</Label>
+              <Label htmlFor="connected-model-effort">{t("modelPicker.page.reasoning_effort")}</Label>
               <Select value={effort} onValueChange={setEffortDraft}>
                 <SelectTrigger id="connected-model-effort" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={FOLLOW_CHAT}>Follow chat</SelectItem>
+                  <SelectItem value={FOLLOW_CHAT}>{t("modelPicker.page.follow_chat")}</SelectItem>
                   {efforts.map((level) => (
                     <SelectItem key={level} value={level}>
                       {level}
@@ -233,7 +235,7 @@ export function ConnectedModelSettingsDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={save}>Save</Button>
+          <Button onClick={save}>{t("modelPicker.page.save")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

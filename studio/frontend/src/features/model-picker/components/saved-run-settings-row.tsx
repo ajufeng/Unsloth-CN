@@ -30,6 +30,7 @@ import {
   normalizeSavedRunSettingsName,
 } from "../model-config/saved-run-settings";
 import { Tick02Icon } from "@/lib/tick-icon";
+import { translate } from "@/i18n";
 
 /** ``target`` is the set being renamed. */
 export type RunSettingsNaming =
@@ -192,7 +193,7 @@ export function RunSettingsPicker({
         <DropdownMenuTrigger asChild={true} disabled={disabled}>
           <button
             type="button"
-            aria-label="Run settings for this model"
+            aria-label={translate("modelPicker.page.run_settings_for_this_model")}
             className="flex h-9 w-full min-w-0 items-center justify-between gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--foreground)_calc(15%*var(--contrast-edge-gain,1)),transparent)] bg-background px-3.5 text-left text-ui-13 font-medium text-foreground outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 dark:border-transparent dark:bg-[rgb(255_255_255_/_calc(0.06*var(--contrast-wash-gain,1)))] dark:hover:bg-[rgb(255_255_255_/_calc(0.1*var(--contrast-wash-gain,1)))]"
           >
             <span className="min-w-0 truncate">
@@ -210,7 +211,7 @@ export function RunSettingsPicker({
           sideOffset={4}
           className="menu-soft-surface max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] w-max min-w-[var(--radix-dropdown-menu-trigger-width)] max-w-[min(36rem,calc(100vw-2rem))] rounded-lg border-0 p-1 ring-0"
         >
-          <DropdownMenuLabel className={SECTION}>Default</DropdownMenuLabel>
+          <DropdownMenuLabel className={SECTION}>{translate("modelPicker.page.default_2")}</DropdownMenuLabel>
           <DropdownMenuItem className={ITEM} onSelect={() => onPick(null)}>
             <Check on={selected === null && customName === null} />
             <span className="min-w-0 truncate">
@@ -256,7 +257,7 @@ export function RunSettingsPicker({
               <button
                 type="button"
                 aria-label={`Rename ${entry.name}`}
-                title="Rename (F2)"
+                title={translate("modelPicker.page.rename_f2")}
                 tabIndex={-1}
                 className={ROW_ICON}
                 onPointerDown={keepRow}
@@ -275,7 +276,7 @@ export function RunSettingsPicker({
               <button
                 type="button"
                 aria-label={`Delete ${entry.name}`}
-                title="Delete (Del)"
+                title={translate("modelPicker.page.delete_del")}
                 tabIndex={-1}
                 className={cn(ROW_ICON, "-ml-1")}
                 onPointerDown={keepRow}
@@ -298,8 +299,8 @@ export function RunSettingsPicker({
       {onEditName && (
         <button
           type="button"
-          aria-label="Rename this setting"
-          title="Rename"
+          aria-label={translate("modelPicker.page.rename_this_setting")}
+          title={translate("modelPicker.page.rename")}
           disabled={disabled}
           onClick={onEditName}
           className={cn(ROW_ICON, "size-9 rounded-full disabled:opacity-50")}

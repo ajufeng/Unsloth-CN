@@ -4,7 +4,10 @@
 // Partials are listed so they can be deleted, but never loaded.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync as readFileRaw } from "node:fs";
+import { withMessageText } from "./helpers/kit.ts";
+const readFileSync = ((p: Parameters<typeof readFileRaw>[0], e?: Parameters<typeof readFileRaw>[1]) =>
+  withMessageText(String(readFileRaw(p, e)))) as typeof readFileRaw;
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";

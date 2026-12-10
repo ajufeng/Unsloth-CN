@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { SystemGpuDevice } from "@/hooks/gpu-selection";
 import type { GpuMemoryEstimate, MemoryEstimate } from "../api/memory-estimate";
+import { useT } from "@/i18n";
 import {
   type MemoryFitVerdict,
   NOTE_SEPARATOR,
@@ -304,6 +305,7 @@ export function MemoryEstimateRow({
   onExpandedChange: (next: boolean) => void;
   loaded?: boolean;
 }) {
+  const t = useT();
   const contentId = useId();
   if (!estimate?.available) {
     if (!loading) return null;
@@ -418,7 +420,7 @@ export function MemoryEstimateRow({
         />
         {singleMemoryPool || cpuOnly ? null : (
           <MemoryFigure
-            label="GPU+RAM"
+            label={t("modelPicker.page.gpu_ram")}
             bytes={estimate.totalBytes}
             bounded={bounded}
             tone={MEMORY_VALUE_TONE[totalFit]}
@@ -427,12 +429,12 @@ export function MemoryEstimateRow({
       </div>
       <div id={contentId} hidden={!expanded} className="mt-3 space-y-3">
         <MemoryBreakdownLine
-          label="Weights"
+          label={t("modelPicker.page.weights")}
           value={formatMemoryGb(estimate.weightsBytes)}
           note={weightsNote || undefined}
         />
         <MemoryBreakdownLine
-          label="KV cache"
+          label={t("modelPicker.page.kv_cache")}
           value={
             estimate.kvEstimable
               ? formatMemoryGb(estimate.kvBytes - estimate.kvCheckpointBytes)
@@ -443,18 +445,18 @@ export function MemoryEstimateRow({
         />
         {estimate.kvEstimable && estimate.kvCheckpointBytes > 0 && (
           <MemoryBreakdownLine
-            label="Context checkpoints"
+            label={t("modelPicker.page.context_checkpoints")}
             value={formatMemoryGb(estimate.kvCheckpointBytes)}
-            note="host RAM, filled as conversations grow"
+            note={t("modelPicker.page.host_ram_filled_as_conversations_grow")}
           />
         )}
         <MemoryBreakdownLine
-          label="Compute buffers"
+          label={t("modelPicker.page.compute_buffers")}
           value={formatMemoryGb(estimate.computeBytes)}
         />
         {estimate.projectorRuntimeBytes > 0 && (
           <MemoryBreakdownLine
-            label="Vision encoder"
+            label={t("modelPicker.page.vision_encoder")}
             value={formatMemoryGb(estimate.projectorRuntimeBytes)}
           />
         )}
@@ -462,14 +464,14 @@ export function MemoryEstimateRow({
             already inside Weights, so the note says so rather than adding it twice. */}
         {(estimate.lookupTableBytes ?? 0) > 0 && (
           <MemoryBreakdownLine
-            label="Lookup tables"
+            label={t("modelPicker.page.lookup_tables")}
             value={formatMemoryGb(estimate.lookupTableBytes ?? 0)}
             note={estimate.lookupTableOnDisk ? "on disk" : "in RAM, part of Weights"}
           />
         )}
         {estimate.drafterRuntimeBytes > 0 && (
           <MemoryBreakdownLine
-            label="Draft cache"
+            label={t("modelPicker.page.draft_cache")}
             value={formatMemoryGb(estimate.drafterRuntimeBytes)}
             note={draftCacheNote}
           />
@@ -477,7 +479,7 @@ export function MemoryEstimateRow({
         {gpuRows.length > 0 ? (
           <details className="group/placement text-ui-11 leading-relaxed text-muted-foreground">
             <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 rounded-md text-ui-12 font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
-              <span>Weights + cache per GPU</span>
+              <span>{t("modelPicker.page.weights_cache_per_gpu")}</span>
               <HugeiconsIcon
                 icon={ChevronDownStandardIcon}
                 aria-hidden="true"

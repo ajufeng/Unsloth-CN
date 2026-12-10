@@ -44,6 +44,7 @@ import {
   useHasRememberedRunSettings,
 } from "../../model-config/remembered-run-settings";
 import type { ModelPickTarget } from "./types";
+import { useT } from "@/i18n";
 
 /** Rendered under the pin and above cache/update, so delete stays last. */
 export interface ModelRowMenuItem {
@@ -117,6 +118,7 @@ export function ModelRowMenu({
   update?: ModelRowMenuUpdate;
   del?: ModelRowMenuDelete;
 }) {
+  const t = useT();
   const destructiveItems = items?.filter((item) => item.destructive) ?? [];
   // Null unless the owner is on the backend's own machine with a file manager.
   const revealLabel = useRevealLabel();
@@ -307,7 +309,7 @@ export function ModelRowMenu({
                 strokeWidth={1.75}
                 className="size-icon"
               />
-              <span>Reset run settings</span>
+              <span>{t("modelPicker.page.reset_run_settings")}</span>
             </DropdownMenuItem>
           )}
           {canReveal && (
@@ -334,7 +336,7 @@ export function ModelRowMenu({
               }}
             >
               <RefreshGlyph className="size-icon" />
-              <span>Update</span>
+              <span>{t("modelPicker.page.update")}</span>
             </DropdownMenuItem>
           )}
           {(del || destructiveItems.length > 0) &&
@@ -358,7 +360,7 @@ export function ModelRowMenu({
                   strokeWidth={1.75}
                   className="size-icon"
                 />
-                <span>Delete</span>
+                <span>{t("modelPicker.page.delete")}</span>
               </DropdownMenuItem>
             </>
           )}

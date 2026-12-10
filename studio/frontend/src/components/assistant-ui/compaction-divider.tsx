@@ -113,7 +113,7 @@ const DividerRule: FC<{
 }> = ({
   children,
   className = "mb-6",
-  label = "Context compacted",
+  label = translate("assistantUi.page.context_compacted"),
   kind,
   pending = false,
   action,

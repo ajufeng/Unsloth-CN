@@ -482,7 +482,7 @@ const MessageResponseDetailsSheetContent: FC<{
           <DetailSection title={translate("assistantUi.page.tokens")}>
             <DetailRow label={translate("assistantUi.page.prompt")} value={formatNumber(promptTokens)} mono />
             <DetailRow
-              label="Output"
+              label={translate("assistantUi.page.output")}
               value={formatNumber(completionTokens)}
               mono
             />

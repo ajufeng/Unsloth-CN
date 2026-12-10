@@ -1301,7 +1301,7 @@ function Hint({
   );
 }
 
-function LoadedDot({ label = "Loaded" }: { label?: string }) {
+function LoadedDot({ label = translate("assistantUi.page.loaded") }: { label?: string }) {
   return (
     <Hint label={label}>
       <span

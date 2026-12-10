@@ -151,7 +151,7 @@ function ImagePreview({
   containerClassName,
   onLoad,
   onError,
-  alt = "Image content",
+  alt = translate("assistantUi.page.image_content"),
   src,
   ...props
 }: ImagePreviewProps) {
@@ -249,7 +249,7 @@ type ImageZoomProps = PropsWithChildren<{
   alt?: string;
 }>;
 
-function ImageZoom({ src, alt = "Image preview", children }: ImageZoomProps) {
+function ImageZoom({ src, alt = translate("assistantUi.page.image_preview"), children }: ImageZoomProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleOpen = () => setIsOpen(true);

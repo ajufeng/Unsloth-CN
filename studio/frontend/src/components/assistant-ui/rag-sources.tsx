@@ -7,11 +7,12 @@ import type { FC } from "react";
 
 import { type Citation, topCitationPerDocument } from "./citation-utils";
 import { CitationBadge } from "./tool-ui-knowledge-base";
+import { translate } from "@/i18n";
 
 export const DocumentSourcesGroup: FC<{
   sources: Citation[];
   label?: string;
-}> = ({ sources: all, label = "Document Sources" }) => {
+}> = ({ sources: all, label = translate("assistantUi.page.document_sources") }) => {
   const sources = topCitationPerDocument(all);
   if (sources.length === 0) {
     return null;

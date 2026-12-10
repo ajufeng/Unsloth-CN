@@ -692,7 +692,7 @@ function SvgPreview({ source }: { source: string }) {
     <div className="mt-2 flex justify-center rounded-lg border border-border bg-white p-4 dark:bg-neutral-100">
       <img
         src={dataUri}
-        alt="SVG preview"
+        alt={translate("assistantUi.page.svg_preview")}
         style={{ maxWidth: "100%", maxHeight: 512 }}
       />
     </div>

@@ -4555,17 +4555,6 @@ export const en = {
     },
   },
   studio: {
-    page: {
-      columns: "Columns",
-      default: "Default",
-      format: "Format",
-      image_size: "Image Size",
-      ready_for_training: "Ready for training",
-      role: "Role...",
-      select_gpu: "Select GPU",
-      source: "Source",
-      total_rows: "Total Rows",
-    },
     routeTitle: "Train",
     cpuTrainingNotice:
       "No GPU was found, so training runs on the CPU. It is much slower than GPU training and supports text models only (LoRA or full finetuning).",
@@ -8719,6 +8708,19 @@ export const en = {
       preparing_download: "Preparing download…",
       preparing_name_download: "Preparing {name} download…",
       the_model_loads_once_its_files_are_downloaded: "The model loads once its files are downloaded.",
+    },
+  },
+  studioData: {
+    page: {
+      columns: "Columns",
+      default: "Default",
+      format: "Format",
+      image_size: "Image Size",
+      ready_for_training: "Ready for training",
+      role: "Role...",
+      select_gpu: "Select GPU",
+      source: "Source",
+      total_rows: "Total Rows",
     },
   },
 } as const;

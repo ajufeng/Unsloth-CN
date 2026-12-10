@@ -4606,17 +4606,6 @@ export const zhTW = {
     },
   },
   studio: {
-    page: {
-      columns: "列數",
-      default: "默認",
-      format: "格式",
-      image_size: "圖像尺寸",
-      ready_for_training: "已可開始訓練",
-      role: "角色…",
-      select_gpu: "選擇 GPU",
-      source: "來源",
-      total_rows: "總行數",
-    },
     routeTitle: "訓練",
     cpuTrainingNotice:
       "找不到 GPU，因此訓練會在 CPU 上執行。它比 GPU 訓練慢得多，且僅支援文字模型（LoRA 或完整微調）。",
@@ -8701,6 +8690,19 @@ export const zhTW = {
       preparing_download: "正在準備下載…",
       preparing_name_download: "正在準備下載 {name}…",
       the_model_loads_once_its_files_are_downloaded: "文件下載完成後模型會自動加載。",
+    },
+  },
+  studioData: {
+    page: {
+      columns: "列數",
+      default: "默認",
+      format: "格式",
+      image_size: "圖像尺寸",
+      ready_for_training: "已可開始訓練",
+      role: "角色…",
+      select_gpu: "選擇 GPU",
+      source: "來源",
+      total_rows: "總行數",
     },
   },
 } satisfies DeepPartialMessageTree<typeof en>;

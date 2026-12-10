@@ -607,15 +607,15 @@ export function DatasetPreviewDialog({
             <>
               {/* Metadata card */}
               <div className="rounded-lg corner-squircle ring-1 ring-border/60 bg-muted/30 px-5 py-4 mb-4 space-y-2">
-                <MetaRow label={translate("studio.page.source")} value={sourceLabel} />
+                <MetaRow label={translate("studioData.page.source")} value={sourceLabel} />
                 <MetaRow
-                  label={translate("studio.page.format")}
+                  label={translate("studioData.page.format")}
                   value={
                     isRawFormat ? "Raw Text" : data.detected_format || "--"
                   }
                 />
                 <MetaRow
-                  label={translate("studio.page.total_rows")}
+                  label={translate("studioData.page.total_rows")}
                   value={
                     data.total_rows != null
                       ? data.total_rows.toLocaleString()
@@ -623,7 +623,7 @@ export function DatasetPreviewDialog({
                   }
                 />
                 <MetaRow
-                  label={translate("studio.page.columns")}
+                  label={translate("studioData.page.columns")}
                   value={
                     <span className="flex items-center gap-1.5 flex-wrap">
                       {columns.map((col) => (
@@ -647,7 +647,7 @@ export function DatasetPreviewDialog({
                     className="mt-0.5 size-4 shrink-0"
                   />
                   <div className="space-y-0.5">
-                    <p className="font-medium">{translate("studio.page.ready_for_training")}</p>
+                    <p className="font-medium">{translate("studioData.page.ready_for_training")}</p>
                     {readyDetail && <p>{readyDetail}</p>}
                   </div>
                 </div>

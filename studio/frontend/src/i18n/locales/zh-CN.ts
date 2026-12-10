@@ -4445,17 +4445,6 @@ export const zhCN = {
     },
   },
   studio: {
-    page: {
-      columns: "列数",
-      default: "默认",
-      format: "格式",
-      image_size: "图像尺寸",
-      ready_for_training: "已可开始训练",
-      role: "角色…",
-      select_gpu: "选择 GPU",
-      source: "来源",
-      total_rows: "总行数",
-    },
     goToLibrary: "前往资料库",
     imageTraining: "图像训练",
     goToImageTraining: "训练图像 LoRA",
@@ -8526,6 +8515,19 @@ export const zhCN = {
       preparing_download: "正在准备下载…",
       preparing_name_download: "正在准备下载 {name}…",
       the_model_loads_once_its_files_are_downloaded: "文件下载完成后模型会自动加载。",
+    },
+  },
+  studioData: {
+    page: {
+      columns: "列数",
+      default: "默认",
+      format: "格式",
+      image_size: "图像尺寸",
+      ready_for_training: "已可开始训练",
+      role: "角色…",
+      select_gpu: "选择 GPU",
+      source: "来源",
+      total_rows: "总行数",
     },
   },
 } satisfies DeepPartialMessageTree<typeof en>;

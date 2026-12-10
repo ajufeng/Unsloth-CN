@@ -64,6 +64,7 @@ import {
 } from "./progress-section-lib";
 import type { RunConfigOverride } from "./run-config-override";
 import { RankMemoryStrip, RunParallelChip } from "./run-parallel";
+import { translate } from "@/i18n";
 
 type ConfigGroup = {
   section: string;
@@ -534,7 +535,7 @@ function LiveGpuPanel({
               // At the 16px coarse-pointer floor a 24px box clips descenders, and a long
               // device name widens the row past the viewport.
               className="h-6 cursor-pointer rounded-full border border-border bg-popover px-1.5 py-0.5 text-ui-11 text-popover-foreground outline-none hover:bg-muted focus:border-ring transition-colors font-medium appearance-none pointer-coarse:h-auto pointer-coarse:min-w-0 pointer-coarse:max-w-full"
-              title="Select GPU"
+              title={translate("studio.page.select_gpu")}
             >
               {gpus.map((device, index) => (
                 <option

@@ -21,7 +21,7 @@ import {
   isRawTextDatasetFormat,
   useTrainingConfigStore,
 } from "@/features/training";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import {
   FULL_FINETUNING_PRECISIONS,
   LORA_BASE_PRECISIONS,
@@ -228,7 +228,7 @@ export function TrainingMemoryParams(): ReactElement {
     <TabsContent value="memory" className="mt-3 flex flex-col gap-3">
       {showVisionImageSize && (
         <ParamsRow
-          label="Image Size"
+          label={translate("studio.page.image_size")}
           tooltip={
             <>
               Resize images by maximum side length. Default uses the model image
@@ -261,7 +261,7 @@ export function TrainingMemoryParams(): ReactElement {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="default">Default</SelectItem>
+              <SelectItem value="default">{translate("studio.page.default")}</SelectItem>
               {store.visionImageSize != null &&
                 !VISION_IMAGE_SIZE_PRESETS.includes(store.visionImageSize) && (
                   <SelectItem value={String(store.visionImageSize)}>

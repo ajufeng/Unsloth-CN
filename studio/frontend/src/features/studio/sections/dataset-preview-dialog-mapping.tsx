@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import {
   Alert02Icon,
@@ -50,7 +50,7 @@ export function HeaderRolePicker({
       onValueChange={(v) => onRoleChange(v === "_none" ? undefined : v)}
     >
       <SelectTrigger className="h-6 w-[calc(90px*var(--ui-space-scale,1))] max-md:h-8 max-md:w-[calc(104px*var(--ui-space-scale,1))] text-ui-10 px-2 py-0 border-dashed cursor-pointer">
-        <SelectValue placeholder="Role..." />
+        <SelectValue placeholder={translate("studio.page.role")} />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="_none" className="text-ui-11">

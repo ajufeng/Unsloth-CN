@@ -16,6 +16,7 @@ import { useHfTokenWarningStore } from "./store";
 import { useHfTokenRejectedToast } from "./use-hf-token-rejected-toast";
 import { Alert02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { translate } from "@/i18n";
 
 export function HfTokenWarningDialog() {
   useHfTokenRejectedToast();
@@ -39,7 +40,7 @@ export function HfTokenWarningDialog() {
               <HugeiconsIcon icon={Alert02Icon} className="size-5" />
             </div>
             <div className="space-y-1 text-left">
-              <AlertDialogTitle>Hugging Face token is invalid</AlertDialogTitle>
+              <AlertDialogTitle>{translate("hfAuth.page.tool_invalid")}</AlertDialogTitle>
               <AlertDialogDescription>
                 {allowAnonymous
                   ? "Hugging Face rejected the saved token. Replace it to access private or gated repositories, or continue without it for public and fully downloaded models."

@@ -128,6 +128,10 @@ export const en = {
     removeFromMessage: "Remove from message",
   },
   browser: {
+    page: {
+      browser: "Browser",
+      disable_browser_use: "Disable browser use",
+    },
     lanGrant: {
       title: "Allow this private network site?",
       description: "Browser use can read and interact with {origin} in this tab. Access ends when you leave the site or close the tab.",
@@ -4551,6 +4555,17 @@ export const en = {
     },
   },
   studio: {
+    page: {
+      columns: "Columns",
+      default: "Default",
+      format: "Format",
+      image_size: "Image Size",
+      ready_for_training: "Ready for training",
+      role: "Role...",
+      select_gpu: "Select GPU",
+      source: "Source",
+      total_rows: "Total Rows",
+    },
     routeTitle: "Train",
     cpuTrainingNotice:
       "No GPU was found, so training runs on the CPU. It is much slower than GPU training and supports text models only (LoRA or full finetuning).",
@@ -8149,6 +8164,41 @@ export const en = {
       blender_loopback_hint: "Loopback only (127.0.0.1). Match the add-on’s port. Unsloth needs Python 3.10+.",
       blender_executable: "Blender executable (optional)",
       blender_autodetect: "Auto-detect Blender",
+    },
+  },
+  dataRecipes: {
+    page: {
+      learning_recipe: "Learning Recipe",
+      learning_recipes: "Learning Recipes",
+      loading_ellipsis2: "Loading...",
+      loading_recipe: "Loading recipe...",
+      loading_recipe_body: "Please wait while we load your recipe.",
+      no_recipes_yet: "No recipes yet",
+      recipe_deleted: "This recipe may have been deleted.",
+      recipe_not_found: "Recipe not found",
+    },
+  },
+  generationPresets: {
+    page: {
+      modified: "Modified",
+      preset_name: "Preset name",
+    },
+  },
+  nativeIntents: {
+    page: {
+      dismiss_local_model: "Dismiss local model",
+      local_gguf: "Local GGUF",
+    },
+  },
+  transformersUpgrade: {
+    page: {
+      cancel: "Cancel",
+      new_model_architecture: "New model architecture",
+    },
+  },
+  hfAuth: {
+    page: {
+      tool_invalid: "Hugging Face token is invalid",
     },
   },
 } as const;

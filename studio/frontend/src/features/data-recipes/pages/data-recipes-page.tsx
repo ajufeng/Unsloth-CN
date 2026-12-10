@@ -55,6 +55,7 @@ import {
 import { LEARNING_RECIPES } from "../learning-recipes";
 import { GuidedTour, useGuidedTourController } from "@/features/tour";
 import { buildDataRecipesTourSteps } from "../tour";
+import { translate } from "@/i18n";
 
 type TemplateCard = {
   title: string;
@@ -290,7 +291,7 @@ function LearningRecipeCards({
               </div>
               <div className="flex items-center gap-1 overflow-hidden whitespace-nowrap max-xl:flex-wrap max-xl:gap-y-1">
                 {isLoading ? (
-                  <Badge variant="outline">Loading...</Badge>
+                  <Badge variant="outline">{translate("dataRecipes.page.loading_ellipsis2")}</Badge>
                 ) : (
                   <>
                     {visibleLearningBadges.map((badge) => (
@@ -488,7 +489,7 @@ export function DataRecipesPage(): ReactElement {
                 <EmptyMedia variant="icon">
                   <HugeiconsIcon icon={CookBookIcon} className="size-5" />
                 </EmptyMedia>
-                <EmptyTitle>No recipes yet</EmptyTitle>
+                <EmptyTitle>{translate("dataRecipes.page.no_recipes_yet")}</EmptyTitle>
                 <EmptyDescription>
                   Browse Learning Recipes below to understand how recipe
                   workflows work.
@@ -527,7 +528,7 @@ export function DataRecipesPage(): ReactElement {
                           {recipe.name}
                         </p>
                         {recipe.learningRecipeId ? (
-                          <Badge variant="outline">Learning Recipe</Badge>
+                          <Badge variant="outline">{translate("dataRecipes.page.learning_recipe")}</Badge>
                         ) : null}
                       </div>
                       <p className="text-xs text-muted-foreground">
@@ -570,7 +571,7 @@ export function DataRecipesPage(): ReactElement {
           overlayClassName="bg-background/45"
         >
           <DialogHeader>
-            <DialogTitle>Learning Recipes</DialogTitle>
+            <DialogTitle>{translate("dataRecipes.page.learning_recipes")}</DialogTitle>
             <DialogDescription>
               Start from a prebuilt recipe to learn patterns, then edit and run.
             </DialogDescription>

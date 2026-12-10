@@ -9,6 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import type { ReactNode } from "react";
 import { useBrowserPanelAvailable } from "../panel-availability";
 import { useBrowserAgentStore } from "./agent-store";
+import { translate } from "@/i18n";
 
 /** Off when the model lacks tools, as MCP is, or the chat has no panel (mobile, compare). */
 export function useBrowserAgentDisabled(): boolean {
@@ -46,9 +47,9 @@ export function BrowserAgentPill({ glyph }: { glyph: (icon: ReactNode) => ReactN
       disabled={disabled}
       onClick={() => useBrowserAgentStore.getState().setEnabled(false)}
       className="composer-pill-btn"
-      data-pill-label="Browser"
+      data-pill-label={translate("browser.page.browser")}
       data-active={disabled ? "false" : "true"}
-      aria-label="Disable browser use"
+      aria-label={translate("browser.page.disable_browser_use")}
     >
       {glyph(
         <HugeiconsIcon
@@ -57,7 +58,7 @@ export function BrowserAgentPill({ glyph }: { glyph: (icon: ReactNode) => ReactN
           strokeWidth={2}
         />,
       )}
-      <span>Browser</span>
+      <span>{translate("browser.page.browser")}</span>
     </button>
   );
 }

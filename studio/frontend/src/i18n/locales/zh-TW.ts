@@ -130,6 +130,10 @@ export const zhTW = {
     removeFromMessage: "從訊息中移除",
   },
   browser: {
+    page: {
+      browser: "瀏覽器",
+      disable_browser_use: "停用瀏覽器操作",
+    },
     lanGrant: {
       title: "允許這個私人網路網站嗎？",
       description: "瀏覽器操作可以在此分頁中讀取 {origin} 並與其互動。離開該網站或關閉分頁後，存取即結束。",
@@ -4337,7 +4341,8 @@ export const zhTW = {
           "將圖片轉發至此連線。僅在遠端模型能讀取圖片時開啟：純文字伺服器會拒絕請求。",
         checking: "正在檢查…",
         notDownloaded: "尚未下載 · {size}",
-        downloading: "正在下載…",
+        downloading: "正在下載",
+        downloading_ellipsis: "正在下載…",
         downloaded: "已下載 · 將在第一次請求時載入",
         ready: "就緒 · 將在第一次請求時載入",
         installing: "正在安裝…",
@@ -4601,6 +4606,17 @@ export const zhTW = {
     },
   },
   studio: {
+    page: {
+      columns: "列數",
+      default: "默認",
+      format: "格式",
+      image_size: "圖像尺寸",
+      ready_for_training: "已可開始訓練",
+      role: "角色…",
+      select_gpu: "選擇 GPU",
+      source: "來源",
+      total_rows: "總行數",
+    },
     routeTitle: "訓練",
     cpuTrainingNotice:
       "找不到 GPU，因此訓練會在 CPU 上執行。它比 GPU 訓練慢得多，且僅支援文字模型（LoRA 或完整微調）。",
@@ -8130,6 +8146,41 @@ export const zhTW = {
       blender_loopback_hint: "僅限本機迴環（127.0.0.1）。請與插件的端口保持一致。Unsloth 需要 Python 3.10+。",
       blender_executable: "Blender 可執行文件（可選）",
       blender_autodetect: "自動檢測 Blender",
+    },
+  },
+  dataRecipes: {
+    page: {
+      learning_recipe: "學習配方",
+      learning_recipes: "學習配方",
+      loading_ellipsis2: "加載中…",
+      loading_recipe: "正在加載配方…",
+      loading_recipe_body: "正在加載你的配方，請稍候。",
+      no_recipes_yet: "還沒有配方",
+      recipe_deleted: "該配方可能已被刪除。",
+      recipe_not_found: "未找到配方",
+    },
+  },
+  generationPresets: {
+    page: {
+      modified: "已修改",
+      preset_name: "預設名稱",
+    },
+  },
+  nativeIntents: {
+    page: {
+      dismiss_local_model: "忽略本地模型",
+      local_gguf: "本地 GGUF",
+    },
+  },
+  transformersUpgrade: {
+    page: {
+      cancel: "取消",
+      new_model_architecture: "新的模型架構",
+    },
+  },
+  hfAuth: {
+    page: {
+      tool_invalid: "Hugging Face 令牌無效",
     },
   },
 } satisfies DeepPartialMessageTree<typeof en>;

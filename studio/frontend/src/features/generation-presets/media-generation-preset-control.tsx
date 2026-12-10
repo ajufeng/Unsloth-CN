@@ -20,6 +20,7 @@ import { Fragment, useState } from "react";
 import { DEFAULT_PRESET_NAME } from "./preset-policy";
 import type { MediaGenerationKind } from "./types";
 import { Tick02Icon } from "@/lib/tick-icon";
+import { translate } from "@/i18n";
 
 interface MediaGenerationPresetControlProps {
   kind: MediaGenerationKind;
@@ -124,7 +125,7 @@ export function MediaGenerationPresetControl({
           {hasUnsavedChanges ? (
             <span
               className="absolute right-1 top-1 size-1.5 shrink-0 rounded-full bg-amber-500 ring-2 ring-background sm:static sm:ring-0"
-              aria-label="Modified"
+              aria-label={translate("generationPresets.page.modified")}
             />
           ) : null}
           <HugeiconsIcon
@@ -212,7 +213,7 @@ export function MediaGenerationPresetControl({
                   save().catch(() => undefined);
                 }
               }}
-              placeholder="Preset name"
+              placeholder={translate("generationPresets.page.preset_name")}
               maxLength={80}
               autoComplete="off"
               className="h-9 min-w-0 rounded-full bg-background"

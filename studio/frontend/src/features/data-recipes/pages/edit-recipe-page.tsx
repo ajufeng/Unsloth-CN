@@ -16,6 +16,7 @@ import {
 } from "../data/recipes-db";
 import { RecipeApiError } from "../data/recipes-api";
 import type { RecipeRecord } from "../types";
+import { translate } from "@/i18n";
 
 type EditRecipePageProps = {
   recipeId: string;
@@ -188,8 +189,8 @@ export function EditRecipePage({ recipeId }: EditRecipePageProps): ReactElement 
   if (loadState.status === "loading") {
     return (
       <RecipeLoadState
-        title="Loading recipe..."
-        description="Please wait while we load your recipe."
+        title={translate("dataRecipes.page.loading_recipe")}
+        description={translate("dataRecipes.page.loading_recipe_body")}
         onBack={() => void navigate({ to: "/data-recipes" })}
       />
     );
@@ -198,8 +199,8 @@ export function EditRecipePage({ recipeId }: EditRecipePageProps): ReactElement 
   if (loadState.status === "missing") {
     return (
       <RecipeLoadState
-        title="Recipe not found"
-        description="This recipe may have been deleted."
+        title={translate("dataRecipes.page.recipe_not_found")}
+        description={translate("dataRecipes.page.recipe_deleted")}
         onBack={() => void navigate({ to: "/data-recipes" })}
       />
     );

@@ -131,6 +131,10 @@ export const zhCN = {
     removeFromMessage: "从消息中移除",
   },
   browser: {
+    page: {
+      browser: "浏览器",
+      disable_browser_use: "停用浏览器操作",
+    },
     lanGrant: {
       title: "允许这个私有网络站点吗？",
       description: "浏览器操作可以在此标签页中读取 {origin} 并与之交互。离开该站点或关闭标签页后，访问即结束。",
@@ -4261,7 +4265,8 @@ export const zhCN = {
           "将图片转发到此连接。仅在远程模型能读取图片时开启。纯文本服务器会拒绝该请求。",
         checking: "正在检查…",
         notDownloaded: "未下载 · {size}",
-        downloading: "正在下载…",
+        downloading: "正在下载",
+        downloading_ellipsis: "正在下载…",
         downloaded: "已下载 · 首次请求时加载",
         ready: "就绪 · 首次请求时加载",
         installing: "正在安装…",
@@ -4440,6 +4445,17 @@ export const zhCN = {
     },
   },
   studio: {
+    page: {
+      columns: "列数",
+      default: "默认",
+      format: "格式",
+      image_size: "图像尺寸",
+      ready_for_training: "已可开始训练",
+      role: "角色…",
+      select_gpu: "选择 GPU",
+      source: "来源",
+      total_rows: "总行数",
+    },
     goToLibrary: "前往资料库",
     imageTraining: "图像训练",
     goToImageTraining: "训练图像 LoRA",
@@ -7955,6 +7971,41 @@ export const zhCN = {
       blender_loopback_hint: "仅限本机回环（127.0.0.1）。请与插件的端口保持一致。Unsloth 需要 Python 3.10+。",
       blender_executable: "Blender 可执行文件（可选）",
       blender_autodetect: "自动检测 Blender",
+    },
+  },
+  dataRecipes: {
+    page: {
+      learning_recipe: "学习配方",
+      learning_recipes: "学习配方",
+      loading_ellipsis2: "加载中…",
+      loading_recipe: "正在加载配方…",
+      loading_recipe_body: "正在加载你的配方，请稍候。",
+      no_recipes_yet: "还没有配方",
+      recipe_deleted: "该配方可能已被删除。",
+      recipe_not_found: "未找到配方",
+    },
+  },
+  generationPresets: {
+    page: {
+      modified: "已修改",
+      preset_name: "预设名称",
+    },
+  },
+  nativeIntents: {
+    page: {
+      dismiss_local_model: "忽略本地模型",
+      local_gguf: "本地 GGUF",
+    },
+  },
+  transformersUpgrade: {
+    page: {
+      cancel: "取消",
+      new_model_architecture: "新的模型架构",
+    },
+  },
+  hfAuth: {
+    page: {
+      tool_invalid: "Hugging Face 令牌无效",
     },
   },
 } satisfies DeepPartialMessageTree<typeof en>;

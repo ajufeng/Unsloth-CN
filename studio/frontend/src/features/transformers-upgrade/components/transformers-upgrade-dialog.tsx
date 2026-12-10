@@ -27,6 +27,7 @@ import {
   upgradeInstallVersion,
 } from "../lib/upgrade-dialog-actions";
 import { useTransformersUpgradeDialogStore } from "../stores/transformers-upgrade-dialog-store";
+import { translate } from "@/i18n";
 
 function modelDisplayName(modelName: string | null): string {
   if (!modelName) return "This model";
@@ -79,7 +80,7 @@ export function TransformersUpgradeDialog() {
             </div>
             <div className="min-w-0 flex-1 space-y-3">
               <div className="space-y-1">
-                <AlertDialogTitle>New model architecture</AlertDialogTitle>
+                <AlertDialogTitle>{translate("transformersUpgrade.page.new_model_architecture")}</AlertDialogTitle>
                 <AlertDialogDescription>
                   <span className="font-medium text-foreground">
                     {displayName}
@@ -134,7 +135,7 @@ export function TransformersUpgradeDialog() {
         </AlertDialogHeader>
 
         <AlertDialogFooter className="sm:flex-wrap">
-          <AlertDialogCancel disabled={installing}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={installing}>{translate("transformersUpgrade.page.cancel")}</AlertDialogCancel>
           {installable ? (
             <>
               {customCode ? (

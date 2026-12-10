@@ -96,7 +96,7 @@ def is_download(url: str) -> bool:
         return bool(re.search(r"huggingface\.co/(api/|[^/\s]+/[^/\s]+/resolve/)", low))
     return True  # api.github.com, raw.githubusercontent.com, torch, npm, astral, crates
 
-SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "target", ".mypy_cache", ".pytest_cache"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "target", ".mypy_cache", ".pytest_cache", "dist"}
 SKIP_TREES = (".github",)
 SKIP_ANY_DIR = {"tests", "test"}
 EXTS = {".py", ".sh", ".ps1", ".psm1", ".bat", ".cmd", ".toml", ".cfg", ".ini", ".json",

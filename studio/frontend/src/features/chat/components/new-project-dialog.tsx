@@ -46,6 +46,7 @@ import {
   inputImeHandlers,
   newInputImeState,
 } from "../utils/composer-preferences";
+import { translate } from "@/i18n";
 
 function currentRoute(): string {
   if (typeof window === "undefined") return "";
@@ -55,7 +56,7 @@ function currentRoute(): string {
 export function NewProjectDialog({
   open,
   onOpenChange,
-  title = "Create project",
+  title = translate("chat.page.create_project"),
   submitLabel = "Create project",
   onCreated,
 }: {
@@ -281,8 +282,8 @@ export function NewProjectDialog({
             autoFocus={true}
             disabled={busy || !!createdProject}
             maxLength={120}
-            placeholder="Project name"
-            aria-label="Project name"
+            placeholder={translate("chat.page.project_name")}
+            aria-label={translate("chat.page.project_name")}
             className="min-w-0 flex-1 bg-transparent py-4 pr-4 pl-3.5 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
           />
         </div>

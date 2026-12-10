@@ -63,6 +63,7 @@ import {
   getArtifactFilename,
   htmlDocumentTitle,
 } from "./types";
+import { translate } from "@/i18n";
 
 function openArtifactInBrowser(artifact: ChatArtifact, view: FileViewMode): void {
   openHtmlInBrowser({
@@ -260,7 +261,7 @@ export function ArtifactCard({
           </span>
           <span className={ARTIFACT_CARD_SUBTITLE_CLASS}>
             {isStreaming ? (
-              <span className="shimmer motion-reduce:animate-none">Generating…</span>
+              <span className="shimmer motion-reduce:animate-none">{translate("chat.page.generating")}</span>
             ) : isReact ? (
               reactUnavailable ? "React preview · Needs Node.js" : "React preview"
             ) : (
@@ -288,7 +289,7 @@ export function ArtifactCard({
               <button
                 type="button"
                 disabled={isStreaming}
-                aria-label="More ways to open"
+                aria-label={translate("chat.page.more_ways_to_open")}
                 className={ARTIFACT_CARD_SPLIT_TRIGGER_CLASS}
               >
                 <HugeiconsIcon

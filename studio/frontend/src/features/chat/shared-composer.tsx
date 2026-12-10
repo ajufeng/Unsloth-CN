@@ -243,7 +243,7 @@ import { useComposerPillFit } from "@/hooks/use-composer-pill-fit";
 import { useComposerMaxRows } from "@/hooks/use-composer-rows";
 import { useUiSpaceScale } from "@/hooks/use-ui-space-scale";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import {
   splitPlusMenuItems,
   type PlusMenuItemId,
@@ -617,7 +617,7 @@ function PendingImageThumb({
         type="button"
         onClick={onRemove}
         className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-white text-muted-foreground shadow-sm hover:bg-destructive hover:text-destructive-foreground"
-        aria-label="Remove attachment"
+        aria-label={translate("chat.page.remove_attachment")}
       >
         <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
       </button>
@@ -2804,7 +2804,7 @@ export function SharedComposer({
             <HugeiconsIcon icon={FolderAddIcon} strokeWidth={2} />
             New project
           </DropdownMenuItem>
-          <DropdownMenuLabel>Recents</DropdownMenuLabel>
+          <DropdownMenuLabel>{translate("chat.page.recents")}</DropdownMenuLabel>
           {recentProjects.length > 0 ? (
             recentProjects.map((project) => (
               <DropdownMenuItem
@@ -2872,7 +2872,7 @@ export function SharedComposer({
             strokeWidth={2}
             className="size-6 text-primary"
           />
-          <span className="text-sm font-medium text-primary">Drop files here</span>
+          <span className="text-sm font-medium text-primary">{translate("chat.page.drop_files_here")}</span>
         </div>
         {/* Always mounted and hidden while empty, the way the assistant-ui composer's own
             attachment strip is, so "no attachments" and "this markup moved" are different
@@ -2907,7 +2907,7 @@ export function SharedComposer({
                   );
                 }}
                 className="flex size-4 items-center justify-center rounded-full hover:bg-destructive hover:text-destructive-foreground"
-                aria-label="Remove audio"
+                aria-label={translate("chat.page.remove_audio")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
               </button>
@@ -2959,8 +2959,8 @@ export function SharedComposer({
               <DropdownMenuTrigger asChild={true}>
                 <button
                   type="button"
-                  aria-label="Tools and attachments"
-                  data-pill-label="Add files and more"
+                  aria-label={translate("chat.page.tools_and_attachments")}
+                  data-pill-label={translate("chat.page.add_files_and_more")}
                   className="unsloth-composer-plus"
                 >
                   <HugeiconsIcon icon={PlusSignIcon} className="size-[calc(22px*var(--ui-space-scale,1))] stroke-[1.75px]" />
@@ -3092,12 +3092,12 @@ export function SharedComposer({
               className="composer-pill-btn"
               data-active="true"
               data-keep-label="true"
-              aria-label="Exit compare chat"
+              aria-label={translate("chat.page.exit_compare_chat")}
             >
               <PillGlyph>
                 <HugeiconsIcon icon={LayoutTwoColumnIcon} strokeWidth={2} className="size-[calc(14px*var(--ui-space-scale,1))]" />
               </PillGlyph>
-              <span>Compare</span>
+              <span>{translate("chat.page.compare")}</span>
             </button>
             {/* Permission-level pill sits immediately after Compare and ahead of every other tool pill so the
                 Full access danger state reads first. */}
@@ -3116,7 +3116,7 @@ export function SharedComposer({
                 }
               }}
               className="composer-pill-btn"
-              data-pill-label="Search"
+              data-pill-label={translate("chat.page.search")}
               data-active={toolsEnabled && !searchDisabled ? "true" : "false"}
               aria-label={
                 toolsEnabled ? "Disable web search" : "Enable web search"
@@ -3125,14 +3125,14 @@ export function SharedComposer({
               <PillGlyph>
                 <InternetGlyph className="size-[calc(15px*var(--ui-space-scale,1))]" />
               </PillGlyph>
-              <span>Search</span>
+              <span>{translate("chat.page.search")}</span>
             </button>
             <button
               type="button"
               disabled={codeDisabled}
               onClick={() => setCodeToolsEnabled(!codeToolsEnabled)}
               className="composer-pill-btn"
-              data-pill-label="Tools"
+              data-pill-label={translate("chat.page.tools")}
               data-active={codeToolsEnabled && !codeDisabled ? "true" : "false"}
               aria-label={
                 codeToolsEnabled
@@ -3147,7 +3147,7 @@ export function SharedComposer({
                   strokeWidth={2}
                 />
               </PillGlyph>
-              <span>Tools</span>
+              <span>{translate("chat.page.tools")}</span>
             </button>
             <BrowserAgentPill glyph={(icon) => <PillGlyph>{icon}</PillGlyph>} />
             <ComputerUsePill glyph={(icon) => <PillGlyph>{icon}</PillGlyph>} />
@@ -3157,7 +3157,7 @@ export function SharedComposer({
                 disabled={imageDisabled}
                 onClick={() => setImageToolsEnabled(!imageToolsEnabled)}
                 className="composer-pill-btn"
-                data-pill-label="Images"
+                data-pill-label={translate("chat.page.images")}
                 data-active={
                   imageToolsEnabled && !imageDisabled ? "true" : "false"
                 }
@@ -3174,7 +3174,7 @@ export function SharedComposer({
                     strokeWidth={2}
                   />
                 </PillGlyph>
-                <span>Images</span>
+                <span>{translate("chat.page.images")}</span>
               </button>
             )}
             {showRagPill && <KnowledgeBaseComposerButton side="top" hasFilesPanel={false} />}
@@ -3184,7 +3184,7 @@ export function SharedComposer({
                 disabled={webFetchDisabled}
                 onClick={() => setWebFetchToolsEnabled(!webFetchToolsEnabled)}
                 className="composer-pill-btn"
-                data-pill-label="Fetch"
+                data-pill-label={translate("chat.page.fetch")}
                 data-active={
                   webFetchToolsEnabled && !webFetchDisabled ? "true" : "false"
                 }
@@ -3195,7 +3195,7 @@ export function SharedComposer({
                 <PillGlyph>
                   <HugeiconsIcon icon={Download01Icon} className="size-3.5" />
                 </PillGlyph>
-                <span>Fetch</span>
+                <span>{translate("chat.page.fetch")}</span>
               </button>
             )}
             {mcpEnabledForChat ? <McpComposerButton side="top" /> : null}
@@ -3273,7 +3273,7 @@ export function SharedComposer({
 
                   skillMentions.close();
                 }}
-                placeholder="Send to both models..."
+                placeholder={translate("chat.page.send_to_both_models")}
                 // dir="auto" detects RTL from the first strong character; no effect on LTR scripts. Kept next to
                 // the placeholder: the IME smoke reads this pair out of the source.
                 dir="auto"
@@ -3332,7 +3332,7 @@ export function SharedComposer({
                       type="button"
                       disabled={reasoningDisabled}
                       className="unsloth-thinking-pill"
-                      data-pill-label="Thinking settings"
+                      data-pill-label={translate("chat.page.thinking_settings")}
                       data-active={thinkingActiveLook ? "true" : "false"}
                       aria-label={thinkEffortAriaLabel({
                         modelLoaded,
@@ -3485,7 +3485,7 @@ export function SharedComposer({
                     });
                   }}
                   className="unsloth-thinking-pill"
-                  data-pill-label="Thinking"
+                  data-pill-label={translate("chat.page.thinking")}
                   data-active={thinkingActiveLook ? "true" : "false"}
                   aria-label={thinkToggleAriaLabel({
                     reasoningLockedOn,
@@ -3498,7 +3498,7 @@ export function SharedComposer({
                     <BulbIcon className="size-[calc(15.5px*var(--ui-space-scale,1))]" />
                   </PillGlyph>
                   {thinkingActiveLook ? (
-                    <span className="unsloth-thinking-label">Thinking</span>
+                    <span className="unsloth-thinking-label">{translate("chat.page.thinking")}</span>
                   ) : null}
                 </button>
               )
@@ -3522,13 +3522,13 @@ export function SharedComposer({
                     </Button>
                   ) : (
                     <TooltipIconButton
-                      tooltip="Dictate"
+                      tooltip={translate("chat.page.dictate")}
                       type="button"
                       variant="ghost"
                       className="size-9 rounded-full text-foreground"
                       disabled={!chatActive}
                       onClick={startDictation}
-                      aria-label="Dictate"
+                      aria-label={translate("chat.page.dictate")}
                     >
                       <MicIcon className="unsloth-dictate-icon size-6" />
                     </TooltipIconButton>
@@ -3564,7 +3564,7 @@ export function SharedComposer({
                     resetPromptQueue();
                     stop();
                   }}
-                  aria-label="Stop prompt queue"
+                  aria-label={translate("chat.page.stop_prompt_queue")}
                   className="btn-fill flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground "
                 >
                   <HugeiconsIcon icon={StopIcon} className="size-2.5 shrink-0 fill-current" />
@@ -3579,7 +3579,7 @@ export function SharedComposer({
                 variant="primary"
                 size="icon"
                 className="aui-composer-cancel ml-1.5 size-9 rounded-full"
-                aria-label="Stop generating"
+                aria-label={translate("chat.page.stop_generating")}
                 onClick={stop}
               >
                 <HugeiconsIcon icon={StopIcon} className="composer-glyph-snap size-3.5 fill-current" />

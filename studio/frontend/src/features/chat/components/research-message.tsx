@@ -26,6 +26,7 @@ import { researchReplyOwnsRun } from "../utils/research-run-binding";
 import { researchCitation } from "../utils/research-citations";
 import { researchStatusLabel } from "./research-activity-panel";
 import { Tick02Icon } from "@/lib/tick-icon";
+import { translate } from "@/i18n";
 
 export function ResearchMessage(): ReactElement | null {
   const metadata = useAuiState(
@@ -121,7 +122,7 @@ export function ResearchMessage(): ReactElement | null {
               ? `Deep research failed · ${sourceCount} sources`
               : `Deep research completed · ${sourceCount} sources`}
           </span>
-          <span className="text-primary">View activity</span>
+          <span className="text-primary">{translate("chat.page.view_activity")}</span>
         </button>
         <MarkdownPreview
           markdown={run.report}
@@ -130,7 +131,7 @@ export function ResearchMessage(): ReactElement | null {
         />
         <SourcesGroup sources={sources} allowRemoteIcons={false} />
         <DocumentSourcesGroup sources={documentSources} />
-        <DocumentSourcesGroup sources={mcpSources} label="MCP Sources" />
+        <DocumentSourcesGroup sources={mcpSources} label={translate("chat.page.mcp_sources")} />
       </div>
     );
   }

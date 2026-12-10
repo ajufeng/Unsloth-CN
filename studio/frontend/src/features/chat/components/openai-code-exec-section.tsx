@@ -38,6 +38,7 @@ import {
 } from "../utils/chat-history-storage";
 import { RefreshGlyph } from "@/lib/refresh-icon";
 import { PlusSignIcon } from "@hugeicons/core-free-icons";
+import { translate } from "@/i18n";
 
 const DEFAULT_TTL_MINUTES = 20;
 const TTL_MIN = 1;
@@ -391,7 +392,7 @@ export function OpenAICodeExecSection({
             className="-mr-1 h-6 w-6 p-0 text-muted-foreground"
             onClick={() => void refresh()}
             disabled={isLoading || !hasCredential}
-            aria-label="Refresh container list"
+            aria-label={translate("chat.page.refresh_container_list")}
           >
             <RefreshGlyph
               className={`size-3.5 ${isLoading ? "animate-spin" : ""}`}
@@ -499,7 +500,7 @@ export function OpenAICodeExecSection({
         <div className="flex items-center gap-1 rounded-full border border-border/60 bg-muted/20 px-1.5 py-1">
           <Input
             autoFocus
-            placeholder="Name"
+            placeholder={translate("chat.page.name")}
             value={createName}
             onChange={(e) => setCreateName(e.target.value)}
             onKeyDown={(e) => {
@@ -571,7 +572,7 @@ export function OpenAICodeExecSection({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleting}>{translate("chat.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={deleting}

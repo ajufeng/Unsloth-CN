@@ -22,6 +22,7 @@ import {
 } from "./api/mcp-servers-api";
 import { openInstallGuide } from "./mcp-install-guide";
 import { useChatRuntimeStore } from "./stores/chat-runtime-store";
+import { translate } from "@/i18n";
 
 export function BlenderMcpSetup({ servers, disabled, onBusyChange, onClose }: {
   servers: McpServerConfig[];
@@ -153,11 +154,11 @@ export function BlenderMcpSetup({ servers, disabled, onBusyChange, onClose }: {
       </p>}
       {config?.installed === false && !config.is_enabled && (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs leading-relaxed text-muted-foreground">Blender was not found on this computer. Install it, or set its path in Advanced settings.</p>
-          <Button size="sm" variant="outline" disabled={locked} onClick={() => openInstallGuide("blender", onClose)}>Guide to Install</Button>
+          <p className="text-xs leading-relaxed text-muted-foreground">{translate("chat.page.blender_was_not_found_on_this_computer_install_it_or_set_its_path_in_advanced_settings")}</p>
+          <Button size="sm" variant="outline" disabled={locked} onClick={() => openInstallGuide("blender", onClose)}>{translate("chat.page.guide_to_install")}</Button>
         </div>
       )}
-      {duplicate && <p className="text-xs leading-relaxed text-amber-600">A custom Blender server also exists. Disable it in Manage MCP servers if you prefer Unsloth’s managed setup.</p>}
+      {duplicate && <p className="text-xs leading-relaxed text-amber-600">{translate("chat.page.a_custom_blender_server_also_exists_disable_it_in_manage_mcp_servers_if_you_prefer_unsloth_s_managed_setup")}</p>}
       {config && !config.is_enabled && (
         <div className="flex items-start gap-3">
           <Checkbox id="blender-mcp-consent" className="mt-0.5" checked={consent} disabled={locked} onCheckedChange={(checked) => setConsent(checked === true)} />
@@ -168,11 +169,11 @@ export function BlenderMcpSetup({ servers, disabled, onBusyChange, onClose }: {
       )}
       <div className="flex flex-wrap items-center gap-2">
         {config && !config.is_enabled && (
-          <Button size="sm" disabled={locked || !config.available || !validPort || !consent} onClick={() => void act("enable")}>Enable Blender MCP</Button>
+          <Button size="sm" disabled={locked || !config.available || !validPort || !consent} onClick={() => void act("enable")}>{translate("chat.page.enable_blender_mcp")}</Button>
         )}
-        <Button size="sm" variant="outline" disabled={locked || !config?.available || !validPort || (!config.is_enabled && !consent)} onClick={() => void act("test")}>Test connection</Button>
-        {config?.is_enabled && <Button size="sm" variant="outline" disabled={locked} onClick={() => void act("disable")}>Disable</Button>}
-        {busy && <span role="status" className="inline-flex items-center gap-2 text-xs text-muted-foreground"><Spinner />Setting up / checking MCP…</span>}
+        <Button size="sm" variant="outline" disabled={locked || !config?.available || !validPort || (!config.is_enabled && !consent)} onClick={() => void act("test")}>{translate("chat.page.test_connection")}</Button>
+        {config?.is_enabled && <Button size="sm" variant="outline" disabled={locked} onClick={() => void act("disable")}>{translate("chat.page.disable")}</Button>}
+        {busy && <span role="status" className="inline-flex items-center gap-2 text-xs text-muted-foreground"><Spinner />{translate("chat.page.setting_up_checking_mcp")}</span>}
       </div>
       <Collapsible className="border-t pt-3">
         <CollapsibleTrigger className="group flex items-center gap-1 rounded-full py-1 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -182,13 +183,13 @@ export function BlenderMcpSetup({ servers, disabled, onBusyChange, onClose }: {
         <CollapsibleContent className="[--duration:200ms] motion-reduce:animate-none">
         <div className="space-y-4 pt-4 text-sm leading-relaxed text-muted-foreground">
           <p>Use Blender {config?.min_blender_version ?? "5.1.0"}+ on the Unsloth backend machine.</p>
-          <Button size="sm" variant="outline" onClick={() => openLink("https://www.blender.org/lab/mcp-server/")}>Download Blender add-on</Button>
+          <Button size="sm" variant="outline" onClick={() => openLink("https://www.blender.org/lab/mcp-server/")}>{translate("chat.page.download_blender_add_on")}</Button>
           <ol className="list-decimal space-y-3 pl-5">
-            <li>In Blender, enable <strong className="font-medium text-foreground">Online Access</strong> in Preferences → System.</li>
-            <li>Drag the website’s install button into Blender to add the <strong className="font-medium text-foreground">Blender Lab</strong> repository.</li>
-            <li>Drag it in again and confirm the add-on installation. Or, after adding the repository, search <strong className="font-medium text-foreground">MCP</strong> in Preferences → Get Extensions.</li>
+            <li>{translate("chat.page.blender_step1_prefix")}<strong className="font-medium text-foreground">{translate("chat.page.blender_online_access")}</strong>{translate("chat.page.blender_step1_suffix")}</li>
+            <li>{translate("chat.page.blender_step2_prefix")}<strong className="font-medium text-foreground">Blender Lab</strong>{translate("chat.page.blender_step2_suffix")}</li>
+            <li>{translate("chat.page.blender_step3_prefix")}<strong className="font-medium text-foreground">MCP</strong>{translate("chat.page.blender_step3_suffix")}</li>
           </ol>
-          <p>Enable the add-on, keep Blender open, then test the connection above.</p>
+          <p>{translate("chat.page.blender_enable_reminder")}</p>
         </div>
         </CollapsibleContent>
       </Collapsible>
@@ -200,24 +201,24 @@ export function BlenderMcpSetup({ servers, disabled, onBusyChange, onClose }: {
         </CollapsibleTrigger>
         <CollapsibleContent className="[--duration:200ms] motion-reduce:animate-none">
         <div className="space-y-4 pt-4">
-          <p className="text-xs leading-relaxed text-muted-foreground">Loopback only (127.0.0.1). Match the add-on’s port. Unsloth needs Python 3.10+.</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{translate("chat.page.blender_loopback_hint")}</p>
           <div className="grid gap-3 sm:grid-cols-[100px_1fr]">
             <div className="space-y-1">
-              <Label htmlFor="blender-mcp-port">Port</Label>
+              <Label htmlFor="blender-mcp-port">{translate("chat.page.port")}</Label>
               <Input id="blender-mcp-port" inputMode="numeric" value={port} disabled={locked || !config} onChange={(event) => { setPort(event.target.value); setMessage(null); setConnection(null); }} />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="blender-mcp-path">Blender executable (optional)</Label>
-              <Input id="blender-mcp-path" value={blenderPath} disabled={locked || !config} placeholder="Auto-detect Blender" onChange={(event) => { setBlenderPath(event.target.value); setMessage(null); setConnection(null); }} />
+              <Label htmlFor="blender-mcp-path">{translate("chat.page.blender_executable")}</Label>
+              <Input id="blender-mcp-path" value={blenderPath} disabled={locked || !config} placeholder={translate("chat.page.blender_autodetect")} onChange={(event) => { setBlenderPath(event.target.value); setMessage(null); setConnection(null); }} />
             </div>
           </div>
-          <Button size="sm" variant="outline" disabled={locked || !config || !validPort} onClick={() => void act("save")}>Save &amp; disable</Button>
+          <Button size="sm" variant="outline" disabled={locked || !config || !validPort} onClick={() => void act("save")}>{translate("chat.page.save_amp_disable")}</Button>
         </div>
         </CollapsibleContent>
       </Collapsible>
       {config?.unavailable_reason && <p className="text-xs text-muted-foreground">{config.unavailable_reason}</p>}
       {message && <p role="status" className="text-xs">{message}</p>}
-      {(error || loadError) && <div role="alert" className="text-xs text-destructive">{error || loadError}{loadError && <Button size="sm" variant="ghost" onClick={() => void refresh()}>Retry</Button>}</div>}
+      {(error || loadError) && <div role="alert" className="text-xs text-destructive">{error || loadError}{loadError && <Button size="sm" variant="ghost" onClick={() => void refresh()}>{translate("chat.page.retry")}</Button>}</div>}
     </section>
   );
 }

@@ -60,7 +60,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } 
 import { toast } from "sonner";
 import { useIsAccountOwner, useLoginMode } from "@/features/auth";
 import { useSettingsDialogStore } from "@/features/settings";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { ApiProviderLogo } from "./api-provider-logo";
 import { ConnectionGallery, buildConnectionGallery } from "./connection-gallery";
 import { ConnectionModelList } from "./connection-model-list";
@@ -2253,8 +2253,8 @@ export function ChatProvidersSettings({
             size="icon-sm"
             className="-ml-2 size-8"
             onClick={closeForm}
-            aria-label="Back to connections"
-            title="Back to connections"
+            aria-label={translate("chat.page.back_to_connections")}
+            title={translate("chat.page.back_to_connections")}
           >
             <ArrowLeftIcon className="size-4" />
           </Button>
@@ -2296,7 +2296,7 @@ export function ChatProvidersSettings({
                     className="mt-[var(--ui-title-cap-inset)] h-9 w-full text-sm @max-[520px]:mt-0"
                     disabled={editingProviderId != null}
                   >
-                    <SelectValue placeholder="Choose a connection" />
+                    <SelectValue placeholder={translate("chat.page.choose_a_connection")} />
                   </SelectTrigger>
                   {/* No scroll chevrons: the list scrolls by wheel, trackpad and keyboard. */}
                   <SelectContent
@@ -2628,7 +2628,7 @@ export function ChatProvidersSettings({
                     }
                   >
                     <SelectTrigger
-                      aria-label="Auto-compact setting for"
+                      aria-label={translate("chat.page.auto_compact_setting_for")}
                       className="h-9 w-full text-sm"
                     >
                       <SelectValue />
@@ -2666,7 +2666,7 @@ export function ChatProvidersSettings({
                     onValueChange={([percent]) =>
                       setAutoCompactDraft(formatAutoCompactPercent(percent))
                     }
-                    aria-label="Auto-compact at"
+                    aria-label={translate("chat.page.auto_compact_at")}
                     thumbValueText={(percent) => `${percent}% of the context window`}
                     className="min-w-0 flex-1"
                   />
@@ -2725,9 +2725,9 @@ export function ChatProvidersSettings({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="summary">Summarize older turns</SelectItem>
-                  <SelectItem value="rolling">Drop oldest turns</SelectItem>
-                  <SelectItem value="checkpoint">Reset to latest turn</SelectItem>
+                  <SelectItem value="summary">{translate("chat.page.summarize_older_turns")}</SelectItem>
+                  <SelectItem value="rolling">{translate("chat.page.drop_oldest_turns")}</SelectItem>
+                  <SelectItem value="checkpoint">{translate("chat.page.reset_to_latest_turn")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -2778,7 +2778,7 @@ export function ChatProvidersSettings({
                       onChange={(event) =>
                         setMaxOutputTokensDraft(event.target.value)
                       }
-                      placeholder="Model's limit"
+                      placeholder={translate("chat.page.model_s_limit")}
                       aria-describedby="provider-max-output-tokens-help provider-max-output-tokens-warning"
                       className="h-9 text-sm"
                     />
@@ -3138,7 +3138,7 @@ export function ChatProvidersSettings({
                   className={`flex flex-wrap items-start justify-between gap-3 py-3`}
                 >
                   <div className="flex min-w-0 flex-col gap-0.5">
-                    <Label className="text-sm font-medium">Models</Label>
+                    <Label className="text-sm font-medium">{translate("chat.page.models")}</Label>
                     <p className="text-xs leading-snug text-muted-foreground">
                       {modelStatusLabel}
                     </p>
@@ -3152,7 +3152,7 @@ export function ChatProvidersSettings({
                         className="size-7 text-muted-foreground hover:text-foreground"
                         disabled={loadModelsDisabled}
                         title={loadModelsTitle ?? "Reload models"}
-                        aria-label="Reload models"
+                        aria-label={translate("chat.page.reload_models")}
                         onClick={() => void loadModels()}
                       >
                         {modelsLoading || catalogAutoLoading ? (
@@ -3362,7 +3362,7 @@ export function ChatProvidersSettings({
     <div ref={pageTopRef} className="settings-page min-h-0">
       <header className="flex max-w-[calc(760px*var(--ui-space-scale,1))] flex-wrap items-start justify-between gap-3 pe-10">
         <div className="flex min-w-0 flex-col gap-1">
-          <h1 className="text-xl font-semibold font-heading">Connections</h1>
+          <h1 className="text-xl font-semibold font-heading">{translate("chat.page.connections")}</h1>
           <p className="text-xs text-muted-foreground">
             Use cloud providers and your own servers in chat.
           </p>
@@ -3370,13 +3370,13 @@ export function ChatProvidersSettings({
         {/* Top edge on the h1's cap top (text-xl at leading 1.4; Hellix: 0.322em). */}
         <div className="mt-[calc(var(--text-xl)*0.322)] flex min-w-0 flex-wrap items-center gap-2">
           <label className="flex h-9 shrink-0 items-center gap-4 rounded-full border border-border/60 px-3.5 text-xs font-medium text-foreground">
-            <span>Enable connections</span>
+            <span>{translate("chat.page.enable_connections")}</span>
             <Switch
               className="scale-[0.88]"
               checked={connectionsEnabled}
               onCheckedChange={setConnectionsEnabled}
-              aria-label="Enable connections"
-              title="When off, all connections are disabled."
+              aria-label={translate("chat.page.enable_connections")}
+              title={translate("chat.page.when_off_all_connections_are_disabled")}
             />
           </label>
         </div>
@@ -3384,7 +3384,7 @@ export function ChatProvidersSettings({
 
       <div className="max-w-[calc(760px*var(--ui-space-scale,1))]">
         <SettingsSection
-          title="Your connections"
+          title={translate("chat.page.your_connections")}
           description={`${connectionCount} ${connectionCount === 1 ? "connection" : "connections"} · ${totalModels} ${totalModels === 1 ? "model" : "models"}`}
           action={
             providers.length > 0 ? (
@@ -3395,7 +3395,7 @@ export function ChatProvidersSettings({
                 className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
                 disabled={checkingAny || !connectionsEnabled}
                 onClick={checkAllConnections}
-                title="Check every connection now"
+                title={translate("chat.page.check_every_connection_now")}
               >
                 {checkingAny ? (
                   <Spinner className="size-3.5" data-icon="inline-start" />
@@ -3512,7 +3512,7 @@ export function ChatProvidersSettings({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("chat.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -3548,7 +3548,7 @@ export function ChatProvidersDialog({
         className="flex max-h-[90dvh] w-[96vw] flex-col gap-0 overflow-y-auto p-8 sm:max-w-none md:max-w-[calc(44rem*var(--ui-space-scale,1))]"
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Connections</DialogTitle>
+          <DialogTitle>{translate("chat.page.connections")}</DialogTitle>
           <DialogDescription>
             Use cloud providers and your own servers in chat.
           </DialogDescription>

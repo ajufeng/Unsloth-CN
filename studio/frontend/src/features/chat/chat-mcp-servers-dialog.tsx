@@ -70,6 +70,7 @@ import {
 } from "./mcp-server-form";
 import { McpImageMappings } from "./mcp-image-mappings";
 import { RefreshGlyph } from "@/lib/refresh-icon";
+import { translate } from "@/i18n";
 
 type HeaderRow = { id: string; key: string; value: string };
 type ArgumentRow = { id: string; value: string };
@@ -242,7 +243,7 @@ function ArgumentsEditor({
   return (
     <div className="grid gap-2">
       <div className="flex items-center justify-between">
-        <Label className="text-sm">Arguments</Label>
+        <Label className="text-sm">{translate("chat.page.arguments")}</Label>
         <Button
           type="button"
           variant="ghost"
@@ -339,11 +340,10 @@ function HeadersEditor({
       {rows.length === 0 ? (
         <div className="text-xs text-muted-foreground">
           {stdio ? (
-            "Optional. Environment variables passed to the server process."
+            translate("chat.page.mcp_env_hint")
           ) : (
             <>
-              Optional. Add an <code>Authorization</code> header here for
-              servers that require auth.
+              {translate("chat.page.mcp_auth_header_hint")}
             </>
           )}
         </div>
@@ -953,7 +953,7 @@ export function ChatMcpServersDialog({
         aria-busy={decodingCommand}
       >
         <DialogHeader>
-          <DialogTitle>MCP Servers</DialogTitle>
+          <DialogTitle>{translate("chat.page.mcp_servers")}</DialogTitle>
           <DialogDescription>
             Register remote (HTTP) or local (stdio command) MCP servers.
           </DialogDescription>
@@ -981,7 +981,7 @@ export function ChatMcpServersDialog({
                   className="shrink-0"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={importing || formPending}
-                  title="Import servers from a mcpServers JSON config (Claude Desktop, Cursor, VS Code…)"
+                  title={translate("chat.page.import_servers_from_a_mcpservers_json_config_claude_desktop_cursor_vs_code")}
                 >
                   {importing ? <Spinner /> : <HugeiconsIcon icon={Upload01Icon} className="size-3.5" />}
                   Import config
@@ -989,7 +989,7 @@ export function ChatMcpServersDialog({
               </div>
             )}
             <div className="grid gap-2">
-              <Label htmlFor="mcp-display-name">Display name</Label>
+              <Label htmlFor="mcp-display-name">{translate("chat.page.display_name")}</Label>
               <Input
                 id="mcp-display-name"
                 value={form.displayName}
@@ -997,7 +997,7 @@ export function ChatMcpServersDialog({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, displayName: e.target.value }))
                 }
-                placeholder="e.g. GitHub MCP"
+                placeholder={translate("chat.page.e_g_github_mcp")}
               />
             </div>
             <div className="grid gap-2">
@@ -1116,7 +1116,7 @@ export function ChatMcpServersDialog({
             {form.transport === "http" && form.useOauth && (
               <div className="grid gap-3 rounded-lg border p-3">
                 <div className="grid gap-2">
-                  <Label htmlFor="mcp-oauth-client-id">OAuth client ID</Label>
+                  <Label htmlFor="mcp-oauth-client-id">{translate("chat.page.oauth_client_id")}</Label>
                   <Input
                     id="mcp-oauth-client-id"
                     value={form.oauthClientId}
@@ -1126,7 +1126,7 @@ export function ChatMcpServersDialog({
                         oauthClientId: e.target.value,
                       }))
                     }
-                    placeholder="Optional pre-registered client ID"
+                    placeholder={translate("chat.page.optional_pre_registered_client_id")}
                   />
                 </div>
                 <div className="grid gap-2">
@@ -1252,7 +1252,7 @@ export function ChatMcpServersDialog({
                 variant="outline"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={importing}
-                title="Import servers from a mcpServers JSON config (Claude Desktop, Cursor, VS Code…)"
+                title={translate("chat.page.import_servers_from_a_mcpservers_json_config_claude_desktop_cursor_vs_code")}
               >
                 {importing ? <Spinner /> : <HugeiconsIcon icon={Upload01Icon} className="size-3.5" />}
                 Import config
@@ -1289,7 +1289,7 @@ export function ChatMcpServersDialog({
                       <Switch
                         checked={server.is_enabled}
                         onCheckedChange={(next) => toggleEnabled(server, next)}
-                        aria-label="Enable server"
+                        aria-label={translate("chat.page.enable_server")}
                         disabled={importing || busyIds.has(server.id)}
                       />
                       <Button
@@ -1297,8 +1297,8 @@ export function ChatMcpServersDialog({
                         variant="ghost"
                         size="icon"
                         onClick={() => refreshTools(server)}
-                        aria-label="Refresh tools"
-                        title="Refresh tools from this server"
+                        aria-label={translate("chat.page.refresh_tools")}
+                        title={translate("chat.page.refresh_tools_from_this_server")}
                         disabled={importing || busyIds.has(server.id)}
                       >
                         {refreshingIds.has(server.id) ? (
@@ -1312,7 +1312,7 @@ export function ChatMcpServersDialog({
                         variant="ghost"
                         size="icon"
                         onClick={() => void startEdit(server)}
-                        aria-label="Edit server"
+                        aria-label={translate("chat.page.edit_server")}
                         disabled={importing || busyIds.has(server.id)}
                       >
                         <HugeiconsIcon icon={Edit03Icon} className="size-3.5" />
@@ -1322,7 +1322,7 @@ export function ChatMcpServersDialog({
                         variant="ghost"
                         size="icon"
                         onClick={() => setConfirmingDelete(server)}
-                        aria-label="Delete server"
+                        aria-label={translate("chat.page.delete_server")}
                         disabled={importing || busyIds.has(server.id)}
                       >
                         <HugeiconsIcon icon={TrashIcon} className="size-3.5" />
@@ -1343,7 +1343,7 @@ export function ChatMcpServersDialog({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete MCP server</AlertDialogTitle>
+            <AlertDialogTitle>{translate("chat.page.delete_mcp_server")}</AlertDialogTitle>
             <AlertDialogDescription>
               Delete{" "}
               <span className="font-medium text-foreground">
@@ -1353,7 +1353,7 @@ export function ChatMcpServersDialog({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("chat.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

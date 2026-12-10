@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/tooltip";
 // eslint-disable-next-line no-restricted-imports -- the settings barrel imports this feature back
 import { useSettingsDialogStore } from "@/features/settings/stores/settings-dialog-store";
-import { useLocale, useT } from "@/i18n";
+import { translate, useLocale, useT } from "@/i18n";
 import { apiUrl } from "@/lib/api-base";
 import { cn } from "@/lib/utils";
 import {
@@ -132,7 +132,7 @@ export function buildArtifactSrcDoc(code: string): string {
 // No allow-downloads: downloads go through Unsloth's controls outside the sandbox.
 export function ArtifactHtmlFrame({
   code,
-  title = "HTML preview",
+  title = translate("chat.page.html_preview"),
   className,
   fill = false,
   actionFocusTargetRef,

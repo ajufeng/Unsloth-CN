@@ -26,6 +26,7 @@ import {
   providerModelDisplayName,
   useModelDisplayNamesVersion,
 } from "./model-display-names";
+import { translate } from "@/i18n";
 
 export function formatContextWindow(tokens: number): string {
   if (tokens >= 1_000_000) {
@@ -247,7 +248,7 @@ export function ConnectionModelList({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={`Search ${totalCount} models`}
-            aria-label="Search models"
+            aria-label={translate("chat.page.search_models")}
             className="h-control pl-9"
           />
         </div>
@@ -281,7 +282,7 @@ export function ConnectionModelList({
               className="tooltip-rich pointer-events-none fixed z-[999999] flex w-[calc(190px*var(--ui-space-scale,1))] flex-col gap-1 rounded-xl px-3 py-2 text-ui-11"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="shrink-0 text-muted-foreground">Model</span>
+                <span className="shrink-0 text-muted-foreground">{translate("chat.page.model")}</span>
                 <span className="ml-auto min-w-0 truncate text-right">
                   {card.name}
                 </span>

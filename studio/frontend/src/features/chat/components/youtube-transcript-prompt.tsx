@@ -13,6 +13,7 @@ import {
   type YoutubeTranscript,
   fetchYoutubeTranscript,
 } from "../api/youtube-api";
+import { translate } from "@/i18n";
 
 function preferredCaptionLanguages(): string[] {
   const tags = [getLocale(), ...(globalThis.navigator?.languages ?? []), "en"];
@@ -118,7 +119,7 @@ export function YoutubeTranscriptPrompt({
   return (
     <div
       className="relative z-0 mx-7 mb-[calc(-8px*var(--ui-space-scale,1))] rounded-t-xl rounded-b-none border border-border/45 bg-background/90 px-5 py-2 text-muted-foreground shadow-none backdrop-blur-md dark:bg-card/85"
-      aria-label="Attach YouTube transcript"
+      aria-label={translate("chat.page.attach_youtube_transcript")}
     >
       <div className="grid h-10 grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5">
         <div className="flex min-w-0 items-center gap-2.5">

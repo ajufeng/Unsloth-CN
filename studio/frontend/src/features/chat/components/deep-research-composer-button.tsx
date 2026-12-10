@@ -36,6 +36,7 @@ import type {
   ResearchMcpSource,
   ResearchWebsitePolicy,
 } from "../types/research";
+import { translate } from "@/i18n";
 
 // the backend caps seconds; this field takes minutes.
 const MAX_RESEARCH_MODEL_TIMEOUT_MINUTES = Math.floor(
@@ -190,14 +191,14 @@ function McpSourceList({
   return (
     <div className="space-y-2">
       <div>
-        <div className="text-sm font-medium">MCP search sources</div>
+        <div className="text-sm font-medium">{translate("chat.page.mcp_search_sources")}</div>
         <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
           Every research search also sends its query to the tools turned on
           here. Choose up to {MAX_RESEARCH_MCP_SOURCES}.
         </p>
       </div>
       {tools === null ? (
-        <p className="text-xs text-muted-foreground">Loading MCP tools…</p>
+        <p className="text-xs text-muted-foreground">{translate("chat.page.loading_mcp_tools")}</p>
       ) : tools.length === 0 ? (
         <p className="text-xs text-muted-foreground">
           No enabled MCP server has a search tool that takes a single query.
@@ -288,14 +289,14 @@ export function DeepResearchComposerButton({
       type="button"
       onClick={onConfigure}
       className="composer-pill-btn"
-      data-pill-label="Deep research"
+      data-pill-label={translate("chat.page.deep_research")}
       data-active="true"
-      aria-label="Configure Deep Research website access"
-      title="Configure website access"
+      aria-label={translate("chat.page.configure_deep_research_website_access")}
+      title={translate("chat.page.configure_website_access")}
     >
       <span
         role="button"
-        aria-label="Disable deep research"
+        aria-label={translate("chat.page.disable_deep_research")}
         tabIndex={-1}
         onPointerDown={(event) => event.stopPropagation()}
         onClick={(event) => {
@@ -307,7 +308,7 @@ export function DeepResearchComposerButton({
         <HugeiconsIcon icon={Telescope02Icon} className="size-[calc(15px*var(--ui-space-scale,1))]" />
         <HugeiconsIcon icon={Cancel01Icon} className="composer-pill-x" />
       </span>
-      <span>Deep research</span>
+      <span>{translate("chat.page.deep_research")}</span>
       <HugeiconsIcon
         icon={ChevronDownStandardIcon}
         strokeWidth={1.5}
@@ -391,7 +392,7 @@ function DeepResearchWebsiteAccessContent({
       <DialogHeader>
         <div className="flex items-center gap-2">
           <HugeiconsIcon icon={Telescope02Icon} strokeWidth={1.75} className="size-5 text-primary" />
-          <DialogTitle>Deep research</DialogTitle>
+          <DialogTitle>{translate("chat.page.deep_research")}</DialogTitle>
         </div>
         <DialogDescription>
           Control website access and model request time for the next Deep
@@ -403,7 +404,7 @@ function DeepResearchWebsiteAccessContent({
           <div className="flex items-start justify-between gap-6">
             <div>
               {/* A run makes many model requests, so this bounds each one, not the run. */}
-              <div className="text-sm font-medium">Time per model request</div>
+              <div className="text-sm font-medium">{translate("chat.page.time_per_model_request")}</div>
               <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 {unlimited
                   ? "No limit on a single model request. Slow models can continue while they keep producing output."
@@ -437,22 +438,22 @@ function DeepResearchWebsiteAccessContent({
                   setTimeoutEdited(true);
                   setTimeoutMinutes(event.target.value);
                 }}
-                aria-label="Deep Research time per model request in minutes"
+                aria-label={translate("chat.page.deep_research_time_per_model_request_in_minutes")}
                 className="w-24"
               />
-              <span className="text-sm text-muted-foreground">minutes</span>
+              <span className="text-sm text-muted-foreground">{translate("chat.page.minutes")}</span>
             </div>
           )}
         </div>
         <DomainList
-          label="Allow only"
-          description="When set, research can access only these domains and their subdomains."
+          label={translate("chat.page.allow_only")}
+          description={translate("chat.page.when_set_research_can_access_only_these_domains_and_their_subdomains")}
           values={draft.allowedDomains}
           onChange={(allowedDomains) => setDraft({ ...draft, allowedDomains })}
         />
         <DomainList
-          label="Always block"
-          description="These domains and their subdomains stay blocked. Blocking takes precedence."
+          label={translate("chat.page.always_block")}
+          description={translate("chat.page.these_domains_and_their_subdomains_stay_blocked_blocking_takes_precedence")}
           values={draft.blockedDomains}
           onChange={(blockedDomains) => setDraft({ ...draft, blockedDomains })}
         />

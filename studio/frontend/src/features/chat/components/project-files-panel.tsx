@@ -47,6 +47,7 @@ import {
   splitProjectPath,
   toggleOpenPath,
 } from "../utils/project-files";
+import { translate } from "@/i18n";
 
 type Loadable<T> =
   | { status: "loading" }
@@ -114,13 +115,13 @@ function RowActions({
     <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
       {file && (
         <IconButton
-          label="Add to chat"
+          label={translate("chat.page.add_to_chat")}
           icon={PlusSignIcon}
           onClick={() => onAdd(path)}
         />
       )}
       <IconButton
-        label="Copy path"
+        label={translate("chat.page.copy_path")}
         icon={Copy01Icon}
         onClick={() => onCopy(path)}
       />
@@ -389,7 +390,7 @@ export function ProjectFilesPanel({
       body = (
         <>
           {search.data.results.length === 0 ? (
-            <StatusRow>No files match</StatusRow>
+            <StatusRow>{translate("chat.page.no_files_match")}</StatusRow>
           ) : (
             search.data.results.map((result) => (
               <FlatFileRow
@@ -413,7 +414,7 @@ export function ProjectFilesPanel({
     body = (
       <>
         {list.length === 0 ? (
-          <StatusRow>No changes</StatusRow>
+          <StatusRow>{translate("chat.page.no_changes")}</StatusRow>
         ) : (
           list.map((change) => (
             <FlatFileRow
@@ -549,8 +550,8 @@ export function ProjectFilesPanel({
           />
           <input
             type="text"
-            aria-label="Search files"
-            placeholder="Search files"
+            aria-label={translate("chat.page.search_files")}
+            placeholder={translate("chat.page.search_files")}
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
@@ -590,7 +591,7 @@ export function ProjectFilesPanel({
           </div>
         )}
         <IconButton
-          label="Refresh"
+          label={translate("chat.page.refresh")}
           icon={Refresh01Icon}
           onClick={refresh}
           className="size-9 rounded-full"

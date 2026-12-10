@@ -69,6 +69,7 @@ import {
   MenuGlyph,
 } from "./artifact-card-chrome";
 import { PageOpenError, openInDefaultBrowser } from "./default-browser-page";
+import { translate } from "@/i18n";
 
 // Same tab as the file chip above the card.
 const opener = createSandboxHtmlOpener({ load: loadSandboxFile, openPage: openHtmlInBrowser });
@@ -213,7 +214,7 @@ function SandboxHtmlCard({
           </span>
           <span className={ARTIFACT_CARD_SUBTITLE_CLASS}>
             {busy ? (
-              <span className="shimmer motion-reduce:animate-none">Opening…</span>
+              <span className="shimmer motion-reduce:animate-none">{translate("chat.page.opening")}</span>
             ) : missing ? (
               "No longer available"
             ) : folder ? (
@@ -240,7 +241,7 @@ function SandboxHtmlCard({
               <button
                 type="button"
                 disabled={busy}
-                aria-label="More ways to open"
+                aria-label={translate("chat.page.more_ways_to_open")}
                 className={ARTIFACT_CARD_SPLIT_TRIGGER_CLASS}
               >
                 <HugeiconsIcon icon={ChevronDownStandardIcon} strokeWidth={1.75} className="size-4" />

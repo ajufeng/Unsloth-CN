@@ -118,6 +118,7 @@ import {
 } from "../utils/ndjson";
 import { savedBranchHead } from "../utils/branch-head";
 import { orderByParentChain } from "../utils/message-order";
+import { translate } from "@/i18n";
 import { liveThreadBranch } from "../utils/live-thread-head";
 import { unwrapPastedTextContent } from "../utils/pasted-text.ts";
 import {
@@ -1678,8 +1679,8 @@ function ExportModal({
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[calc(520px*var(--ui-space-scale,1))] gap-0 p-0 overflow-hidden">
         <div className="flex flex-col gap-5 p-6">
-          <DialogTitle className="text-base font-semibold tracking-tight">Export</DialogTitle>
-          <DialogDescription className="sr-only">Choose export type and format.</DialogDescription>
+          <DialogTitle className="text-base font-semibold tracking-tight">{translate("chat.page.export")}</DialogTitle>
+          <DialogDescription className="sr-only">{translate("chat.page.choose_export_type_and_format")}</DialogDescription>
 
           <div className="flex flex-col gap-2">
             <p className="text-ui-11 font-semibold uppercase tracking-wider text-muted-foreground/60">
@@ -1725,7 +1726,7 @@ function ExportModal({
                   className="mt-0.5 accent-primary shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold leading-none">Training Style</p>
+                  <p className="text-sm font-semibold leading-none">{translate("chat.page.training_style")}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     ShareGPT format for Unsloth fine-tuning
                   </p>
@@ -1855,7 +1856,7 @@ function RailRow({
         {leading}
         <span className="flex-1 truncate text-xs font-medium tracking-tight">{title}</span>
         {dirty && (
-          <span className="size-1.5 shrink-0 rounded-full bg-primary" title="Unsaved changes" />
+          <span className="size-1.5 shrink-0 rounded-full bg-primary" title={translate("chat.page.unsaved_changes")} />
         )}
         {badge && (
           <span className="shrink-0 rounded-full bg-muted px-1.5 text-ui-11 tabular-nums text-muted-foreground">
@@ -1922,7 +1923,7 @@ function UnsavedDeleteConfirm({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{translate("chat.page.cancel")}</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
             Delete
           </AlertDialogAction>
@@ -2027,7 +2028,7 @@ function PromptDetail({
       <input
         value={name}
         onChange={(e) => update({ name: e.target.value })}
-        placeholder="Prompt name..."
+        placeholder={translate("chat.page.prompt_name")}
         className="w-full shrink-0 rounded-full border-0 bg-background/80 px-3 py-2 text-sm font-medium ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow"
       />
       {preview ? (
@@ -2039,7 +2040,7 @@ function PromptDetail({
         <textarea
           value={text}
           onChange={(e) => update({ text: e.target.value })}
-          placeholder="Prompt text..."
+          placeholder={translate("chat.page.prompt_text")}
           className="min-h-0 flex-1 w-full resize-none rounded-xl border-0 bg-background/80 px-3 py-2.5 text-sm ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow leading-relaxed"
         />
       )}
@@ -2050,7 +2051,7 @@ function PromptDetail({
         {dirty && (
           <>
             <span className="text-muted-foreground/30">·</span>
-            <span className="text-primary">unsaved changes</span>
+            <span className="text-primary">{translate("chat.page.unsaved_changes_2")}</span>
           </>
         )}
       </div>
@@ -2072,7 +2073,7 @@ function PromptDetail({
           type="button"
           onClick={() => onExport(exportValue)}
           className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-          title="Export"
+          title={translate("chat.page.export")}
         >
           <HugeiconsIcon icon={Download01Icon} className="size-4" />
         </button>
@@ -2081,7 +2082,7 @@ function PromptDetail({
           disabled={pending}
           onClick={() => (dirty ? setConfirmingDelete(true) : void handleDelete())}
           className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
-          title="Delete"
+          title={translate("chat.page.delete")}
         >
           <HugeiconsIcon icon={TrashIcon} strokeWidth={1.75} className="size-4" />
         </button>
@@ -2093,9 +2094,9 @@ function PromptDetail({
         )}
         <Button size="sm" variant="outline" onClick={() => setPreview((v) => !v)}>
           {preview ? (
-            <><HugeiconsIcon icon={Edit03Icon} className="size-3.5 mr-1" />Edit</>
+            <><HugeiconsIcon icon={Edit03Icon} className="size-3.5 mr-1" />{translate("chat.page.edit")}</>
           ) : (
-            <><HugeiconsIcon icon={ViewIcon} className="size-3.5 mr-1" />Preview</>
+            <><HugeiconsIcon icon={ViewIcon} className="size-3.5 mr-1" />{translate("chat.page.preview")}</>
           )}
         </Button>
         <Button size="sm" variant="outline" disabled={pending || !dirty || !text.trim()} onClick={handleSave}>
@@ -2201,18 +2202,18 @@ function NewPromptForm({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <p className="shrink-0 text-xs font-semibold text-muted-foreground">New Prompt</p>
+      <p className="shrink-0 text-xs font-semibold text-muted-foreground">{translate("chat.page.new_prompt")}</p>
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Prompt name (optional)..."
+        placeholder={translate("chat.page.prompt_name_optional")}
         autoFocus
         className="w-full shrink-0 rounded-full border-0 bg-background/80 px-3 py-2 text-sm font-medium ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow"
       />
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Write your prompt here..."
+        placeholder={translate("chat.page.write_your_prompt_here")}
         className="min-h-0 flex-1 w-full resize-none rounded-xl border-0 bg-background/80 px-3 py-2.5 text-sm ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow leading-relaxed"
       />
       <div className="flex shrink-0 flex-wrap gap-2 justify-end border-t border-border/50 pt-3">
@@ -2333,7 +2334,7 @@ function PromptListDetail({
       <input
         value={name}
         onChange={(e) => update({ name: e.target.value })}
-        placeholder="List name..."
+        placeholder={translate("chat.page.list_name")}
         className="w-full shrink-0 rounded-full border-0 bg-background/80 px-3 py-2 text-sm font-medium ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow"
       />
       <p className="shrink-0 text-xs font-semibold text-muted-foreground">
@@ -2388,7 +2389,7 @@ function PromptListDetail({
         {dirty && (
           <>
             <span className="text-muted-foreground/30">·</span>
-            <span className="text-primary">unsaved changes</span>
+            <span className="text-primary">{translate("chat.page.unsaved_changes_2")}</span>
           </>
         )}
       </div>
@@ -2410,7 +2411,7 @@ function PromptListDetail({
           type="button"
           onClick={() => onExport(exportValue)}
           className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-          title="Export"
+          title={translate("chat.page.export")}
         >
           <HugeiconsIcon icon={Download01Icon} className="size-4" />
         </button>
@@ -2419,7 +2420,7 @@ function PromptListDetail({
           disabled={pending}
           onClick={() => (dirty ? setConfirmingDelete(true) : void handleDelete())}
           className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
-          title="Delete"
+          title={translate("chat.page.delete")}
         >
           <HugeiconsIcon icon={TrashIcon} strokeWidth={1.75} className="size-4" />
         </button>
@@ -2432,9 +2433,9 @@ function PromptListDetail({
         {editorMounted && (
           <Button size="sm" variant="outline" onClick={() => setPreview((v) => !v)}>
             {preview ? (
-              <><HugeiconsIcon icon={Edit03Icon} className="size-3.5 mr-1" />Edit</>
+              <><HugeiconsIcon icon={Edit03Icon} className="size-3.5 mr-1" />{translate("chat.page.edit")}</>
             ) : (
-              <><HugeiconsIcon icon={ViewIcon} className="size-3.5 mr-1" />Preview</>
+              <><HugeiconsIcon icon={ViewIcon} className="size-3.5 mr-1" />{translate("chat.page.preview")}</>
             )}
           </Button>
         )}
@@ -2522,11 +2523,11 @@ function NewPromptListForm({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <p className="shrink-0 text-xs font-semibold text-muted-foreground">New Prompt List</p>
+      <p className="shrink-0 text-xs font-semibold text-muted-foreground">{translate("chat.page.new_prompt_list")}</p>
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="List name..."
+        placeholder={translate("chat.page.list_name")}
         autoFocus
         className="w-full shrink-0 rounded-full border-0 bg-background/80 px-3 py-2 text-sm font-medium ring-1 ring-border/60 outline-none focus:ring-ring transition-shadow"
       />
@@ -2895,7 +2896,7 @@ export function PromptStorageDialog({
                   size="sm"
                   onClick={() => importRef.current?.click()}
                   className="gap-1.5 text-xs"
-                  title="Import from JSONL, CSV, or collection JSONL"
+                  title={translate("chat.page.import_from_jsonl_csv_or_collection_jsonl")}
                 >
                   <HugeiconsIcon icon={Upload01Icon} className="size-3.5" />
                   Import
@@ -2914,7 +2915,7 @@ export function PromptStorageDialog({
                 <DialogClose asChild>
                   <Button variant="ghost" size="icon-sm">
                     <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-                    <span className="sr-only">Close</span>
+                    <span className="sr-only">{translate("chat.page.close")}</span>
                   </Button>
                 </DialogClose>
               </div>
@@ -2989,7 +2990,7 @@ export function PromptStorageDialog({
                 {(activeTab === "prompts" ? newPromptStarted : newListStarted) && (
                   <span
                     className="size-1.5 shrink-0 rounded-full bg-primary"
-                    title="Unsaved draft"
+                    title={translate("chat.page.unsaved_draft")}
                   />
                 )}
               </button>

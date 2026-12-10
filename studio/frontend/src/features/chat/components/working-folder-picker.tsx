@@ -23,6 +23,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { getProjectFolderAccess } from "../api/chat-api";
 import { MANAGED_FOLDER_LABEL } from "../utils/project-folder-state";
+import { translate } from "@/i18n";
 
 const FolderBrowser = lazy(() =>
   import(
@@ -129,8 +130,8 @@ export function WorkingFolderPicker({
   const problem = detail?.problem && !needsReselect ? detail.problem : null;
 
   return (
-    <section className="min-w-0 space-y-2" aria-label="Working folder">
-      <h3 className="text-ui-15 font-medium text-foreground">Working folder</h3>
+    <section className="min-w-0 space-y-2" aria-label={translate("chat.page.working_folder")}>
+      <h3 className="text-ui-15 font-medium text-foreground">{translate("chat.page.working_folder")}</h3>
       <p className="text-ui-13 text-muted-foreground">
         Where code and file tools run for every chat in this project.
       </p>
@@ -196,8 +197,8 @@ export function WorkingFolderPicker({
               variant="ghost"
               size="icon-sm"
               className="shrink-0 rounded-full"
-              aria-label="Copy folder path"
-              title="Copy folder path"
+              aria-label={translate("chat.page.copy_folder_path")}
+              title={translate("chat.page.copy_folder_path")}
               onClick={() => {
                 const path = detail.path;
                 if (!path) return;
@@ -274,9 +275,9 @@ export function WorkingFolderPicker({
               })
             }
             initialPath={(value && detail?.path) || undefined}
-            title="Choose a working folder"
-            description="Code and file tools will read and write in the folder you choose"
-            confirmLabel="Use this folder"
+            title={translate("chat.page.choose_a_working_folder")}
+            description={translate("chat.page.code_and_file_tools_will_read_and_write_in_the_folder_you_choose")}
+            confirmLabel={translate("chat.page.use_this_folder")}
             showModelHints={false}
           />
         </Suspense>

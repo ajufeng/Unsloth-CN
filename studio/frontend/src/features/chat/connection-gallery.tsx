@@ -24,6 +24,7 @@ import {
   isCloudPresetProviderType,
   isDecisionConnection,
 } from "./external-providers";
+import { translate } from "@/i18n";
 
 const POPULAR_PROVIDER_TYPES = [
   "openai_codex",
@@ -144,7 +145,7 @@ export function ConnectionGallery({
   );
   return (
     <SettingsSection
-      title="Add a connection"
+      title={translate("chat.page.add_a_connection")}
       action={
         <div className="relative w-80 max-sm:w-44">
           <HugeiconsIcon
@@ -155,8 +156,8 @@ export function ConnectionGallery({
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search providers"
-            aria-label="Search providers"
+            placeholder={translate("chat.page.search_providers")}
+            aria-label={translate("chat.page.search_providers")}
             className="h-control pl-9"
           />
         </div>

@@ -42,6 +42,7 @@ import {
   renderConversationBlocks,
 } from "../utils/conversation-markdown";
 import { CHAT_MENU, CHAT_MENU_TRIGGER } from "./chat-header-menu";
+import { translate } from "@/i18n";
 
 export const SKIP_SAVE_TEMPORARY_CONFIRM_KEY = "unsloth_chat_skip_save_temporary_confirm";
 
@@ -145,7 +146,7 @@ export function SaveTemporaryChatMenu({
   if (!target) return null;
   const canSave =
     target.hasMessages && !target.running && !target.queued && !saving;
-  const label = "Save chat to history";
+  const label = translate("chat.page.save_chat_to_history");
 
   const save = async () => {
     setSaving(true);
@@ -173,7 +174,7 @@ export function SaveTemporaryChatMenu({
                 <button
                   type="button"
                   className={cn(CHAT_MENU_TRIGGER, className)}
-                  aria-label="Chat options"
+                  aria-label={translate("chat.page.chat_options")}
                 >
                   <HugeiconsIcon
                     icon={MoreHorizontalIcon}

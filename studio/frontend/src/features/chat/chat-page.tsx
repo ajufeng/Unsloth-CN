@@ -166,7 +166,7 @@ import {
   TemporaryChatSaveBridge,
 } from "./components/temporary-chat-save";
 import { ChatFilesBridge, ChatFilesMenu } from "./components/chat-files-menu";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import {
   type CSSProperties,
@@ -2556,7 +2556,7 @@ function ProjectLanding({
                   <button
                     ref={triggerRef}
                     type="button"
-                    aria-label="Project options"
+                    aria-label={translate("chat.page.project_options")}
                     className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground"
                   >
                     <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={1.75} className="size-5" />
@@ -2676,7 +2676,7 @@ function ProjectLanding({
                             }}
                             onFocus={(event) => event.currentTarget.select()}
                             maxLength={120}
-                            aria-label="Rename chat"
+                            aria-label={translate("chat.page.rename_chat")}
                             className="w-full border-0 bg-transparent text-ui-15 leading-5 text-foreground outline-none"
                           />
                         </div>
@@ -2721,7 +2721,7 @@ function ProjectLanding({
                             ref={triggerRef}
                             type="button"
                             onClick={(event) => event.stopPropagation()}
-                            aria-label="Chat options"
+                            aria-label={translate("chat.page.chat_options")}
                             className="absolute right-3 top-1/2 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-opacity hover:bg-[color-mix(in_oklab,var(--foreground)_calc(10%*var(--contrast-wash-gain,1)),transparent)] md:pointer-fine:opacity-0 md:pointer-fine:pointer-events-none focus-visible:opacity-100 focus-visible:pointer-events-auto group-hover:opacity-100 group-hover:pointer-events-auto data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto"
                           >
                             <HugeiconsIcon
@@ -2738,7 +2738,7 @@ function ProjectLanding({
                             strokeWidth={1.75}
                             className="size-icon"
                           />
-                          <span>Rename</span>
+                          <span>{translate("chat.page.rename")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onSelect={() => togglePinnedChat(item.id)}
@@ -2765,7 +2765,7 @@ function ProjectLanding({
                               strokeWidth={1.75}
                               className="size-icon"
                             />
-                            <span>Project</span>
+                            <span>{translate("chat.page.project")}</span>
                           </DropdownMenuSubTrigger>
                           <DropdownMenuSubContent className="unsloth-plus-menu w-52">
                             <DropdownMenuItem
@@ -2774,7 +2774,7 @@ function ProjectLanding({
                                 void handleMoveToProject(item, null)
                               }
                             >
-                              <span>Recents</span>
+                              <span>{translate("chat.page.recents")}</span>
                             </DropdownMenuItem>
                             {projects.map((p) => (
                               <DropdownMenuItem
@@ -2801,7 +2801,7 @@ function ProjectLanding({
                               strokeWidth={1.75}
                               className="size-icon"
                             />
-                            <span>Export</span>
+                            <span>{translate("chat.page.export")}</span>
                           </DropdownMenuSubTrigger>
                           <DropdownMenuSubContent className="unsloth-plus-menu w-52">
                             <ExportFormatItems
@@ -2823,7 +2823,7 @@ function ProjectLanding({
                             strokeWidth={1.75}
                             className="size-icon"
                           />
-                          <span>Project sources</span>
+                          <span>{translate("chat.page.project_sources")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
@@ -2834,7 +2834,7 @@ function ProjectLanding({
                             strokeWidth={1.75}
                             className="size-icon"
                           />
-                          <span>Archive</span>
+                          <span>{translate("chat.page.archive")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           variant="destructive"
@@ -2845,7 +2845,7 @@ function ProjectLanding({
                             strokeWidth={1.75}
                             className="size-icon"
                           />
-                          <span>Delete</span>
+                          <span>{translate("chat.page.delete")}</span>
                         </DropdownMenuItem>
                       </NonModalDropdownMenu>
                     </div>
@@ -2864,7 +2864,7 @@ function ProjectLanding({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete chat</AlertDialogTitle>
+            <AlertDialogTitle>{translate("chat.page.delete_chat")}</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes "{confirmingDelete?.title}". This cannot
               be undone.
@@ -2876,7 +2876,7 @@ function ProjectLanding({
             onCheckedChange={setDeleteFilesOnDelete}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("chat.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -2920,7 +2920,7 @@ function ProjectLanding({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete project</AlertDialogTitle>
+            <AlertDialogTitle>{translate("chat.page.delete_project")}</AlertDialogTitle>
             <AlertDialogDescription>
               Delete "{projectName}"? Its chats will be permanently deleted.
             </AlertDialogDescription>
@@ -2935,7 +2935,7 @@ function ProjectLanding({
             }
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translate("chat.page.cancel")}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => void commitProjectDelete()}>
               {deleteFilesOnDelete ? "Delete all" : "Delete"}
             </AlertDialogAction>
@@ -5277,8 +5277,8 @@ export function ChatPage({
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                title="New chat"
-                aria-label="New chat"
+                title={translate("chat.page.new_chat")}
+                aria-label={translate("chat.page.new_chat")}
                 data-chat-new-chat=""
                 onClick={handleDesktopNewChat}
                 className="!size-[calc(30px*var(--ui-space-scale,1))] shrink-0 rounded-[10px] text-muted-foreground"
@@ -5307,7 +5307,7 @@ export function ChatPage({
             )}
             {view.mode !== "compare" && currentProjectId && (
               <nav
-                aria-label="Project location"
+                aria-label={translate("chat.page.project_location")}
                 className="flex h-[var(--studio-chat-control-height,34px)] min-w-0 items-center gap-1.5 self-center text-ui-13p5 tracking-nav text-muted-foreground"
               >
                 <ProjectSwitcher
@@ -5418,7 +5418,7 @@ export function ChatPage({
                       openResearchPanel(latestResearchRunId);
                     }}
                     className="relative flex size-[calc(30px*var(--ui-space-scale,1))] cursor-pointer items-center justify-center rounded-[10px] text-nav-fg transition-colors hover:bg-nav-surface-hover hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-white"
-                    aria-label="Open research activity"
+                    aria-label={translate("chat.page.open_research_activity")}
                     aria-pressed={openResearchRunId === latestResearchRunId}
                   >
                     <HugeiconsIcon
@@ -5446,7 +5446,7 @@ export function ChatPage({
                       setSettingsOpen(true);
                     }}
                     className="flex size-[calc(30px*var(--ui-space-scale,1))] cursor-pointer items-center justify-center rounded-[10px] text-nav-fg transition-colors hover:bg-nav-surface-hover hover:text-black dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    aria-label="Open run settings"
+                    aria-label={translate("chat.page.open_run_settings")}
                   >
                     <HugeiconsIcon
                       icon={LayoutAlignRightIcon}

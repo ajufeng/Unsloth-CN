@@ -42,6 +42,7 @@ import {
   inputImeHandlers,
   newInputImeState,
 } from "../utils/composer-preferences";
+import { translate } from "@/i18n";
 
 function ProjectWorkingFolder({
   project,
@@ -321,7 +322,7 @@ export function EditProjectDialog({
         }}
       >
         <DialogHeader>
-          <DialogTitle className="text-ui-21">Edit project</DialogTitle>
+          <DialogTitle className="text-ui-21">{translate("chat.page.edit_project")}</DialogTitle>
           <DialogDescription className="sr-only">
             Rename this project, set instructions, choose its working folder,
             and manage source folders for document search.
@@ -358,8 +359,8 @@ export function EditProjectDialog({
             autoFocus={true}
             disabled={busy || folderBusy}
             maxLength={120}
-            placeholder="Project name"
-            aria-label="Project name"
+            placeholder={translate("chat.page.project_name")}
+            aria-label={translate("chat.page.project_name")}
             className="min-w-0 flex-1 bg-transparent py-4 pr-4 pl-3.5 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
           />
         </div>
@@ -379,7 +380,7 @@ export function EditProjectDialog({
             onChange={(e) => setInstructions(e.target.value)}
             disabled={busy || folderBusy}
             rows={4}
-            placeholder="How should the model answer in this project?"
+            placeholder={translate("chat.page.how_should_the_model_answer_in_this_project")}
             className="mt-0.5 resize-none rounded-xl"
           />
         </div>

@@ -52,7 +52,7 @@ import {
   useChatSettingsWidth,
 } from "@/hooks/use-chat-settings-width";
 import { useIsCompact } from "@/hooks/use-mobile";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { ChevronDownStandardIcon } from "@/lib/chevron-icons";
 import { toast } from "@/lib/toast";
 import { cornerInsets, watchChatSettingsInset } from "@/lib/toast-offset";
@@ -1155,7 +1155,7 @@ export function ChatSettingsPanel({
                   type="button"
                   onClick={() => onOpenChange?.(false)}
                   className="mt-[calc((var(--studio-chat-control-height,33px)-30px*var(--ui-space-scale,1))/2)] flex size-[calc(30px*var(--ui-space-scale,1))] cursor-pointer items-center justify-center rounded-[10px] text-nav-icon-idle dark:text-nav-fg-muted transition-colors hover:bg-nav-surface-hover hover:text-black dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                  aria-label="Close run settings"
+                  aria-label={translate("chat.page.close_run_settings")}
                 >
                   <HugeiconsIcon
                     icon={PanelRightIcon}
@@ -1186,7 +1186,7 @@ export function ChatSettingsPanel({
       >
       <div className="px-[calc(18px*var(--ui-space-scale,1))] pt-3">
         {(hasModelContent || modelConfig) && (
-              <CollapsibleSection label="Model" defaultOpen={true} first={true}>
+              <CollapsibleSection label={translate("chat.page.model")} defaultOpen={true} first={true}>
             <div className="flex flex-col gap-5">
               {modelConfig}
               {showSpecFallback && (
@@ -1241,7 +1241,7 @@ export function ChatSettingsPanel({
         )}
 
         <CollapsibleSection
-          label="Preset"
+          label={translate("chat.page.preset")}
           headerAction={
             <InfoHint>
               Saving a preset also stores current load settings (
@@ -1269,7 +1269,7 @@ export function ChatSettingsPanel({
                   <DropdownMenuTrigger asChild={true}>
                 <div
                   className="w-full min-w-0 cursor-pointer outline-none focus-visible:outline-none"
-                  aria-label="Open preset list"
+                  aria-label={translate("chat.page.open_preset_list")}
                 >
                   <InputGroup className="panel-input-group">
                     <InputGroupInput
@@ -1289,7 +1289,7 @@ export function ChatSettingsPanel({
                         }
                         e.stopPropagation();
                       }}
-                      placeholder="Preset name"
+                      placeholder={translate("chat.page.preset_name")}
                       maxLength={80}
                       autoComplete="off"
                       className={cn(
@@ -1297,7 +1297,7 @@ export function ChatSettingsPanel({
                         presetSaveState.isSaveReady &&
                           "placeholder:text-foreground/50",
                       )}
-                      aria-label="Inference preset name"
+                      aria-label={translate("chat.page.inference_preset_name")}
                     />
                     <InputGroupAddon
                       align="inline-end"
@@ -1379,7 +1379,7 @@ export function ChatSettingsPanel({
         </CollapsibleSection>
 
         {showPromptCachingControl && activeExternalProvider ? (
-          <CollapsibleSection label="Provider" defaultOpen={true}>
+          <CollapsibleSection label={translate("chat.page.provider")} defaultOpen={true}>
             <div className="flex min-h-8 items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-1.5">
                 <span className="min-w-0 text-ui-13 font-medium leading-[1.25] tracking-nav text-nav-fg">
@@ -1399,7 +1399,7 @@ export function ChatSettingsPanel({
                     enablePromptCaching: checked,
                   });
                 }}
-                aria-label="Enable prompt caching"
+                aria-label={translate("chat.page.enable_prompt_caching")}
               />
             </div>
             {showPromptCacheTtlControl && promptCachingEnabled ? (
@@ -1431,7 +1431,7 @@ export function ChatSettingsPanel({
                     icon={ChevronDownStandardIcon}
                     iconClassName="size-3.5"
                     className="panel-select-trigger shrink-0"
-                    aria-label="Prompt cache TTL"
+                    aria-label={translate("chat.page.prompt_cache_ttl")}
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -1461,7 +1461,7 @@ export function ChatSettingsPanel({
                   className="shrink-0"
                   checked={Boolean(params.fastMode)}
                   onCheckedChange={set("fastMode")}
-                  aria-label="Fast mode"
+                  aria-label={translate("chat.page.fast_mode")}
                 />
               </div>
             ) : null}
@@ -1469,7 +1469,7 @@ export function ChatSettingsPanel({
         ) : null}
 
         {showOpenAICodeExecSection && activeExternalProvider ? (
-          <CollapsibleSection label="Code Execution" defaultOpen={false}>
+          <CollapsibleSection label={translate("chat.page.code_execution")} defaultOpen={false}>
             <OpenAICodeExecSection
               provider={activeExternalProvider}
               apiKey={openAiApiKeyForSection}
@@ -1480,7 +1480,7 @@ export function ChatSettingsPanel({
         ) : null}
 
         <CollapsibleSection
-          label="System Prompt"
+          label={translate("chat.page.system_prompt")}
           defaultOpen={true}
           onLabelClick={openSystemPromptEditor}
           headerAction={
@@ -1491,7 +1491,7 @@ export function ChatSettingsPanel({
                   onClick={openSystemPromptEditor}
                   // 28px target laid out at the chevron's 14px.
                   className="nav-icon-btn -my-1.75 text-nav-icon-idle hover:bg-panel-surface-hover hover:text-black dark:hover:text-white"
-                  aria-label="Edit system prompt"
+                  aria-label={translate("chat.page.edit_system_prompt")}
                 >
                   <HugeiconsIcon
                     icon={Edit03Icon}
@@ -1529,8 +1529,8 @@ export function ChatSettingsPanel({
                   openSystemPromptEditor();
                 }
               }}
-              placeholder="Example: You are a helpful assistant..."
-              aria-label="System prompt"
+              placeholder={translate("chat.page.example_you_are_a_helpful_assistant")}
+              aria-label={translate("chat.page.system_prompt_2")}
               className={cn(
                 "block size-full resize-none bg-transparent px-3.5 py-2.5 text-left text-ui-13 font-medium leading-relaxed text-nav-fg outline-none placeholder:text-muted-foreground",
                 systemPromptOverflows && "cursor-pointer",
@@ -1539,17 +1539,17 @@ export function ChatSettingsPanel({
           </div>
         </CollapsibleSection>
 
-        <CollapsibleSection label="Sampling" defaultOpen={true}>
+        <CollapsibleSection label={translate("chat.page.sampling")} defaultOpen={true}>
           <div className="flex flex-col gap-5">
             {showTemperature ? (
               <ParamSlider
-                label="Temperature"
+                label={translate("chat.page.temperature")}
                 value={params.temperature}
                 min={0}
                 max={2}
                 step={0.01}
                 onChange={set("temperature")}
-                info="Controls randomness. Lower values make output focused and deterministic; higher values increase variety and creativity."
+                info={translate("chat.page.controls_randomness_lower_values_make_output_focused_and_deterministic_higher_values_increase_variety_and_creativity")}
               />
             ) : null}
             {showTopP ? (
@@ -1561,7 +1561,7 @@ export function ChatSettingsPanel({
                 step={0.05}
                 onChange={set("topP")}
                 format={(v) => (v === 1 ? "Off" : undefined)}
-                info="Nucleus sampling. Restricts choices to the smallest set of tokens whose cumulative probability reaches this threshold. 1.0 = off."
+                info={translate("chat.page.nucleus_sampling_restricts_choices_to_the_smallest_set_of_tokens_whose_cumulative_probability_reaches_this_threshold_1_0_off")}
               />
             ) : null}
             {showTopK ? (
@@ -1573,7 +1573,7 @@ export function ChatSettingsPanel({
                 step={1}
                 onChange={set("topK")}
                 format={(v) => (v === 0 ? "Off" : undefined)}
-                info="Limits sampling to the K most likely tokens at each step. 0 = off."
+                info={translate("chat.page.limits_sampling_to_the_k_most_likely_tokens_at_each_step_0_off")}
               />
             ) : null}
             {showMinP ? (
@@ -1586,14 +1586,14 @@ export function ChatSettingsPanel({
                         if (isMinPMode(value)) set("minPMode")(value);
                       }}
                     >
-                      <SelectTrigger aria-label="Min P mode" className="w-full">
+                      <SelectTrigger aria-label={translate("chat.page.min_p_mode")} className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="server-default">
                           Server default
                         </SelectItem>
-                        <SelectItem value="custom">Custom</SelectItem>
+                        <SelectItem value="custom">{translate("chat.page.custom")}</SelectItem>
                       </SelectContent>
                     </Select>
                     {effectiveMinPMode(params) === "server-default" ? (
@@ -1613,37 +1613,37 @@ export function ChatSettingsPanel({
                   max={1}
                   step={0.01}
                   onChange={set("minP")}
-                  info="Drops tokens whose probability is below this fraction of the top token's probability. Filters unlikely candidates."
+                  info={translate("chat.page.drops_tokens_whose_probability_is_below_this_fraction_of_the_top_token_s_probability_filters_unlikely_candidates")}
                 />
               </div>
             ) : null}
             {showRepetitionPenalty ? (
               <ParamSlider
-                label="Repetition Penalty"
+                label={translate("chat.page.repetition_penalty")}
                 value={params.repetitionPenalty}
                 min={1}
                 max={2}
                 step={0.05}
                 onChange={set("repetitionPenalty")}
                 format={(v) => (v === 1 ? "Off" : undefined)}
-                info="Down-weights tokens that have already appeared, reducing repetition. 1.0 = off; higher values penalize more strongly."
+                info={translate("chat.page.down_weights_tokens_that_have_already_appeared_reducing_repetition_1_0_off_higher_values_penalize_more_strongly")}
               />
             ) : null}
             {showPresencePenalty ? (
               <ParamSlider
-                label="Presence Penalty"
+                label={translate("chat.page.presence_penalty")}
                 value={params.presencePenalty}
                 min={0}
                 max={2}
                 step={0.1}
                 onChange={set("presencePenalty")}
                 format={(v) => (v === 0 ? "Off" : undefined)}
-                info="Penalizes any token that has already appeared at least once, encouraging the model to introduce new topics. 0 = off."
+                info={translate("chat.page.penalizes_any_token_that_has_already_appeared_at_least_once_encouraging_the_model_to_introduce_new_topics_0_off")}
               />
             ) : null}
             {externalProviderType !== "github_copilot" ? (
               <ParamSlider
-                label="Max Tokens"
+                label={translate("chat.page.max_tokens")}
                 value={params.maxTokens}
                 min={
                   isExternalModel
@@ -1659,10 +1659,10 @@ export function ChatSettingsPanel({
                     ? "Max"
                     : undefined
                 }
-                info="Maximum number of tokens to generate per response. Generation stops at this limit or when the model emits an end-of-sequence token."
+                info={translate("chat.page.maximum_number_of_tokens_to_generate_per_response_generation_stops_at_this_limit_or_when_the_model_emits_an_end_of_sequence_token")}
               />
             ) : (
-              <p className="text-xs text-muted-foreground">Copilot manages response length.</p>
+              <p className="text-xs text-muted-foreground">{translate("chat.page.copilot_manages_response_length")}</p>
             )}
             {showSeed ? (
               <div className="flex min-h-8 items-center justify-between gap-3">
@@ -1703,8 +1703,8 @@ export function ChatSettingsPanel({
                     // Blur is the only commit, so Enter has to reach it.
                     if (e.key === "Enter") e.currentTarget.blur();
                   }}
-                  placeholder="Random"
-                  aria-label="Seed"
+                  placeholder={translate("chat.page.random")}
+                  aria-label={translate("chat.page.seed")}
                   className="panel-field h-8 w-[calc(84px*var(--ui-space-scale,1))] shrink-0"
                 />
               </div>
@@ -1724,7 +1724,7 @@ export function ChatSettingsPanel({
         </CollapsibleSection>
 
             {showStudioToolLoopControls ? (
-          <CollapsibleSection label="Tools">
+          <CollapsibleSection label={translate("chat.page.tools")}>
             <div className="flex flex-col gap-5">
               {isExternalModel ? null : (
                 <>
@@ -1746,13 +1746,13 @@ export function ChatSettingsPanel({
             ) : null}
 
             {isExternalModel ? null : (
-          <CollapsibleSection label="Retrieval">
+          <CollapsibleSection label={translate("chat.page.retrieval")}>
             <RetrievalSettingsSection />
           </CollapsibleSection>
             )}
 
         {modelInfo && (
-          <CollapsibleSection label="Information">{modelInfo}</CollapsibleSection>
+          <CollapsibleSection label={translate("chat.page.information")}>{modelInfo}</CollapsibleSection>
         )}
 
       </div>
@@ -1769,8 +1769,8 @@ export function ChatSettingsPanel({
         saveDisabled={!settingsHydrated || threadScopedSettingsPending}
         draft={systemPromptEditorDraft}
         onDraftChange={setSystemPromptEditorDraft}
-        title="Edit System Prompt"
-        description="This prompt is part of the current configuration and saves with the preset."
+        title={translate("chat.page.edit_system_prompt_2")}
+        description={translate("chat.page.this_prompt_is_part_of_the_current_configuration_and_saves_with_the_preset")}
         helperText="Changes take effect when you save. Insert variables with {{ env }}."
       />
     </>
@@ -1781,8 +1781,8 @@ export function ChatSettingsPanel({
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent side="right" data-chat-settings-sheet="" className="w-[min(calc(18rem*var(--ui-space-scale,1)),100vw)] p-0 font-heading">
           <SheetHeader className="sr-only">
-            <SheetTitle>Run settings</SheetTitle>
-            <SheetDescription>Chat inference settings</SheetDescription>
+            <SheetTitle>{translate("chat.page.run_settings")}</SheetTitle>
+            <SheetDescription>{translate("chat.page.chat_inference_settings")}</SheetDescription>
           </SheetHeader>
           {/* The docked panel's slot, so the sheet gets its glass. */}
           <div data-tour="chat-settings" data-slot="chat-settings-panel" className="relative flex h-full flex-col">
@@ -1860,14 +1860,14 @@ function MaxToolCallsSlider() {
 
   return (
     <ParamSlider
-      label="Max Tool Calls Per Message"
+      label={translate("chat.page.max_tool_calls_per_message")}
       value={sliderValue}
       min={0}
       max={51}
       step={1}
       onChange={(v) => setMaxToolCalls(v >= 51 ? UNLIMITED_TOOL_CALLS : v)}
       format={(v) => (v >= 51 ? "Max" : v === 0 ? "Off" : undefined)}
-      info="Cap on tool/function calls the model may invoke within a single response. 0 disables tool use; Max removes the cap. Turning on MCP sets it to Max."
+      info={translate("chat.page.cap_on_tool_function_calls_the_model_may_invoke_within_a_single_response_0_disables_tool_use_max_removes_the_cap_turning_on_mcp_sets_it_to_max")}
     />
   );
 }
@@ -1881,7 +1881,7 @@ function ToolCallTimeoutSlider() {
 
   return (
     <ParamSlider
-      label="Max Tool Call Duration"
+      label={translate("chat.page.max_tool_call_duration")}
       value={sliderValue}
       min={1}
       max={31}
@@ -1891,7 +1891,7 @@ function ToolCallTimeoutSlider() {
         v >= 31 ? "Max" : v === 1 ? "1 minute" : `${v} minutes`
       }
       valueSize={10}
-      info="Per-call wall-clock limit. Long-running tool executions are terminated when this elapses; the model continues with what completed."
+      info={translate("chat.page.per_call_wall_clock_limit_long_running_tool_executions_are_terminated_when_this_elapses_the_model_continues_with_what_completed")}
     />
   );
 }

@@ -25,6 +25,7 @@ import {
   shortenFolderLabel,
 } from "../utils/project-folder-state";
 import { OpenProjectFolderItem } from "./open-chat-folder-item";
+import { translate } from "@/i18n";
 
 export function ProjectFolderChip({
   project,
@@ -76,7 +77,7 @@ export function ProjectFolderChip({
           >
             {shortenFolderLabel(folder.label)}
           </span>
-          {folder.unavailable && <span className="shrink-0">not found</span>}
+          {folder.unavailable && <span className="shrink-0">{translate("chat.page.not_found")}</span>}
           {folder.branch && (
             <span className="flex min-w-0 shrink items-center gap-1 border-l border-border pl-1.5">
               <HugeiconsIcon
@@ -115,7 +116,7 @@ export function ProjectFolderChip({
           strokeWidth={1.75}
           className="size-icon"
         />
-        <span>Copy path</span>
+        <span>{translate("chat.page.copy_path")}</span>
       </DropdownMenuItem>
       <OpenProjectFolderItem projectId={project.id} />
       <DropdownMenuItem onSelect={onChange}>

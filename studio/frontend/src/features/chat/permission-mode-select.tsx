@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useFullAccessAllowed } from "@/features/auth/account-session";
 import { useSettingsDialogStore } from "@/features/settings";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 
 import {
   AlertDialog,
@@ -512,7 +512,7 @@ export function FullAccessConfirmContent({
         </button>
       </p>
       <AlertDialogFooter className="mt-1">
-        <AlertDialogCancel variant="muted">Cancel</AlertDialogCancel>
+        <AlertDialogCancel variant="muted">{translate("chat.page.cancel")}</AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={onConfirm}>
           Confirm
         </AlertDialogAction>
@@ -573,7 +573,7 @@ export function PermissionModeDropdown({
             variant="picker"
             size="sm"
             className={cn("gap-1.5", triggerClassName)}
-            aria-label="Permission level for tool calls"
+            aria-label={translate("chat.page.permission_level_for_tool_calls")}
           >
             <ActiveIcon className="size-3.5 shrink-0" strokeWidth={2} />
             <span className="min-w-0 flex-1 truncate text-left">
@@ -632,8 +632,8 @@ export function PermissionModeComposerPill({
           type="button"
           className="composer-pill-btn composer-pill-permissions"
           data-pill-label={active.label}
-          aria-label="Permission level for tool calls"
-          title="Change permissions"
+          aria-label={translate("chat.page.permission_level_for_tool_calls")}
+          title={translate("chat.page.change_permissions")}
         >
           <span className="composer-pill-glyph">
             <ActiveIcon className="size-[calc(15px*var(--ui-space-scale,1))]" strokeWidth={2} />

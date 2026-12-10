@@ -15,6 +15,7 @@ import {
   FULL_ACCESS_BANNER_HIDDEN_KEY,
   useChatRuntimeStore,
 } from "./stores/chat-runtime-store";
+import { translate } from "@/i18n";
 
 let closedThisSession = false;
 
@@ -41,7 +42,7 @@ export function FullAccessBanner({
 
   return (
     <section
-      aria-label="Full access is on"
+      aria-label={translate("chat.page.full_access_is_on")}
       data-full-access-banner=""
       className={cn(
         "glass-float-surface flex w-full items-center gap-4 rounded-[calc(22px*var(--ui-space-scale,1))] bg-white py-3.5 pr-3 pl-4 shadow-[var(--composer-shadow)] fade-in animate-in duration-300 dark:bg-card",
@@ -88,7 +89,7 @@ export function FullAccessBanner({
         type="button"
         variant="ghost"
         size="icon-sm"
-        aria-label="Close"
+        aria-label={translate("chat.page.close")}
         className="shrink-0 text-muted-foreground"
         onClick={() => {
           closedThisSession = true;

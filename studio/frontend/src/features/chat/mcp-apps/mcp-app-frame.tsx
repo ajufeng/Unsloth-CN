@@ -27,6 +27,7 @@ import {
   toolResultParams,
   withBridgeShim,
 } from "./mcp-ui";
+import { translate } from "@/i18n";
 
 const MAX_PENDING_TOOL_CALLS = 8;
 // Each call can hold a server worker for a minute, so cap in-flight calls.
@@ -462,7 +463,7 @@ export function McpAppFrame(props: McpAppFrameProps) {
       {asking ? (
         <div
           role="group"
-          aria-label="Tool request from this app"
+          aria-label={translate("chat.page.tool_request_from_this_app")}
           className="mt-1 rounded-lg border border-border bg-muted/30 px-3 py-2 text-ui-12p5"
         >
           <div>

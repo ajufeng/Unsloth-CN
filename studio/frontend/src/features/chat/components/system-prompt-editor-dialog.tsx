@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { BracesIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useId, useRef, useState } from "react";
+import { translate } from "@/i18n";
 
 const PROMPT_VARIABLE_PATTERN = /{{\s*[a-zA-Z_$][a-zA-Z0-9_$.-]*\s*}}/;
 
@@ -170,7 +171,7 @@ function SystemPromptEditorBody({
       <div className="space-y-3">
         <div className="space-y-0.5 px-0.5">
           <div className="flex items-center justify-between gap-3">
-            <div className="text-ui-11 font-medium">Prompt editor</div>
+            <div className="text-ui-11 font-medium">{translate("chat.page.prompt_editor")}</div>
             <Button
               type="button"
               variant="ghost"
@@ -198,7 +199,7 @@ function SystemPromptEditorBody({
           <div className="space-y-2 px-0.5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="space-y-0.5">
-                <div className="text-ui-11 font-medium">Prompt variables</div>
+                <div className="text-ui-11 font-medium">{translate("chat.page.prompt_variables")}</div>
                 <p className="text-ui-11 text-muted-foreground">
                   Define values as JSON below, then use each key in your
                   prompt, like {"{{ env }}"}.
@@ -237,7 +238,7 @@ function SystemPromptEditorBody({
                   "ring-1 ring-destructive focus-visible:ring-destructive",
               )}
               rows={5}
-              aria-label="Prompt variables JSON"
+              aria-label={translate("chat.page.prompt_variables_json")}
               aria-invalid={Boolean(variablesError)}
             />
             {variablesError ? (
@@ -259,7 +260,7 @@ function SystemPromptEditorBody({
             value={promptDraft}
             disabled={saving}
             onChange={(event) => setPromptDraft(event.target.value)}
-            placeholder="You are a helpful assistant..."
+            placeholder={translate("chat.page.you_are_a_helpful_assistant")}
             fieldSizing="fixed"
             className="min-h-[min(calc(20rem*var(--ui-space-scale,1)),48dvh)] max-h-[48dvh] overflow-y-auto rounded-none border-0 text-sm leading-6 focus-visible:ring-0"
             rows={14}

@@ -16,6 +16,7 @@ import {
   type ProviderAuthStatus,
 } from "./api/providers-api";
 import { SubscriptionConnectionSection } from "./subscription-connection-section";
+import { translate } from "@/i18n";
 
 const GITHUB_DEVICE_URL = "https://github.com/login/device";
 type DeviceFlow = GitHubCopilotFlow & { providerId: string | null };
@@ -201,7 +202,7 @@ export function GitHubCopilotConnect({
 
   return (
     <SubscriptionConnectionSection
-      title="GitHub Copilot subscription"
+      title={translate("chat.page.github_copilot_subscription")}
       description={
         connected
           ? "Connected securely on this Unsloth installation."
@@ -213,7 +214,7 @@ export function GitHubCopilotConnect({
       {flow && !loadingModels ? (
         <div data-reload-snapshot-sensitive className="space-y-2 text-sm">
           <p>{copied ? "Paste the copied code on GitHub." : "Enter this code on GitHub:"}</p>
-          <code aria-label="GitHub device code" className="block w-fit select-all rounded-full bg-muted px-3 py-2 font-mono text-base">
+          <code aria-label={translate("chat.page.github_device_code")} className="block w-fit select-all rounded-full bg-muted px-3 py-2 font-mono text-base">
             {flow.user_code}
           </code>
           <Button

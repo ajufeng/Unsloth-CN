@@ -15,6 +15,7 @@ import type {
   ConnectionStatusTone,
 } from "./connection-status";
 import type { ExternalProviderConfig } from "./external-providers";
+import { translate } from "@/i18n";
 
 const STATUS_DOT_CLASS: Record<ConnectionStatusTone, string | null> = {
   ok: "bg-emerald-500",
@@ -163,7 +164,7 @@ export function ConnectionRow({
             disabled={busy || checking}
             aria-busy={checking}
             onClick={onCheck}
-            title="Check connection"
+            title={translate("chat.page.check_connection")}
             aria-label={`Check ${provider.name}`}
           >
             {checking ? (
@@ -182,7 +183,7 @@ export function ConnectionRow({
               className="size-7 hover:text-foreground"
               disabled={busy}
               onClick={onEdit}
-              title="Edit connection"
+              title={translate("chat.page.edit_connection")}
               aria-label={`Edit ${provider.name} settings`}
             >
               <HugeiconsIcon icon={Edit03Icon} className="size-4" />
@@ -194,7 +195,7 @@ export function ConnectionRow({
               className="size-7 hover:text-destructive"
               disabled={busy}
               onClick={onDelete}
-              title="Delete connection"
+              title={translate("chat.page.delete_connection")}
               aria-label={`Delete ${provider.name}`}
             >
               <HugeiconsIcon icon={TrashIcon} className="size-4" />

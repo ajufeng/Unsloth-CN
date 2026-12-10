@@ -3,6 +3,7 @@
 
 import type { ReactNode } from "react";
 import type { EditorMcpId } from "./api/mcp-servers-api";
+import { translate } from "@/i18n";
 
 const strong = (text: string) => <strong className="font-medium text-foreground">{text}</strong>;
 
@@ -89,7 +90,7 @@ export const EDITOR_MCP: Record<EditorMcpId, EditorCopy> = {
     link: { label: "Roblox Studio MCP docs", url: "https://create.roblox.com/docs/studio/mcp" },
     guide: "roblox-studio",
     steps: [
-      <>Open Roblox Studio on Windows or macOS.</>,
+      <>{translate("chat.page.open_roblox_studio_on_windows_or_macos")}</>,
       <>Open {strong("Assistant → … → Manage MCP Servers")} and turn on {strong("Enable Studio as MCP server")}.</>,
     ],
     portHint: "Unsloth starts Roblox Studio's own MCP launcher; there is no port.",

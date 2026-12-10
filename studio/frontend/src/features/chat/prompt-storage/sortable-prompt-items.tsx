@@ -15,6 +15,7 @@ import {
 } from "react";
 import { Cancel01Icon, DragDropVerticalIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { translate } from "@/i18n";
 
 export function AutoTextarea({
   value,
@@ -365,7 +366,7 @@ export function SortablePromptItems({
                 }}
                 disabled={items.length <= minItems}
                 className="mt-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                title="Remove"
+                title={translate("chat.page.remove")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
               </button>

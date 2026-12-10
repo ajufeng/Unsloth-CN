@@ -37,6 +37,7 @@ import {
   createChatModelHistoryReader,
   stepChatModelAutoSwitch,
 } from "./chat-model-notice-switch";
+import { translate } from "@/i18n";
 
 /** reads the saved chat's last used model and waits for queued initialization. */
 export function useChatCreatedModel(
@@ -219,11 +220,11 @@ export function ChatModelNotice({
         align="start"
         sideOffset={6}
         collisionPadding={12}
-        aria-label="Last used model"
+        aria-label={translate("chat.page.last_used_model")}
         className="menu-soft-surface w-64 gap-1 rounded-lg p-1"
       >
         <div className="space-y-1 px-3 py-2">
-          <p className="text-ui-12 text-muted-foreground">Last used model</p>
+          <p className="text-ui-12 text-muted-foreground">{translate("chat.page.last_used_model")}</p>
           <p className="break-words text-ui-13 font-medium">{label}</p>
         </div>
         <PopoverPrimitive.Close asChild={true}>

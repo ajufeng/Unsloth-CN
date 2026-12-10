@@ -79,6 +79,7 @@ import {
 } from "./utils/chat-history-storage";
 import { BulkExportItems } from "./components/bulk-export-items";
 import { ExportFormatItems } from "./components/export-format-items";
+import { translate } from "@/i18n";
 
 const EXPORT_FORMATS = [
   { label: "Training JSONL", fn: exportConversationRawJsonl },
@@ -197,7 +198,7 @@ export function ThreadSidebar({
   return (
     <>
       <SidebarHeader className="px-4 py-3">
-        <span className="text-base font-semibold tracking-tight">Playground</span>
+        <span className="text-base font-semibold tracking-tight">{translate("chat.page.playground")}</span>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup className="px-4 pt-1">
@@ -206,14 +207,14 @@ export function ThreadSidebar({
               <SidebarMenuItem>
                 <SidebarMenuButton onClick={onNewThread}>
                   <HugeiconsIcon icon={PencilEdit02Icon} />
-                  <span>New Chat</span>
+                  <span>{translate("chat.page.new_chat_2")}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               {showCompare ? (
                 <SidebarMenuItem>
                   <SidebarMenuButton onClick={onNewCompare}>
                     <HugeiconsIcon icon={ColumnInsertIcon} />
-                    <span>Compare</span>
+                    <span>{translate("chat.page.compare")}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ) : null}
@@ -222,13 +223,13 @@ export function ThreadSidebar({
         </SidebarGroup>
         <SidebarGroup className="flex-1 px-4">
           <div className="flex items-center justify-between px-2 py-1.5">
-            <span className="text-xs font-medium text-muted-foreground/80">Recents</span>
+            <span className="text-xs font-medium text-muted-foreground/80">{translate("chat.page.recents")}</span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
                   className="flex items-center justify-center rounded-full p-0.5 text-muted-foreground hover:bg-accent focus:outline-none focus-visible:ring-0"
-                  title="Export options"
+                  title={translate("chat.page.export_options")}
                 >
                   <HugeiconsIcon icon={MoreHorizontalIcon} className="size-3.5" />
                 </button>
@@ -266,7 +267,7 @@ export function ThreadSidebar({
                     {item.isFork ? (
                       <span
                         className="mr-1 rounded-full bg-primary/10 px-1.5 py-0.5 text-ui-10 font-semibold uppercase tracking-wide text-primary"
-                        title="Forked from another chat"
+                        title={translate("chat.page.forked_from_another_chat")}
                       >
                         fork
                       </span>
@@ -277,7 +278,7 @@ export function ThreadSidebar({
                     <DropdownMenuTrigger asChild>
                       <SidebarMenuAction showOnHover className="focus:outline-none focus-visible:ring-0" onClick={(e) => e.stopPropagation()}>
                         <HugeiconsIcon icon={MoreHorizontalIcon} className="size-4" />
-                        <span className="sr-only">More options</span>
+                        <span className="sr-only">{translate("chat.page.more_options")}</span>
                       </SidebarMenuAction>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent side="bottom" align="end" className="w-44">
@@ -329,7 +330,7 @@ export function ThreadSidebar({
           className="flex items-center gap-2 rounded-full px-2 py-1.5 text-xs font-medium text-foreground bg-wash-10 transition-colors hover:bg-wash-20"
         >
           <HugeiconsIcon icon={BookOpen02Icon} className="size-4 shrink-0" strokeWidth={2} />
-          <span>Learn more in docs</span>
+          <span>{translate("chat.page.learn_more_in_docs")}</span>
         </a>
         <a
           href="https://unsloth.ai/docs/new/changelog"
@@ -338,7 +339,7 @@ export function ThreadSidebar({
           className="flex items-center gap-2 rounded-full px-2 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           <HugeiconsIcon icon={NewReleasesIcon} className="size-4 shrink-0" strokeWidth={2} />
-          <span>What&apos;s new</span>
+          <span>{translate("chat.page.what_apos_s_new")}</span>
         </a>
       </SidebarFooter>
 
@@ -348,7 +349,7 @@ export function ThreadSidebar({
           onEscapeKeyDown={(e) => { if (e.isComposing || e.keyCode === 229) e.preventDefault(); }}
         >
           <DialogHeader>
-            <DialogTitle>Rename chat</DialogTitle>
+            <DialogTitle>{translate("chat.page.rename_chat")}</DialogTitle>
           </DialogHeader>
           <Input
             value={renameDraft}
@@ -361,7 +362,7 @@ export function ThreadSidebar({
             autoFocus
           />
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRenamingItem(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setRenamingItem(null)}>{translate("chat.page.cancel")}</Button>
             <Button
               onClick={() => void commitRename()}
               disabled={!renameDraft.trim() || renameDraft.trim() === renamingItem?.title}

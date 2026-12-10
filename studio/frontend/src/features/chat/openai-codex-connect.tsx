@@ -17,6 +17,7 @@ import {
   type ProviderAuthStatus,
 } from "./api/providers-api";
 import { SubscriptionConnectionSection } from "./subscription-connection-section";
+import { translate } from "@/i18n";
 
 export function isTrustedCodexAuthUrl(raw: string): boolean {
   try {
@@ -174,7 +175,7 @@ export function OpenAICodexConnect({
   const visibleError = error || (flow?.status === "error" ? flow.message || "Authorization failed." : "");
   return (
     <SubscriptionConnectionSection
-      title="ChatGPT subscription"
+      title={translate("chat.page.chatgpt_subscription")}
       description={
         connected
           ? "Connected securely on this Unsloth installation."
@@ -185,9 +186,9 @@ export function OpenAICodexConnect({
     >
       {flow?.method === "device" && flow.status === "pending" ? (
         <div data-reload-snapshot-sensitive className="space-y-2 text-sm">
-          <p>Enter this code in ChatGPT:</p>
+          <p>{translate("chat.page.enter_this_code_in_chatgpt")}</p>
           <code className="block w-fit rounded-full bg-muted px-3 py-2 font-mono text-base">{flow.user_code}</code>
-          <p className="text-xs text-muted-foreground">Device login may need to be enabled in ChatGPT security or workspace settings.</p>
+          <p className="text-xs text-muted-foreground">{translate("chat.page.device_login_may_need_to_be_enabled_in_chatgpt_security_or_workspace_settings")}</p>
 
           <Button
             type="button"
@@ -205,15 +206,15 @@ export function OpenAICodexConnect({
       ) : null}
       {flow?.method === "browser" && flow.status === "pending" ? (
         <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">If the browser cannot return automatically, paste the complete localhost callback URL.</p>
+          <p className="text-xs text-muted-foreground">{translate("chat.page.if_the_browser_cannot_return_automatically_paste_the_complete_localhost_callback_url")}</p>
           <div className="flex gap-2">
             <Input data-reload-snapshot-sensitive value={callbackUrl} onChange={(event) => setCallbackUrl(event.target.value)} placeholder="http://localhost:1455/auth/callback?..." />
-            <Button type="button" variant="outline" disabled={busy || !callbackUrl.trim()} onClick={() => void complete()}>Complete</Button>
+            <Button type="button" variant="outline" disabled={busy || !callbackUrl.trim()} onClick={() => void complete()}>{translate("chat.page.complete")}</Button>
           </div>
         </div>
       ) : null}
       {flow?.status === "cancelled" ? (
-        <p className="text-xs text-muted-foreground">Authorization cancelled.</p>
+        <p className="text-xs text-muted-foreground">{translate("chat.page.authorization_cancelled")}</p>
       ) : null}
 
       {visibleError ? <p role="alert" className="text-xs text-destructive">{visibleError}</p> : null}
@@ -223,13 +224,13 @@ export function OpenAICodexConnect({
             <Button variant="dark" type="button" size="sm" disabled={busy} onClick={() => void start("browser")}>
               {authStatus === "reauthorization_required" ? "Reconnect in browser" : "Connect in browser"}
             </Button>
-            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void start("device")}>Use device code</Button>
+            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void start("device")}>{translate("chat.page.use_device_code")}</Button>
             {flow?.status === "pending" ? (
-              <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => void cancel()}>Cancel</Button>
+              <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => void cancel()}>{translate("chat.page.cancel")}</Button>
             ) : null}
           </>
         ) : (
-          <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void disconnect()}>Disconnect locally</Button>
+          <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void disconnect()}>{translate("chat.page.disconnect_locally")}</Button>
         )}
       </div>
     </SubscriptionConnectionSection>

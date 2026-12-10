@@ -56,6 +56,7 @@ import {
 import { useChatActive } from "./runtime-provider";
 import { useChatRuntimeStore } from "./stores/chat-runtime-store";
 import { useMcpServersDialogStore } from "./stores/mcp-servers-dialog-store";
+import { translate } from "@/i18n";
 
 type McpPreset = {
   id: string;
@@ -383,7 +384,7 @@ export function McpComposerButton({
           >
             <span
               role="button"
-              aria-label="Turn off MCP"
+              aria-label={translate("chat.page.turn_off_mcp")}
               tabIndex={-1}
               onPointerDown={(e) => {
                 if (e.currentTarget.closest('[data-pill-compact="true"]'))
@@ -416,7 +417,7 @@ export function McpComposerButton({
           avoidCollisions={true}
           className="unsloth-plus-menu mcp-menu w-[calc(232px*var(--ui-space-scale,1))]"
         >
-          <DropdownMenuLabel>MCP Servers</DropdownMenuLabel>
+          <DropdownMenuLabel>{translate("chat.page.mcp_servers")}</DropdownMenuLabel>
           {usable ? null : (
             <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
               The loaded model cannot use MCP tools
@@ -451,7 +452,7 @@ export function McpComposerButton({
             .filter((id) => !EDITOR_MCP[id].more)
             .map(renderEditorRow)}
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{translate("chat.page.more")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="unsloth-plus-menu mcp-menu">
               {(Object.keys(EDITOR_MCP) as EditorMcpId[])
                 .filter((id) => EDITOR_MCP[id].more)

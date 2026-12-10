@@ -6,7 +6,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useT } from "@/i18n";
+import { translate, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import {
   type CSSProperties,
@@ -348,7 +348,7 @@ export const ContextUsageBar: FC<
       ) : null}
       {promptTokens !== undefined && (
         <div className="flex items-center justify-between gap-4">
-          <span className="text-muted-foreground">Prompt tokens</span>
+          <span className="text-muted-foreground">{translate("chat.page.prompt_tokens")}</span>
           <span className={detailValueClass}>
             {formatTokenCountFull(promptTokens)}
           </span>
@@ -356,7 +356,7 @@ export const ContextUsageBar: FC<
       )}
       {completionTokens !== undefined && (
         <div className="flex items-center justify-between gap-4">
-          <span className="text-muted-foreground">Completion</span>
+          <span className="text-muted-foreground">{translate("chat.page.completion")}</span>
           <span className={detailValueClass}>
             {formatTokenCountFull(completionTokens)}
           </span>
@@ -364,7 +364,7 @@ export const ContextUsageBar: FC<
       )}
       {(input.compactionCount ?? 0) > 0 && (
         <div className="flex items-center justify-between gap-4">
-          <span className="text-muted-foreground">Compactions</span>
+          <span className="text-muted-foreground">{translate("chat.page.compactions")}</span>
           <span className={detailValueClass}>
             {input.compactionCount}
           </span>
@@ -375,7 +375,7 @@ export const ContextUsageBar: FC<
           className="flex items-center justify-between gap-4"
           data-slot="compaction-trigger-row"
         >
-          <span className="text-muted-foreground">Auto-compacts at</span>
+          <span className="text-muted-foreground">{translate("chat.page.auto_compacts_at")}</span>
           <span className={detailValueClass}>
             {formatTokenCountFull(input.compactAt)}
           </span>
@@ -383,7 +383,7 @@ export const ContextUsageBar: FC<
       )}
       {cached !== undefined && cached > 0 && (
         <div className="flex items-center justify-between gap-4">
-          <span className="text-muted-foreground">Cache hits</span>
+          <span className="text-muted-foreground">{translate("chat.page.cache_hits")}</span>
           <span className={detailValueClass}>
             {formatTokenCountFull(cached)}
           </span>
@@ -391,7 +391,7 @@ export const ContextUsageBar: FC<
       )}
       {cacheWrites !== undefined && cacheWrites > 0 && (
         <div className="flex items-center justify-between gap-4">
-          <span className="text-muted-foreground">Cache writes</span>
+          <span className="text-muted-foreground">{translate("chat.page.cache_writes")}</span>
           <span className={detailValueClass}>
             {formatTokenCountFull(cacheWrites)}
           </span>
@@ -419,41 +419,23 @@ export const ContextUsageBar: FC<
         <div className="mt-1 max-w-64 text-ui-11 leading-snug text-muted-foreground/90">
           {advice === "mlx-past-limit" ? (
             <>
-              Past the context limit. The chat keeps going rather than
-              stopping here, but the model can no longer hold the whole
-              conversation: answers get slower and less accurate, and a
-              long enough chat can still run out of memory. Increase{" "}
-              <span className="font-medium">Context</span> in the
-              chat Settings panel to fit it all.
+              {translate("chat.page.ctx_mlx_past_limit")}
             </>
           ) : advice === "mlx-near-limit" ? (
             <>
-              Close to the context limit. Past it the chat keeps going, but
-              answers get slower and less accurate. Increase{" "}
-              <span className="font-medium">Context</span> in the
-              chat Settings panel to fit the whole conversation.
+              {translate("chat.page.ctx_mlx_near_limit")}
             </>
           ) : advice === "mlx-refuses-past-limit" ? (
             <>
-              Close to the context limit. This model quantizes its cache
-              instead of capping it, so{" "}
-              <span className="font-medium">Context</span> is applied
-              to each request rather than to the cache: past it the request
-              is refused instead of the chat slowing down. Increase it in
-              the chat Settings panel, or shorten the conversation.
+              {translate("chat.page.ctx_mlx_refuses_past_limit")}
             </>
           ) : advice === "unenforced-limit" ? (
             <>
-              This model builds its own cache, so{" "}
-              <span className="font-medium">Context</span> is the
-              window it was sized for, not a limit on it: the cache keeps
-              growing and lowering the setting will not save memory.
+              {translate("chat.page.ctx_unenforced_limit")}
             </>
           ) : (
             <>
-              Close to the context limit. Generation will stop at 100%.
-              Increase <span className="font-medium">Context</span> in
-              the chat Settings panel to keep going.
+              {translate("chat.page.ctx_near_limit")}
             </>
           )}
         </div>

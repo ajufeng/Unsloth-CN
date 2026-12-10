@@ -73,6 +73,7 @@ import {
 } from "../stores/research-run-store";
 import type { ResearchRunStatus } from "../types/research";
 import { Tick02Icon } from "@/lib/tick-icon";
+import { translate } from "@/i18n";
 
 const terminalStatuses = new Set<ResearchRunStatus>([
   "completed",
@@ -578,7 +579,7 @@ function PlanReview({ runId }: { runId: string }): ReactElement | null {
   return (
     <>
       <section className="mx-4 mt-3 rounded-2xl border border-wash-20 bg-wash-5 p-3">
-        <p className="font-heading text-sm font-medium">Research plan ready</p>
+        <p className="font-heading text-sm font-medium">{translate("chat.page.research_plan_ready")}</p>
         <p className="mt-1 line-clamp-2 break-words text-xs text-muted-foreground">
           {run.plan.title}
         </p>
@@ -596,7 +597,7 @@ function PlanReview({ runId }: { runId: string }): ReactElement | null {
       >
         <DialogContent className="max-h-[min(680px,calc(100dvh-6rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 data-open:animate-none sm:max-w-3xl [&>[data-slot=dialog-close]]:right-6 [&>[data-slot=dialog-close]]:top-6">
           <DialogHeader className="border-b border-border/70 px-7 pb-4 pt-6 pr-16">
-            <DialogTitle>Review the research plan</DialogTitle>
+            <DialogTitle>{translate("chat.page.review_the_research_plan")}</DialogTitle>
             <DialogDescription className="max-w-2xl leading-relaxed">
               Research starts only after your approval. Check the scope and
               search approach before continuing.
@@ -606,7 +607,7 @@ function PlanReview({ runId }: { runId: string }): ReactElement | null {
             {editing ? (
               <div className="space-y-3">
                 <Textarea
-                  aria-label="Plan title"
+                  aria-label={translate("chat.page.plan_title")}
                   value={draft.title}
                   maxLength={200}
                   className="min-h-10 py-2 font-medium"
@@ -880,7 +881,7 @@ export function ResearchActivityPanel({
 
   return (
     <aside
-      aria-label="Research activity"
+      aria-label={translate("chat.page.research_activity")}
       className={cn(
         "relative flex min-h-0 flex-col bg-background text-foreground",
         variant === "sheet" && "h-full",
@@ -943,7 +944,7 @@ export function ResearchActivityPanel({
             variant="ghost"
             size="icon-sm"
             onClick={onClose}
-            aria-label="Close research activity"
+            aria-label={translate("chat.page.close_research_activity")}
           >
             <HugeiconsIcon icon={Cancel01Icon} />
           </Button>
@@ -961,7 +962,7 @@ export function ResearchActivityPanel({
             role="status"
             className="mt-2 flex items-center justify-between gap-2 text-ui-11 text-destructive"
           >
-            <span>Research activity is unavailable.</span>
+            <span>{translate("chat.page.research_activity_is_unavailable")}</span>
             <Button
               size="sm"
               variant="ghost"
@@ -986,7 +987,7 @@ export function ResearchActivityPanel({
         ref={viewportRef}
         role="log"
         aria-live="off"
-        aria-label="Research activity timeline"
+        aria-label={translate("chat.page.research_activity_timeline")}
         tabIndex={0}
         className="min-h-0 flex-1 overflow-y-auto px-4 py-3 [overflow-anchor:none] focus-visible:outline-none"
       >
@@ -1036,8 +1037,8 @@ export function ResearchActivitySheet({
         showCloseButton={false}
       >
         <SheetHeader className="sr-only">
-          <SheetTitle>Deep research</SheetTitle>
-          <SheetDescription>Chronological research activity</SheetDescription>
+          <SheetTitle>{translate("chat.page.deep_research")}</SheetTitle>
+          <SheetDescription>{translate("chat.page.chronological_research_activity")}</SheetDescription>
         </SheetHeader>
         <ResearchActivityPanel
           key={runId}

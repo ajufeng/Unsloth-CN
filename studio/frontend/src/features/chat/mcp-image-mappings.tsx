@@ -25,6 +25,7 @@ import {
   listMcpServerTools,
   refreshMcpServerTools,
 } from "./api/mcp-servers-api";
+import { translate } from "@/i18n";
 
 type Option = { tool: string; field: string };
 
@@ -133,7 +134,7 @@ export function McpImageMappings({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="base64">Raw base64</SelectItem>
+                  <SelectItem value="base64">{translate("chat.page.raw_base64")}</SelectItem>
                   <SelectItem value="data_url">Data URL</SelectItem>
                 </SelectContent>
               </Select>
@@ -181,9 +182,9 @@ export function McpImageMappings({
               >
                 <SelectTrigger
                   className="min-w-56 flex-1"
-                  aria-label="Image field"
+                  aria-label={translate("chat.page.image_field")}
                 >
-                  <SelectValue placeholder="Add tool / field" />
+                  <SelectValue placeholder={translate("chat.page.add_tool_field")} />
                 </SelectTrigger>
                 <SelectContent>
                   {addable.map((option, index) => (
